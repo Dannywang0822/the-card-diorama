@@ -39,7 +39,7 @@
 
 <div id="chips" class="stage-only">
   <div class="chip"><span id="c-arrow">↑</span><span id="c-wind"></span><small data-t="sim"></small></div>
-  <a class="chip link" id="aerial" target="_blank" rel="noopener" data-t="aerial"></a>
+  <button type="button" class="chip link" id="aerial" data-t="aerial"></button>
 </div>
 
 <section id="tray" class="stage-only">
@@ -77,22 +77,22 @@
     <h2 id="seal-name"></h2><p id="seal-course" class="muted"></p>
     <div class="stats"><div><b id="seal-strokes"></b><span data-t="summary"></span></div><div><b id="seal-iq"></b><span data-t="iq"></span></div></div>
     <p id="seal-sum" class="muted"></p>
-    <a id="seal-aerial" class="alink" target="_blank" rel="noopener" data-t="aerial"></a>
+    <button type="button" id="seal-aerial" class="alink" data-t="aerial"></button>
     <button class="btn wide" id="returnb" data-t="returnBox"></button>
     <button class="btn ghost wide" id="replayb" data-t="replay"></button>
   </div>
 </div>
 
 <div class="sheet" id="export" hidden>
-  <div class="card"><img id="png-img" alt=""><a class="btn wide" id="png-dl" data-t="png_save"></a><button class="btn ghost wide" data-close data-t="close"></button></div>
+  <div class="card"><img id="png-img" alt=""><span class="muted" id="png-dl" style="font-size:12px" data-t="png_save"></span><button class="btn ghost wide" data-close data-t="close"></button></div>
 </div>
 
 <div class="sheet" id="about" hidden>
   <div class="card left">
     <h2 data-t="aboutTitle"></h2>
     <h3 data-t="aboutData"></h3>
-    <p><span data-t="aboutGC"></span> <a href="https://www.golfcore.org/" target="_blank" rel="noopener">GolfCore (https://www.golfcore.org/)</a></p>
-    <p><span data-t="aboutOSM"></span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a></p>
+    <p><span data-t="aboutGC"></span> <span class="exturl">GolfCore (golfcore.org)</span></p>
+    <p><span data-t="aboutOSM"></span> <span class="exturl">openstreetmap.org/copyright</span></p>
     <p class="muted" data-t="aboutSim"></p>
     <h3 data-t="aboutLen"></h3>
     <table id="about-table"></table>
@@ -125,6 +125,35 @@
   // paint the title card before the 3D bundle starts working
   if (/[?&]lang=en/.test(location.search) || /"lang":"en"/.test((()=>{try{return localStorage.getItem('unveil18.v1')||''}catch{return ''}})())) { document.querySelector('#splash b').textContent='UNVEIL 18'; document.querySelector('#splash span').remove(); document.title='UNVEIL 18'; }
   requestAnimationFrame(()=>setTimeout(()=>{ const s=document.createElement('script'); s.src='app.bundle.js'; document.body.appendChild(s); },0));
+</script>
+<script>
+  document.addEventListener('click', function(ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('#aerial,#seal-aerial');
+    if (!b) return;
+    var u = b.dataset.aerialUrl || b.getAttribute('href') || '';
+    if (!u) return;
+    ev.preventDefault(); ev.stopPropagation();
+    try { navigator.clipboard && navigator.clipboard.writeText(u); } catch(e){}
+    var t = document.getElementById('toast');
+    if (t) {
+      var isEn = document.documentElement.lang === 'en';
+      t.textContent = (isEn ? 'Aerial link: ' : '真实航拍参考：') + u;
+      t.classList.add('on');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 3200);
+    }
+  }, true);
+  // Mirror any .href written onto #aerial/#seal-aerial into data-aerial-url and remove href/download attributes
+  var obs = new MutationObserver(function(){
+    ['aerial','seal-aerial'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && el.getAttribute && el.getAttribute('href')) {
+        el.dataset.aerialUrl = el.getAttribute('href');
+        el.removeAttribute('href');
+      }
+    });
+  });
+  obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['href'] });
 </script>
 </body>
 </html>

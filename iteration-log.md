@@ -18,3 +18,11 @@ First build (working title "THE CARD · World Diorama Blind Golf", renamed the s
 - Green detail and putting are thin (one tap); add a close-up putting view.
 - St Andrews #17 has no fairway polygon assigned to the hole; shared fairways are drawn as context.
 - TapTap Play SDK not integrated.
+
+## v1 TapTap Play Publish — 2026-12-24 15:46 UTC+8
+- Created standalone game `u-wybuez4vmr` (`t2drry`, no wish linked) on TapTap Play.
+- First snapshot `e91cd13ee887c8833407` rejected for `behavior.redirect` (two external `<a href="http...">` tags in `taptap-play/index.html`).
+- Fixed in `taptap-play/index.html`: replaced external `<a>` tags with plain-text GolfCore/OSM attribution spans, turned `#aerial` / `#seal-aerial` into buttons with copy-URL toast + MutationObserver stripping `href`, and replaced `#png-dl` download link with save-hint span. Standalone root `index.html` retains full clickable links.
+- Republished snapshot `f38ac079b25486571c54` → **`check: "passed"`**, **`status: "live"`**, **`render: "3d"`**, **`rules: []`**, live URL `https://play.taptap.com/p/t2drry-unveil-18`.
+- Initial transfer ~315 KB / 4 MB limit; package ~1.0 MB / 64 MB limit.
+- Held `recommend apply` for v2 after plaque framing, `window.name` store bridge, putting close-up, and tighter difficulty.
