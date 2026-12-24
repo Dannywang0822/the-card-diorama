@@ -119,5 +119,37 @@
       "target": 1,
       "icon": "gate"
     }
+  ],
+  "leaderboards": [
+    {
+      "id": "golf-iq",
+      "name": "高球智商",
+      "unit": "points",
+      "unitLabel": "分",
+      "order": "desc",
+      "rulesVersion": 1,
+      "periods": [
+        "week",
+        "all"
+      ],
+      "defaultPeriod": "week",
+      "min": 0,
+      "max": 200
+    },
+    {
+      "id": "par-streak",
+      "name": "连续保帕",
+      "unit": "count",
+      "unitLabel": "洞",
+      "order": "desc",
+      "rulesVersion": 1,
+      "periods": [
+        "week",
+        "all"
+      ],
+      "defaultPeriod": "all",
+      "min": 0,
+      "max": 999
+    }
   ]
 }

@@ -78,7 +78,17 @@ export function connectPlatform(){
 }
 let onSync=null; export const setSyncHandler=fn=>{ onSync=fn; };
 export const platformAchievements=()=>{ try{ return !!platform?.capabilities?.has('achievements'); }catch{ return false; } };
-export function openPlatformAchievements(){ try{ return platform?.shell?.open({ tab:'achievements' }) ?? Promise.resolve(false); }catch{ return Promise.resolve(false); } };
+export function openPlatformAchievements(){ try{ return platform?.shell?.open({ tab:'achievements' }) ?? Promise.resolve(false); }catch{ return Promise.resolve(false); } }
+export const platformBoards=()=>{ try{ return !!platform?.capabilities?.has('boards'); }catch{ return false; } };
+export function openPlatformBoards(board='golf-iq'){ try{ return platform?.shell?.open({ tab:'boards', board }) ?? Promise.resolve(false); }catch{ return Promise.resolve(false); } }
+export function submitScores(iq,streak){
+  if (!platform || window.__feed?.mode==='ai') return;
+  try{
+    if (!platform.capabilities?.has('boards')) return;
+    if (Number.isFinite(iq)&&iq>0){ const r=platform.session.begin({ board:'golf-iq' }); Promise.resolve(r.end({ score:Math.round(iq) })).catch(()=>{}); }
+    if (Number.isFinite(streak)&&streak>0){ const r=platform.session.begin({ board:'par-streak' }); Promise.resolve(r.end({ score:Math.round(streak) })).catch(()=>{}); }
+  }catch{}
+}
 function report(ids){
   if (!platform || window.__feed?.mode==='ai') return;
   const todo=ids.filter(id=>save.ach[id]&&!reported.has(id)); if (!todo.length) return;

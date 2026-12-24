@@ -15,6 +15,15 @@ const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if (cls) e.classN
 const qs=new URLSearchParams(location.search);
 setLang(qs.get('lang')||save.lang||(/^zh/i.test(navigator.language||'zh')?'zh':'en')); Sound.muted=save.muted;
 const TABS=['sig','all','cn','asia','europe','americas','oceania'];
+const FEATURED=[['pebble-beach',7],['tpc-sawgrass',17],['st-andrews-old-course',17],['augusta-national-gc',12],['cypress-point',16],['mission-hills-golf-club-haikou-blackstone',1],['hirono-golf-club',15],['kawana-hotel-fuji-course',15],['the-carnoustie-championship-course',18],['merion-golf-club-east',11],['oakmont-cc',8],['riviera-cc',10]].filter(([s])=>BY[s]);
+let featIdx=Math.floor(Date.now()/86400000)%Math.max(1,FEATURED.length);
+function renderQuickPlay(){
+  const box=$('#quickplay'); if (!box||!FEATURED.length) return;
+  const [slug,n]=FEATURED[featIdx%FEATURED.length], c=BY[slug], r=c.holes[n-1];
+  const par=Array.isArray(r)?r[0]:(r?.par??4), yd=Array.isArray(r)?r[1]:(r?.yards??180);
+  $('#qp-title').textContent=cname(c)+' · '+t('hole',{n});
+  $('#qp-meta').textContent=[country(c.cc),t('par',{p:par}),yd+' '+t('yd'),c.wind?Math.round(c.wind.mph)+' mph':''].filter(Boolean).join(' · ');
+}
 const inTab=(c,tab)=>tab==='all'?true:tab==='sig'?c.sig_course:tab==='cn'?(c.cc==='cn'||c.cc==='hk'):c.region.toLowerCase()===tab;
 let view='home', course=null, holeRef=null, token=0;
 
@@ -154,6 +163,7 @@ Stage.setHooks({ onFinish(h,res){
   if (newBest) b[res.mode]=res; save.last[h.key]=res; save.order=save.order.filter(k=>k!==h.key); save.order.push(h.key); if (save.order.length>200) save.order.shift();
   save.streak=res.strokes<=h.par?save.streak+1:0; save.bestStreak=Math.max(save.bestStreak,save.streak); persist();
   const fresh=Ach.evaluate(h,res); if (fresh.length) queueAchToast(fresh,2200);
+  Ach.submitScores(res.iq,save.bestStreak); report('state');
   return { newBest };
 } });
 function backToCourse(){ hideAchToast(); Stage.close(); if (course){ show('course'); renderCourse(); } else home(); }
@@ -202,6 +212,7 @@ function renderAch(){
     const st=el('span','achstat',on?'✓':'·'); st.setAttribute('aria-label',t(on?'achUnlocked':'achLocked'));
     li.append(ic,mid,st); ul.append(li); }
   $('#achplat').hidden=!Ach.platformAchievements();
+  $('#boardplat').hidden=!Ach.platformBoards();
 }
 function openAch(){ hideAchToast(); Sound.unlock(); Sound.play('tick'); renderAch(); $('#achsheet').hidden=false; $('#achsheet .card').scrollTop=0; }
 // choose the toast spot with the least overlap against visible controls, chips and seal-card text/buttons
@@ -243,7 +254,7 @@ function applyLang(){
   $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); $$('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
   $('#png-img').alt=t('png_title'); $$('#soundb,#sound2b').forEach(b=>b.classList.toggle('off',save.muted));
   const s=$('#splash'); if (s) s.firstElementChild.textContent=t('title');
-  renderTabs(); renderBar(); if (view==='home'&&window.__feed.mode!=='ai'){ paintRoute(); renderGrid(); } if (view==='course') renderCourse();
+  renderTabs(); renderBar(); renderQuickPlay(); if (view==='home'&&window.__feed.mode!=='ai'){ paintRoute(); renderGrid(); } if (view==='course') renderCourse();
   if (!$('#achsheet').hidden) renderAch();
   if (view==='stage'){ Stage.labels(); Stage.hud(); const h=makeHole(holeRef.slug,course.data,holeRef.n); aerial($('#c-aerial'),h.url,'chip link',true); aerial($('#seal-aerial'),h.url,'btn ghost wide'); if (!$('#seal').hidden) Stage.openSeal(); Stage.resize(); }
 }
@@ -253,6 +264,9 @@ on('#soundb,#sound2b',()=>{ save.muted=!save.muted; persist(); Sound.unlock(); S
 on('#infob',openAbout);
 on('#achb',openAch);
 on('#achplat',()=>{ Ach.openPlatformAchievements(); });
+on('#boardplat',()=>{ Ach.openPlatformBoards(); });
+on('#qpgo',()=>{ if (!FEATURED.length) return; const [slug,n]=FEATURED[featIdx%FEATURED.length]; play(slug,n); });
+on('#qpshuf',()=>{ if (!FEATURED.length) return; Sound.unlock(); Sound.play('tick'); featIdx=(featIdx+1)%FEATURED.length; renderQuickPlay(); });
 on('#modeseg button',e=>{ save.mode=e.currentTarget.dataset.mode; persist(); Sound.unlock(); Sound.play('tick'); renderBar(); });
 on('#exportb',openExport);
 on('#cback',home);

@@ -44,5 +44,8 @@ export const Sound = {
     else if (k==='stamp'){ this.tone('sine',95,38,0.35,0.9); this.noise(0.12,'lowpass',700,120,0.5); this.tone('triangle',2100,1900,0.25,0.04,0.08); }
     else if (k==='tick'){ this.tone('sine',760,700,0.05,0.09); }
     else if (k==='slide'){ this.noise(0.7,'bandpass',300,1500,0.14,0,2); }
+    else if (k==='pure'){ this.tone('triangle',880,1320,0.14,0.16,0.01); this.tone('sine',1760,1760,0.22,0.09,0.03); }
+    else if (k==='unveil'){ this.noise(0.85,'bandpass',260,1800,0.16,0,1.8); this.tone('sine',528,660,0.38,0.07,0.12); }
+    else if (k==='birdie'){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone('triangle',f,f*1.005,0.28,0.14,i*0.07)); }
   }
 };

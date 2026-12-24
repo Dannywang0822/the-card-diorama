@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-24 22:45 UTC+8
+Last updated: 2026-12-25 00:46 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,12 +11,12 @@ Last updated: 2026-12-24 22:45 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v4** (`8466f6a86fa84c2861af` on `/p/`, update review queued for `/g/`, v3 `2867a74993c7fdcf3499` serving `/g/` until approved)
-- Current live snapshot: `8466f6a86fa84c2861af` (v4, `check: "passed"`, `render: "3d"`, `rules: []`, published 2026-12-24 22:39 UTC+8)
-- Previous live snapshots: `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
+- Current live version: **v5** (`b53ff297cee100c7bf49` on `/p/`, update review #2780 queued for `/g/`, v4 `8466f6a86fa84c2861af` serving `/g/` until approved)
+- Current live snapshot: `b53ff297cee100c7bf49` (v5, `check: "passed"`, `render: "3d"`, `rules: []`, published 2026-12-25 00:43 UTC+8)
+- Previous live snapshots: `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
 - Recommendation status: **approved** on v3 snapshot `2867a74993c7fdcf3499` (2026-12-24 19:01 UTC+8): "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推"; `recommended: true`. (v2 was rejected: `"ai": false`.)
-- Archive: `versions/v4-20261224-2240/` (v4), `versions/v3-20261224-1857/` (v3), `versions/v2-20261224-1659/` (v2), `versions/v1-20261224-1541/` (v1)
+- Archive: `versions/v5-20261225-0045/` (v5), `versions/v4-20261224-2240/` (v4), `versions/v3-20261224-1857/` (v3), `versions/v2-20261224-1659/` (v2), `versions/v1-20261224-1541/` (v1)
 
 ## Hard Boundaries (Never Violate)
 - Stay strictly inside `/workspace/the-card-diorama/`.
@@ -75,3 +75,11 @@ Last updated: 2026-12-24 22:45 UTC+8
 1. **Retention / first-30s hook** (current avg play time ~37.5s, 0 likes across 8 plays): make the opening shot & Fog-Hood reveal faster and punchier — reduce cold-start / first-touch latency (`coldMs` / `gapMs` / `inputMs` / `heartbeat.gap` flagged in local `taptap-play quality`), add immediate tactile sound/camera juice on swing impact & veil lift, and consider a 1-tap "Quick Play Signature Hole" hero CTA right on Home so casual players hit a ball in <3 seconds instead of browsing 58 cards first.
 2. **Platform leaderboards**: add TapTap Play `leaderboards` (e.g. Best Golf IQ / Par Streak) alongside the 10 achievements.
 3. **Optional locales**: add `zh-TW`, `ja`, `ko` in `locales/` for wider TapTap Play reach.
+
+## v5 (2026-12-25 00:43 UTC+8) — published on /p/, update review #2780 queued for /g/
+- Snapshot `b53ff297cee100c7bf49` (67 files, 3.9 MiB, initial transfer ~344 KB, `check: "passed"`, `render: "3d"`, `rules: []`, NO wish linked).
+- **1-Tap Quick Play**: Featured signature-hole banner (`#quickplay`) on Home with daily rotation across 12 iconic real-OSM holes + shuffle button (`#qpshuf`), launching straight into the 3D diorama in 1 tap.
+- **Platform Leaderboards**: 2 TapTap Play leaderboards (`golf-iq`, `par-streak`) declared in `game.json`, wired via `xd-play.js` v2 on hole completion, with `#boardplat` drawer button.
+- **Tactile Juice**: Pure-strike golden sparks + 220ms subtle FOV punch + warm brass chime; richer Fog-Hood `unveil` whoosh + rising golden motes; Birdie/Eagle/Ace triad chord + vermilion pin burst.
+- **TapTap stats (as of 2026-12-25 00:20 UTC+8)**: impressions 65 · viewers 24 · players 8 · playSec 283 (~35.4s avg/play) · rounds 0 · likes 0 · comments 0.
+- **v6 Backlog**: (1) Add optional locales (`zh-TW`, `ja`, `ko`) to clear the `i18n.suggested` warning and widen TapTap Play reach; (2) Monitor v5 retention & leaderboard entries once #2780 goes live on `/g/`; (3) Further optimize cold-start / first-paint & 3D diorama lighting/shadow contrast on mobile.

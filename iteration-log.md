@@ -75,3 +75,19 @@ Requested by Danny (2026-12-24 19:05 & 19:07 UTC+8): home world map continent/co
   - Published snapshot `8466f6a86fa84c2861af` → **`check: "passed"`**, **`render: "3d"`**, **`rules: []`**, **NO wish linked**.
   - Submitted `recommend apply --snapshot 8466f6a86fa84c2861af`: queued (update review in progress for `8466f6a86fa84c2861af`; public community build live at `/p/t2drry-unveil-18`).
 - Archive: `versions/v4-20261224-2240/`.
+
+## v5 — 2026-12-25 00:45 UTC+8
+Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 players, ~35.4s avg play time, 0 likes, 0 recorded rounds, and no leaderboards).
+- **1-Tap Quick Play Signature Hole Hero CTA (`#quickplay`)**: Added a brass-and-vermilion featured-hole banner right below the world map on Home, rotating daily across 12 verified real-OSM iconic holes (Augusta #12, Pebble Beach #7, TPC Sawgrass #17, St Andrews #17, Cypress Point #16, Mission Hills Haikou Blackstone #1, Hirono #15, Kawana Fuji #15, Carnoustie #18, Merion East #11, Oakmont #8, Riviera #10) with a 1-tap **"立即挥杆 / Play Now"** launch button and a **"↻"** shuffle button — cutting time-to-first-swing from 4 taps to 1 tap (<2 seconds).
+- **TapTap Play Platform Leaderboards**: Declared 2 leaderboards in `taptap-play/game.json` (`golf-iq` — Best Golf IQ 0–200 pts, weekly & all-time; `par-streak` — Longest Par Streak, weekly & all-time), wired `xd-play.js` v2 `platform.session.begin({ board })` → `run.end({ score })` on hole finish, added `report('state')` on hole completion, and added a `#boardplat` button in the collector drawer when the host supports leaderboards.
+- **Tactile Pure-Strike, Unveil & Birdie Juice**:
+  - Pure sweet-spot strikes now trigger a golden spark burst at impact, a crisp 220ms subtle camera FOV micro-punch (-1.3°), and a layered warm brass harmonic chime (`Sound.play('pure')`).
+  - Fog-Hood `unveil()` now plays a richer linen-whoosh + warm bell resonance (`Sound.play('unveil')`) with rising golden dust motes.
+  - Birdie / Eagle / Ace hole-outs trigger a celebratory triad chord (`Sound.play('birdie')`) and vermilion-gold pin burst.
+- **QA & Visual Verification (headless Chrome + SwiftShader WebGL)**:
+  - Full Playwright audit (`qa/audit.mjs`): 462 states, 7,132 controls — caught `#qp-title` / `#qp-meta` ellipsis truncation on narrow phones, fixed by enabling natural text wrapping; all other counters 0 (clipped 0, overlaps 0, textOverlaps 0, occluded 0, small 0, smallFont 0, hOverflow 0, cjk 0, errors 0, external 0, topBar 0, chrome 0).
+  - Focused v5 Playwright verification (`qa/v5-verify.mjs`) across 320x568 / 375x667 / 390x844 / 844x390 / 1280x800 in zh & en: 0 truncation, 0 small targets, 0 CJK leaks in EN, 0 console errors; verified shuffle, 1-tap launch, pure strike, and Fog-Hood unveil; inspected screenshots visually.
+- **TapTap Play Publish**:
+  - Snapshot `b53ff297cee100c7bf49` (67 files, 4,061,966 bytes, initial transfer ~344 KB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
+  - Public community URL: `https://play.taptap.com/p/t2drry-unveil-18`; update review #2780 queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v4 `8466f6a86fa84c2861af` remains live on `/g/` until approved).
+  - Archive saved at `versions/v5-20261225-0045/`.

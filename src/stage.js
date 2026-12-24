@@ -217,7 +217,7 @@ export function strike(u){ if (!can()) return; const v=u??needle; return S.phase
 function burst(pos,color,n,up,size=0.09){ const geo=new THREE.BufferGeometry(), p=new Float32Array(n*3), v=[]; for (let i=0;i<n;i++){ p.set([pos.x,pos.y,pos.z],i*3); const a=Math.random()*6.283, s=Math.random()*1.5; v.push([Math.cos(a)*s,up*(0.4+Math.random()),Math.sin(a)*s]); }
   geo.setAttribute('position',new THREE.BufferAttribute(p,3)); const pts=new THREE.Points(geo,new THREE.PointsMaterial({color,size:size*2,transparent:true})); fx.add(pts); particles.push({pts,v,t:0,floor:pos.y}); }
 function splashRing(pos){ const m=new THREE.Mesh(new THREE.RingGeometry(0.18,0.27,28),new THREE.MeshBasicMaterial({color:0xE4F6F0,transparent:true,side:THREE.DoubleSide})); m.rotation.x=-Math.PI/2; m.position.copy(pos); m.position.y+=0.04; fx.add(m); tween(1100,k=>{ m.scale.setScalar(1+k*5); m.material.opacity=1-k; }).then(()=>disposeTree(m)); }
-function unveil(){ if (S.unveiled) return; S.unveiled=true; const depth=S.fog; Sound.play('slide'); tween(1200,k=>{ const e=ease(k); hood.userData.set(depth,0.93*(1-e),e*7,e*1.6); }); }
+function unveil(){ if (S.unveiled) return; S.unveiled=true; const depth=S.fog; Sound.play('unveil'); burst(new THREE.Vector3(0,0.8,0),0xE8CF8E,24,1.8,0.06); tween(1200,k=>{ const e=ease(k); hood.userData.set(depth,0.93*(1-e),e*7,e*1.6); }); }
 
 async function swing(u){
   const mine=S; busy=true; Sound.unlock();
@@ -237,6 +237,7 @@ async function swing(u){
   let end=move(move(S.ball,ang,carry/YD),ang+Math.PI/2,(p.drift*(carry/p.carry)+curveYd)/YD);
   S.phase='flight'; S.strokes++; S.msg=t('m_'+kind)+(lipped?' · '+t('lipped'):''); hud(); ring.visible=aimLine.visible=aimDots.visible=false;
   Sound.play(startLie==='bunker'?'bunker':(c[1]>200?'wood':'iron'));
+  if (kind==='pure'&&!lipped){ Sound.play('pure'); burst(world(start,0.22),0xFFE394,20,1.5,0.07); tween(220,k=>{ camera.fov=28-1.3*Math.sin(k*Math.PI); camera.updateProjectionMatrix(); invalidate(); }); }
   // the demo's par-3 tee shot finds the green, a few metres from the flag
   if (S.demo&&h.par===3){ const p0=pin(); end=[p0[0]+2.4,p0[1]+3.2]; }
   // flight: launch along the start line, bend with wind and spin
@@ -406,6 +407,7 @@ async function finish(){
   const sx=sealDisc; sx.userData.paint(h.slug.split('-')[0].toUpperCase(),scoreLabel(diff),h.key); sx.position.set(3.6,1.5,4.6); sx.visible=true;
   await tween(420,k=>{ sx.position.y=lerp(9,1.5,k*k); sx.scale.setScalar(lerp(1.6,1,k)); });
   if (S!==mine) return; Sound.play('stamp'); burst(new THREE.Vector3(3.6,1.4,4.6),0xC5A25D,30,1.6,0.06);
+  if (diff<0){ Sound.play('birdie'); burst(world(pin(),0.45),0xD84838,28,2.2,0.08); }
   await wait(700); if (S!==mine) return; if (!S.demo) openSeal();
 }
 export function openSeal(){

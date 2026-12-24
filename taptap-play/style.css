@@ -196,3 +196,14 @@ body.demo #backb,body.demo #sound2b,body.demo #stage .langb,body.demo #c-aerial{
 #achtoast b{font:700 14px var(--serif);color:#F4E3B8}
 #achtoast .achtx span{font-size:11px;color:#E6E0D2}
 body.demo #achtoast{display:none}
+/* v5: 1-tap Quick Play featured hole banner on Home */
+#quickplay{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid var(--brass);background:linear-gradient(135deg,rgba(29,68,51,.96),rgba(14,40,29,.96));box-shadow:0 4px 16px rgba(0,0,0,.32),inset 0 0 0 1px rgba(232,207,142,.14)}
+.qpinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qpinfo small{font:700 11px/1.2 var(--serif);color:#D9C28B;letter-spacing:.05em}
+.qpinfo b{font:700 14px/1.28 var(--serif);color:var(--cream)}
+.qpinfo span{font-size:11px;line-height:1.3;color:#C8D8CE}
+.qpacts{flex:none;display:flex;align-items:center;gap:6px}
+.qpgo{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #E8CF8E;background:linear-gradient(180deg,#B03528,#8B2118);color:var(--cream);font:700 13px var(--serif);letter-spacing:.04em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.32)}
+.qpshuf{min-width:44px;min-height:44px;font-size:17px}
+@media (max-width:360px){#quickplay{padding:8px 10px;gap:8px}.qpinfo b{font-size:14px}.qpgo{padding:0 11px;font-size:12px}}
+@media (orientation:landscape) and (max-height:500px){#quickplay{padding:6px 10px;margin-bottom:6px}}
