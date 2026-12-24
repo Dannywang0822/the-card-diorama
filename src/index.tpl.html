@@ -16,13 +16,14 @@
 <main id="home">
   <header class="bar">
     <div class="brand"><h1 data-t="title"></h1><p data-t="brandSub"></p></div>
+    <button class="icon" id="achb" data-a="achAria"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="#962820" stroke="#C5A25D" stroke-width="1.4"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="#E8CF8E" stroke-width=".8" stroke-dasharray="1.6 1.4"/><path d="M12 7.9l1.25 2.6 2.85.38-2.08 1.98.52 2.83L12 14.3l-2.54 1.39.52-2.83-2.08-1.98 2.85-.38z" fill="#E8CF8E"/></svg></button>
     <button class="icon" id="soundb" data-a="sound">♪</button>
     <button class="icon txt langb" data-a="langAria" data-t="langBtn"></button>
     <button class="icon" id="infob" data-a="about"><em>i</em></button>
   </header>
   <nav id="tabs"></nav>
   <div id="scroll">
-    <figure id="route"><canvas id="routec" width="720" height="240"></canvas><figcaption><span id="routehint"></span><span id="routekm"></span></figcaption></figure>
+    <figure id="route"><div id="routewrap"><canvas id="routec" width="720" height="240"></canvas><div id="maplabels" aria-hidden="true"></div></div><figcaption><span id="routehint"></span><span id="routekm"></span></figcaption></figure>
     <div id="grid"></div>
   </div>
   <footer id="homebar">
@@ -77,6 +78,7 @@
 
 <div id="loading" hidden role="status"><div class="box"><i></i><p id="loadmsg"></p><div class="row"><button class="btn" id="retryb" data-t="retry" hidden></button><button class="btn ghost" id="loadclose" data-t="close" hidden></button></div></div></div>
 <div id="toast" role="status"></div>
+<div id="achtoast" role="status" aria-live="polite"></div>
 <div id="playAnchor" data-feed-anchor aria-hidden="true"></div>
 <div id="tapdot" aria-hidden="true"></div>
 
@@ -109,6 +111,16 @@
     <p class="muted" data-t="aboutBrand"></p>
     <button class="btn ghost wide" id="resetb" data-t="reset"></button>
     <button class="btn wide" data-close data-t="close"></button>
+  </div>
+</div>
+
+<div class="sheet" id="achsheet" hidden>
+  <div class="card left" role="dialog" aria-modal="true" aria-labelledby="ach-title">
+    <div class="achhead"><h2 id="ach-title" data-t="achTitle"></h2><span id="ach-count"></span></div>
+    <div class="achbar" aria-hidden="true"><i id="ach-fill"></i></div>
+    <ul id="achlist"></ul>
+    <button class="btn ghost wide" id="achplat" data-t="achPlatform" hidden></button>
+    <button class="btn wide" id="achclose" data-close data-t="close"></button>
   </div>
 </div>
 

@@ -52,3 +52,26 @@ Requested by Danny: (17:1x) bottom of the screen was covered on his phone, add d
 - Published snapshot `2867a74993c7fdcf3499`: check passed, live, render 3d, rules [], no wish. Package 67 files, 4,021,904 bytes (3.8 MiB); first screen ~0.3 MiB (330,951 bytes).
 - `recommend apply --snapshot 2867a74993c7fdcf3499`: queued (position 1) at 18:57 UTC+8, review started 18:57, **approved** 19:01 UTC+8 — "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推". `recommended: true`; community URL now https://play.taptap.com/g/t2drry-unveil-18.
 - Archive: `versions/v3-20261224-1857/`.
+
+## v4 — 2026-12-24 22:40 UTC+8
+Requested by Danny (2026-12-24 19:05 & 19:07 UTC+8): home world map continent/coastline outlines + major city names, plus full TapTap Play achievement system (`xd-play.js` + in-game wax-seal badges & toast).
+- **World map coastlines & bilingual cities (`src/world.js`, `src/app.js`, `style.css`)**:
+  - Baked lightweight offline continent/island outlines (with Caspian Sea cutout) into `src/world.js` — zero external network requests.
+  - Added deep-pine land fill (`rgba(143,176,138,.17)`), hairline brass coast (`rgba(197,162,93,.42)`), hollow brass city anchors, and crisp >=11 px DOM bilingual city labels (`旧金山/纽约/伦敦/迪拜/上海/东京/新加坡/悉尼` & `San Francisco/New York/London/Dubai/Shanghai/Tokyo/Singapore/Sydney`, tiered by viewport width with collision-free placement).
+- **Achievement system (`src/achieve.js`, `taptap-play/game.json`, `taptap-play/locales/{zh-CN,en}.json`)**:
+  - Declared 10 platform achievements in `game.json` + localized `_achievements` in `locales/zh-CN.json` and `locales/en.json`: `first-veil`, `birdie-seal`, `eagle-crest`, `silk-green`, `champ-nerve`, `globe-trotter`, `collector-five`, `collector-18`, `long-haul`, `china-heritage`.
+  - Wired `xd-play.js` (`api: 2`) platform handshake, cross-device unlock sync, `session.begin/event/end` reporting (guarded off during AI demo mode), and `shell.open({ tab: 'achievements' })` button.
+  - Added museum-grade wax-seal achievement drawer (`#achsheet`), home header seal badge (`#achb`), and animated vermilion wax-seal unlock toast (`#achtoast`).
+- **QA & bug fixes before publish**:
+  - Fixed `placeAchToast()` safe-area calculation: `--st` is a CSS `max(...)` expression whose `parseFloat` returned `NaN` (0), placing the toast behind the TapTap Play host top bar; switched to reading resolved bounds from `#playAnchor.getBoundingClientRect()`.
+  - Fixed stale toast lingering across screen transitions by calling `hideAchToast()` in `home()`, `openCourse()`, `backToCourse()`, and `nextHole()` (cleared all 53 `textOverlaps` on `course-after` / `home-after`).
+  - Fixed `errors.runtime` Permissions-Policy violation from `navigator.clipboard.writeText` inside sandboxed iframes by falling back cleanly when `window.self !== window.top`.
+- **Verification**:
+  - `qa/audit-taptap.json`: **462 states, 6,942 controls** across 320/375/390/412/1280/844x390 (zh+en), safe-area, and feed-overlay viewports — **every counter 0** (clipped 0, overlaps 0, textOverlaps 0, occluded 0, small 0, smallFont 0, hOverflow 0, truncated 0, cjk 0, errors 0, external 0, topBar 0, chrome 0).
+  - `qa/v4/platform.mjs` (mock TapTap Play host): human mode connected/synced, unlocked & reported 4 achievements, opened platform tab, 0 errors; AI demo mode unlocked 0 achievements, showed 0 toasts, 0 store messages, 0 errors.
+  - Visual screenshot review confirmed crisp world map, clean achievement sheet, and properly positioned bilingual unlock toast below the host top bar.
+- **TapTap Play publish**:
+  - `taptap-play check`: passed (67 files, 3.9 MiB / 64 MiB, 10 platform achievements, ~0.3 MiB initial transfer).
+  - Published snapshot `8466f6a86fa84c2861af` → **`check: "passed"`**, **`render: "3d"`**, **`rules: []`**, **NO wish linked**.
+  - Submitted `recommend apply --snapshot 8466f6a86fa84c2861af`: queued (update review in progress for `8466f6a86fa84c2861af`; public community build live at `/p/t2drry-unveil-18`).
+- Archive: `versions/v4-20261224-2240/`.

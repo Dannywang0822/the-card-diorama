@@ -13,3 +13,5 @@ qa/v3/*.bak*
 qa/v3/*.png
 qa/v3/quality*/report.html
 qa/v3/quality*/shots/
+screenshots/v4/
+qa/v4/

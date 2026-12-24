@@ -8,7 +8,7 @@ const v1=process.argv.includes('--v1')?process.argv[process.argv.indexOf('--v1')
 const dir=process.argv.includes('--web')?ROOT:v1||join(ROOT,'taptap-play');
 const tag=v1?'v1':process.argv.includes('--web')?'web':'taptap';
 const VPS=[[320,568,2],[375,667,2],[390,844,3],[412,915,2.625],[1280,720,1],[844,390,3]];
-const shots=join(ROOT,'screenshots/v3'); mkdirSync(shots,{recursive:true});
+const shots=join(ROOT,process.env.SHOTS||'screenshots/v4'); mkdirSync(shots,{recursive:true});
 const s=await serve(dir), browser=await launch();
 const HI=()=>{ window.__tier='hi'; };
 const report={ tag, states:0, controls:0, clipped:[], overlaps:[], textOverlaps:[], occluded:[], small:[], smallFont:[], hOverflow:[], truncated:[], cjk:[], errors:[], external:[], topBar:[], chrome:[] };
@@ -16,7 +16,7 @@ const report={ tag, states:0, controls:0, clipped:[], overlaps:[], textOverlaps:
 function measure(){ // runs in the page
   const vis=e=>{ for (let n=e;n&&n.nodeType===1;n=n.parentElement){ const c=getComputedStyle(n); if (c.display==='none'||c.visibility==='hidden'||+c.opacity===0) return false; } const r=e.getBoundingClientRect(); return r.width>0.5&&r.height>0.5; };
   const open=s=>{ const e=document.querySelector(s); return e&&vis(e)?e:null; };
-  const top=open('#loading')||open('#seal')||open('#export')||open('#about')||open('#info');
+  const top=open('#loading')||open('#seal')||open('#export')||open('#about')||open('#achsheet')||open('#info');
   const layers=top?[top]:[...document.body.children].filter(e=>!['SCRIPT','STYLE','CANVAS'].includes(e.tagName)&&!['toast','splash'].includes(e.id)&&vis(e));
   const all=layers.flatMap(l=>[l,...l.querySelectorAll('*')]).filter(vis);
   const name=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+(e.className&&typeof e.className==='string'?'.'+e.className.split(' ')[0]:''))+(e.dataset?.n?'['+e.dataset.n+']':e.dataset?.slug?'['+e.dataset.slug+']':e.dataset?.s?'['+e.dataset.s+']':e.dataset?.tab?'['+e.dataset.tab+']':'');
@@ -81,6 +81,7 @@ async function run([w,h,dpr],lang,safe,feed){
   await check('home',1);
   for (const tab of ['all','cn','europe']){ await page.click('#tabs button[data-tab='+tab+']'); await nap(900); await check('home-'+tab,tab==='cn'); }
   await page.click('#infob'); await check('about',1); await page.click('#about [data-close]');
+  await page.click('#achb'); await check('achievements',1); await page.evaluate(()=>{ document.querySelector('#achsheet .card').scrollTop=9999; }); await check('achievements-bottom'); await page.click('#achclose');
   await u(()=>window.__u18.openCourse('st-andrews-old-course')); await check('course',1);
   await u(()=>window.__u18.openCourse('mission-hills-golf-club-haikou-blackstone')); await nap(500); await check('course-china',1);
   // loading failure with retry
@@ -95,6 +96,9 @@ async function run([w,h,dpr],lang,safe,feed){
   await page.click('#putt-l'); await page.click('#putt-l'); await check('putting-aim');
   for (let i=0;i<6;i++){ const st=await u(()=>window.__u18.state); if (st.phase==='done') break; const p=await u(()=>window.__u18.debug.solvePutt()); await u(p=>window.__u18.stage.strike(p),p); await waitPhase(['putt','done']); }
   await page.waitForSelector('#seal',{state:'visible',timeout:60000}); await nap(700); await check('seal',1);
+  await page.waitForFunction(()=>document.querySelector('#achtoast').classList.contains('on'),null,{timeout:8000}).catch(()=>report.errors.push(key+' no achievement toast after sealing'));
+  await nap(500); await check('ach-toast',1);
+  const achN=await u(()=>Object.keys(window.__u18.save.ach||{}).length); if (!achN) report.errors.push(key+' no achievement unlocked after sealing');
   await page.click('#returnb'); await nap(500); await check('course-after');
   await page.click('#cback'); await nap(600); await page.click('#tabs button[data-tab=sig]'); await nap(600); await check('home-after',1);
   await page.click('#exportb'); await nap(600); await check('scorecard',1); await page.click('#export [data-close]');

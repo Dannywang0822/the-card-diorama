@@ -16,6 +16,48 @@
       "Casual"
     ]
   },
+  "_achievements": {
+    "first-veil": {
+      "name": "First Veil Lifted",
+      "goal": "Complete and seal your first hole"
+    },
+    "birdie-seal": {
+      "name": "Birdie Seal",
+      "goal": "Score a birdie or better on any hole"
+    },
+    "eagle-crest": {
+      "name": "Eagle Crest",
+      "goal": "Score an eagle or better on any hole"
+    },
+    "silk-green": {
+      "name": "Silk Green",
+      "goal": "Sink a one-putt on the close-up green"
+    },
+    "champ-nerve": {
+      "name": "Champ's Nerve",
+      "goal": "Score par or better in Champ difficulty"
+    },
+    "globe-trotter": {
+      "name": "Globe Trotter",
+      "goal": "Seal holes in 3 different regions"
+    },
+    "collector-five": {
+      "name": "Collector V",
+      "goal": "Seal 5 distinct holes"
+    },
+    "collector-18": {
+      "name": "Collector XVIII",
+      "goal": "Seal 18 distinct holes"
+    },
+    "long-haul": {
+      "name": "Long-Haul Flight",
+      "goal": "Fly 10,000 km in total on the world map"
+    },
+    "china-heritage": {
+      "name": "China Heritage",
+      "goal": "Seal a hole on a course in China or Hong Kong"
+    }
+  },
   "ui": {
     "title": "UNVEIL 18",
     "subtitle": "58 Courses · Blind Diorama",

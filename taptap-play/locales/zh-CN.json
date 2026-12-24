@@ -16,6 +16,48 @@
       "休闲"
     ]
   },
+  "_achievements": {
+    "first-veil": {
+      "name": "初掀云雾",
+      "goal": "完成并盖印第一个球洞"
+    },
+    "birdie-seal": {
+      "name": "小鸟蜡印",
+      "goal": "任一球洞打出小鸟或更好成绩"
+    },
+    "eagle-crest": {
+      "name": "老鹰徽章",
+      "goal": "任一球洞打出老鹰或更好成绩"
+    },
+    "silk-green": {
+      "name": "一推入洞",
+      "goal": "在近景果岭上一推入洞"
+    },
+    "champ-nerve": {
+      "name": "锦标赛胆识",
+      "goal": "锦标赛难度下打出标准杆或更好"
+    },
+    "globe-trotter": {
+      "name": "跨洲巡礼",
+      "goal": "在 3 个不同大洲盖印球洞"
+    },
+    "collector-five": {
+      "name": "藏家五洞",
+      "goal": "累计盖印 5 个不同球洞"
+    },
+    "collector-18": {
+      "name": "十八洞藏家",
+      "goal": "累计盖印 18 个不同球洞"
+    },
+    "long-haul": {
+      "name": "万里巡场",
+      "goal": "世界地图累计航程达 10,000 km"
+    },
+    "china-heritage": {
+      "name": "华夏名场",
+      "goal": "在中国或中国香港的球场盖印一个球洞"
+    }
+  },
   "ui": {
     "title": "掀雾一杆",
     "subtitle": "58 座名场 · 盲打沙盘",

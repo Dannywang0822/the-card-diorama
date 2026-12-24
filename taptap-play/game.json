@@ -33,5 +33,91 @@
   "demo": {
     "maxMs": 22000,
     "end": "restart"
-  }
+  },
+  "achievements": [
+    {
+      "id": "first-veil",
+      "name": "初掀云雾",
+      "goal": "完成并盖印第一个球洞",
+      "kind": "event",
+      "target": 1,
+      "icon": "crescent"
+    },
+    {
+      "id": "birdie-seal",
+      "name": "小鸟蜡印",
+      "goal": "任一球洞打出小鸟或更好成绩",
+      "kind": "event",
+      "target": 1,
+      "icon": "starletter"
+    },
+    {
+      "id": "eagle-crest",
+      "name": "老鹰徽章",
+      "goal": "任一球洞打出老鹰或更好成绩",
+      "kind": "event",
+      "target": 1,
+      "icon": "peak"
+    },
+    {
+      "id": "silk-green",
+      "name": "一推入洞",
+      "goal": "在近景果岭上一推入洞",
+      "kind": "event",
+      "target": 1,
+      "icon": "lotus"
+    },
+    {
+      "id": "champ-nerve",
+      "name": "锦标赛胆识",
+      "goal": "锦标赛难度下打出标准杆或更好",
+      "kind": "event",
+      "target": 1,
+      "icon": "podium"
+    },
+    {
+      "id": "globe-trotter",
+      "name": "跨洲巡礼",
+      "goal": "在 3 个不同大洲盖印球洞",
+      "kind": "count",
+      "target": 3,
+      "unit": "大洲",
+      "icon": "sail"
+    },
+    {
+      "id": "collector-five",
+      "name": "藏家五洞",
+      "goal": "累计盖印 5 个不同球洞",
+      "kind": "count",
+      "target": 5,
+      "unit": "洞",
+      "icon": "pearls"
+    },
+    {
+      "id": "collector-18",
+      "name": "十八洞藏家",
+      "goal": "累计盖印 18 个不同球洞",
+      "kind": "count",
+      "target": 18,
+      "unit": "洞",
+      "icon": "vault"
+    },
+    {
+      "id": "long-haul",
+      "name": "万里巡场",
+      "goal": "世界地图累计航程达 10,000 km",
+      "kind": "count",
+      "target": 10000,
+      "unit": "km",
+      "icon": "ferry"
+    },
+    {
+      "id": "china-heritage",
+      "name": "华夏名场",
+      "goal": "在中国或中国香港的球场盖印一个球洞",
+      "kind": "event",
+      "target": 1,
+      "icon": "gate"
+    }
+  ]
 }
