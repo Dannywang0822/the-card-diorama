@@ -59,18 +59,19 @@ body[data-mode=stage] #home,body[data-mode=stage] #course,body[data-mode=course]
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:2px 9px;border-radius:22px;background:rgba(12,34,25,.82);border:1px solid rgba(197,162,93,.5);font-size:11px;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums;min-width:0}
 .chip.link{flex:none;min-width:48px;color:#FFE3A1;text-decoration:none;font:700 11px var(--serif)}
 #c-arrow{display:inline-block;font-size:17px;color:#FFE3A1;flex:none}
-#gap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none}
+#gap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none}
 #status{font:400 11px/1.35 var(--serif);text-align:center;margin:0 8px 4px;padding:3px 10px;border-radius:10px;background:rgba(12,34,25,.8);max-width:calc(100% - 16px)}
 #status:empty{display:none}
-#tray{flex:none;padding:8px 8px calc(8px + var(--sb));background:var(--cream);color:var(--pine);border-top:2px solid var(--brass);border-radius:14px 14px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.35)}
-.row{display:flex;gap:6px;margin-bottom:6px}.row.last{margin:0}
+/* the control dock floats above whatever the host draws along the bottom edge */
+#tray{flex:none;margin:0 6px var(--sb);padding:6px 8px;background:var(--cream);color:var(--pine);border:1px solid var(--brass);border-top-width:2px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.row{display:flex;gap:6px;margin-bottom:4px}.row.last{margin:0}
 .strat{flex:1;min-width:0;min-height:44px;border:1px solid rgba(23,56,42,.3);border-radius:4px;font:700 12px var(--serif)}
 .strat.on{background:var(--pine);color:var(--cream)}
 .sq{width:44px;height:44px;flex:none;border:1px solid rgba(23,56,42,.3);border-radius:4px;font:400 20px var(--serif)}
 .club{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:6px;align-self:center;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
 .club b{font:700 20px var(--serif)}.club span{font-size:11px}
 #slope{font:400 11px/1.4 var(--serif);text-align:center;margin-bottom:5px;min-height:32px;display:flex;align-items:center;justify-content:center}
-#swingb{flex:1;min-width:0;height:64px;border-radius:6px;background:var(--pine);color:var(--cream);touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 12px}
+#swingb{flex:1;min-width:0;height:56px;border-radius:6px;background:var(--pine);color:var(--cream);touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 12px}
 .meter{position:relative;display:block;width:100%;height:14px;border-radius:7px;background:linear-gradient(90deg,#8d6d33,#e8cf8e,#8d6d33)}
 .meter i{position:absolute;top:0;bottom:0}
 #sweet{background:var(--wax);left:46.5%;width:7%;box-shadow:inset 0 0 0 1px #F4EFE4}
@@ -117,7 +118,7 @@ body[data-mode=stage] #home,body[data-mode=stage] #course,body[data-mode=course]
 @media (max-width:360px){#stage .brand h1{font-size:14px;letter-spacing:0;-webkit-line-clamp:3}#stage .bar{gap:4px;padding-left:6px;padding-right:6px}}
 @media (max-height:600px){#routec{max-height:84px}#route{margin-bottom:6px}}
 /* short phones: keep every course card shorter than the list viewport, even with safe-area insets */
-@media (max-height:600px){.cardb canvas{aspect-ratio:3/2}.rail{padding:3px 6px 4px}}
+@media (max-height:700px){.cardb canvas{aspect-ratio:3/2}.rail{padding:3px 6px 4px}}
 button *{pointer-events:none}
 #home,#course,#stage{padding-right:var(--safe-right)}
 /* phone held sideways: tray beside the model, shorter cards */
@@ -130,3 +131,33 @@ button *{pointer-events:none}
   #grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cardb canvas{aspect-ratio:2/1}.rail b{min-height:0;white-space:normal}.rail span{white-space:nowrap}
   #tabs{flex-wrap:nowrap}#tabs button{padding:0 6px;font-size:12px}
 }
+
+/* stage header stays compact so the model gets the middle of the screen */
+#stage>header{padding-top:calc(5px + var(--st));padding-bottom:4px}
+#stage .brand h1{font-size:15px}
+#chips{margin-top:4px}
+#playAnchor{position:fixed;left:8px;right:calc(8px + var(--safe-right));top:var(--st);bottom:var(--sb);pointer-events:none;z-index:0}
+/* feed demo: the hole, the wind, the tempo bar and one invitation */
+#takeb{display:none;min-height:44px;padding:0 22px;margin-bottom:4px;border-radius:22px;border:1px solid #E8CF8E;background:rgba(150,40,32,.94);color:var(--cream);font:700 14px var(--serif);letter-spacing:.06em;pointer-events:auto;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+body.demo #takeb{display:block;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+body.demo #status{display:none}
+body.demo #tray{margin-left:14px;margin-right:calc(14px + var(--safe-right))}
+body.demo #tray .strats,body.demo #tray .clubs,body.demo #slope,body.demo #bagb{display:none}
+body.demo #tray.locked #swingb{opacity:1}
+body.demo #backb,body.demo #sound2b,body.demo #stage .langb,body.demo #c-aerial{visibility:hidden}
+#tapdot{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 0 2px rgba(23,56,42,.5);opacity:0;pointer-events:none;z-index:9}
+#tapdot.on{animation:tapdot .7s ease-out}
+@keyframes tapdot{0%{opacity:0;transform:scale(1.6)}25%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(.55)}}
+.sheet{padding-bottom:var(--sb)}
+#cbody{margin-bottom:var(--sb);padding-bottom:18px}
+.card{padding-bottom:12px}
+#toast{z-index:11}
+#chips{position:relative;z-index:1}
+@media (orientation:portrait) and (max-width:599px){#c-elev{margin-left:auto}}
+/* the right-hand rail while watching: controls stay clear, the header shade still spans the frame */
+#stage>header{margin-right:calc(-1 * var(--safe-right));padding-right:calc(10px + var(--safe-right))}
+@media (max-height:740px){.card{gap:4px;padding-top:8px}.card .kicker{display:none}#sealc{width:76px}.card h2{font-size:16px}.stats b{font-size:16px}.stats div{padding:2px}#status{margin-bottom:2px}}
+#course .brand h1{-webkit-line-clamp:3}
+@media (max-width:360px){#course .brand h1{font-size:15px}}
+@media (max-height:600px) and (orientation:portrait){#route{display:none}.cardb canvas{aspect-ratio:2/1}.rail b{min-height:0}}

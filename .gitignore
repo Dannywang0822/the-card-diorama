@@ -8,3 +8,8 @@ taptap-play/.taptap-play.json
 taptap-play/.xd-quality/
 taptap-play/.xd-review/
 screenshots/v2/
+screenshots/v3/
+qa/v3/*.bak*
+qa/v3/*.png
+qa/v3/quality*/report.html
+qa/v3/quality*/shots/

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { t, cname, lang } from './i18n.js';
 import { Sound } from './audio.js';
-import { rng, canvas, tex, tableTexture, drawSeal } from './textures.js';
+import { rng, canvas, tex, tableTexture, drawSeal, QUALITY } from './textures.js';
 import { buildTerrain, makeLie, HALF_L, HALF_W, BASE_Y } from './terrain.js';
 import { makePlinth, makeHood, makeFlag, makeSealDisc } from './diorama.js';
 import { scoreLabel } from './scorecard.js';
@@ -26,28 +26,37 @@ let S=null;                       // current hole session
 let vw=1, vh=1, pr=1, running=false, dirty=4, shadowDirty=true, last=0, lastRender=0, rendered=0, slowFrames=0, didRender=false;
 const tweens=[]; let particles=[];
 const tween=(dur,fn)=>new Promise(res=>tweens.push({t:0,dur:dur/speed,fn,res,id:S}));
-const wait=ms=>new Promise(r=>setTimeout(r,ms/speed));
+export const wait=ms=>tween(ms,()=>{});   // on the render clock, so a paused game pauses its timers too
+let paused=false, maxPr=2, frames=[], aimDots;
 const invalidate=(n=2)=>{ dirty=Math.max(dirty,n); };
 const bag=()=>BAGS[save.bag]||BAGS.classic;
 
 function init(){
   if (renderer) return true;
-  try{ renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:(window.devicePixelRatio||1)<1.5,powerPreference:'high-performance'}); }catch(e){ return false; }
-  pr=Math.min(window.devicePixelRatio||1,1.5); renderer.setPixelRatio(pr);
-  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap; renderer.shadowMap.autoUpdate=false;
+  // a phone GPU gets the full look; a browser drawing WebGL on the CPU gets a light tier it can keep up with
+  QUALITY.soft=false; try{ const g=document.createElement('canvas').getContext('webgl2'), x=g&&g.getExtension('WEBGL_debug_renderer_info'); QUALITY.soft=/swiftshader|llvmpipe|softpipe|software/i.test(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):''); g?.getExtension('WEBGL_lose_context')?.loseContext(); }catch{}
+  if (window.__tier==='hi') QUALITY.soft=false;
+  try{ renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:!QUALITY.soft,powerPreference:'high-performance'}); }catch(e){ return false; }
+  const caps=renderer.capabilities;
+  QUALITY.low=QUALITY.soft||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;
+  QUALITY.aniso=Math.min(8,caps.getMaxAnisotropy()); QUALITY.maxTex=Math.min(QUALITY.soft?1024:2048,caps.maxTextureSize);
+  maxPr=pr=Math.min(window.devicePixelRatio||1,QUALITY.soft?1:QUALITY.low?2:2.5); renderer.setPixelRatio(pr);
+  renderer.shadowMap.enabled=!QUALITY.soft; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
   scene=new THREE.Scene(); scene.background=new THREE.Color('#0d241b');
   camera=new THREE.PerspectiveCamera(28,1,0.5,900); probe=camera.clone();
   scene.add(new THREE.HemisphereLight(0xdfe8f0,0x3a3020,1.5));
-  sun=new THREE.DirectionalLight(0xffe2b0,2.3); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias=-0.0008; sun.shadow.normalBias=0.03;
-  const sc=sun.shadow.camera; sc.left=sc.bottom=-20; sc.right=sc.top=20; sc.near=1; sc.far=120; scene.add(sun,sun.target);
+  sun=new THREE.DirectionalLight(0xffe2b0,2.3); sun.castShadow=true; sun.shadow.mapSize.set(QUALITY.low?1024:2048,QUALITY.low?1024:2048); sun.shadow.bias=-0.0008; sun.shadow.normalBias=0.03;
+  const sc=sun.shadow.camera; sc.left=sc.bottom=-15.5; sc.right=sc.top=15.5; sc.near=1; sc.far=120; scene.add(sun,sun.target);
   const fill=new THREE.DirectionalLight(0xbcd4ff,0.35); fill.position.set(20,15,10); scene.add(fill);
+  const rimL=new THREE.DirectionalLight(0xfff0d0,0.55); rimL.position.set(6,8,-26); scene.add(rimL);
   table=new THREE.Mesh(new THREE.PlaneGeometry(190,190),new THREE.MeshLambertMaterial({map:tableTexture()})); table.rotation.x=-Math.PI/2; table.position.y=BASE_Y-1.2; table.receiveShadow=true; scene.add(table);
   plinth=makePlinth(); hood=makeHood(); flag=makeFlag(); flag.scale.setScalar(1.35); sealDisc=makeSealDisc();
   scene.add(plinth,hood,flag,sealDisc);
   ball=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,10),new THREE.MeshStandardMaterial({color:0xfffdf4,roughness:0.25,emissive:0x777060})); scene.add(ball);
   ring=new THREE.Group(); const rm=new THREE.MeshBasicMaterial({color:0xFFE3A1,transparent:true,opacity:0.95,depthTest:false,side:THREE.DoubleSide});
   for (const [a,b] of [[0.52,0.66],[0.09,0.17]]){ const m=new THREE.Mesh(new THREE.RingGeometry(a,b,28),rm); m.rotation.x=-Math.PI/2; m.renderOrder=20; ring.add(m); } scene.add(ring);
-  aimLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xFFE9B5,dashSize:0.32,gapSize:0.24,transparent:true,opacity:0.9,depthTest:false})); aimLine.renderOrder=19; scene.add(aimLine);
+  aimLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xFFE9B5,dashSize:0.32,gapSize:0.24,transparent:true,opacity:0.9,depthTest:false})); aimLine.renderOrder=19; scene.add(aimLine); aimLine.material.visible=false;
+  aimDots=new THREE.InstancedMesh(new THREE.SphereGeometry(0.075,10,8),new THREE.MeshBasicMaterial({color:0xFFE29A,depthTest:false,transparent:true}),40); aimDots.renderOrder=19; aimDots.frustumCulled=false; aimDots.count=0; scene.add(aimDots);
   const dg=new THREE.BufferGeometry(), dp=new Float32Array(90*3), r=rng('dust'); for (let i=0;i<90;i++) dp.set([(r()-0.5)*2*HALF_W, 0.8+r()*2.6, (r()-0.5)*2*HALF_L],i*3);
   dg.setAttribute('position',new THREE.BufferAttribute(dp,3)); dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf4e3b0,size:2.4,sizeAttenuation:false,transparent:true,opacity:0.6,depthTest:false})); scene.add(dust);
   fx=new THREE.Group(); scene.add(fx);
@@ -108,12 +117,13 @@ function autoAim(){ const c=bag()[S.club]; return angTo(S.ball,linePoint(S.ball,
 
 /* ---------- opening a hole ---------- */
 export function setHooks(h){ hooks=h; }
-export function open(hole){
+export function open(hole, opts={}){
   if (!init()) return false;
+  const keep=S&&S.hole.key===hole.key?S.terrain:null; if (keep) S.terrain=null;
   clearSession();
   const course=BY[hole.slug];
-  S={ hole, course, mode:save.mode, s:HALF_L/hole.halfL, phase:'swing', strokes:0, putts:0, pen:0, acc:[], shots:[], sand:false, rough:false, strat:'safe', msg:t('aimHint') };
-  S.lie=makeLie(hole); S.terrain=buildTerrain(hole,true); scene.add(S.terrain.group);
+  S={ hole, course, mode:save.mode, s:HALF_L/hole.halfL, phase:'swing', strokes:0, putts:0, pen:0, acc:[], shots:[], sand:false, rough:false, strat:'safe', msg:t(opts.takeover?'yourTurn':'aimHint'), demo:!!opts.demo };
+  S.lie=makeLie(hole); S.terrain=keep||buildTerrain(hole,true); if (!keep) scene.add(S.terrain.group); busy=false; hood.visible=true;
   S.ball=[...hole.line[0]]; S.lieNow='tee'; S.wind=makeWind(course); S.club=autoClub(); S.aim=autoAim();
   const p=pin(); flag.position.copy(world(p)); flag.rotation.set(0,0,0);
   flag.rotation.y=Math.atan2(S.wind.tail,S.wind.cross); flag.rotation.z=0;
@@ -121,16 +131,31 @@ export function open(hole){
   const a=hole.line[0][1]*S.s, b=p[1]*S.s; S.fog=clamp(a+(b-a)*0.4+HALF_L,6,2*HALF_L*0.78); hood.userData.set(S.fog,0.93); hood.userData.paint();
   sun.position.set(-14,30,12);
   $('#seal').hidden=true; dust.visible=true;
-  labels(); hud(); shadowDirty=true; resize(); updateAim();
-  if (!running){ running=true; last=performance.now(); requestAnimationFrame(loop); }
+  dust.visible=false; labels(); hud(); shadowDirty=true; resize(); updateAim();
+  if (QUALITY.soft){ lighten(scene); if (!keep) stage(); }
+  start();
   return true;
 }
+let raf=0;
+function lighten(root){ const f=m=>m.isMeshStandardMaterial?new THREE.MeshLambertMaterial({map:m.map,color:m.color,emissive:m.emissive,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,side:m.side,alphaTest:m.alphaTest}):m;
+  root.traverse(o=>{ if (o.material&&o.parent!==hood.children[0]) o.material=Array.isArray(o.material)?o.material.map(f):f(o.material); }); }
+/* software tier: let shaders compile a few objects per frame instead of in one long stall */
+let pending=[];
+function stage(){ pending=[]; scene.traverse(o=>{ if ((o.isMesh||o.isLine||o.isPoints)&&o.visible&&o!==S.terrain.group.children[0]){ o.visible=false; pending.push(o); } }); }
+function reveal(){ if (!pending.length) return; const key=o=>[].concat(o.material).map(m=>m.type+!!m.map+!!m.transparent+!!m.vertexColors).join()+!!o.isInstancedMesh; const k=key(pending[0]); pending=pending.filter(o=>key(o)!==k||(o.visible=true,false)); invalidate(); }
+function start(){ if (!running&&!paused){ running=true; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); } }
 export function close(){ clearSession(); running=false; }
+/** host pause: draw the current frame, then stop the clock */
+export function setPaused(v){ paused=v; if (v){ if (renderer&&S){ place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh); if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; } renderer.render(S.putt?S.putt.scene:scene,camera); } running=false; } else if (S) start(); }
+/* demo hands: move the aim like a player weighing the shot, then walk the tempo bar onto a mark */
+export function sway(ms){ const a0=S.aim; return tween(ms,k=>{ S.aim=a0+Math.sin(k*Math.PI*2)*7*RAD*(1-k*0.3); updateAim(); }); }
+export function meterTo(u,ms){ S.hold=true; const from=needle; return tween(ms,k=>{ needle=lerp(from,u,ease(k)); $('#needle').style.left=(needle*100).toFixed(1)+'%'; }); }
+export function demoGreen(m){ const p=pin(); S.ball=[p[0]+m*0.35,p[1]+m*0.94]; S.lieNow='green'; S.strokes=Math.max(1,S.hole.par-2); S.unveiled=true; if (S.tracer) S.tracer.visible=false; ball.visible=true; busy=false; startPutting(); }
 export function labels(){
   if (!S) return; const h=S.hole;
-  $('#h-title').textContent=t('hole',{n:h.n})+' · '+cname(S.course);
+  $('#h-title').textContent=cname(S.course);
   const now=new Intl.DateTimeFormat('en-GB',{timeZone:h.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
-  $('#h-sub').textContent=[t('par',{p:h.par}),h.yards+' '+t('yd'),t('q'+h.q),t(S.mode)].join(' · ');
+  $('#h-sub').textContent=[t('hole',{n:h.n}),t('par',{p:h.par}),h.yards+' '+t('yd'),t(S.mode)].join(' · ');
   plinth.userData.paint({ title:cname(S.course), line:'#'+h.n+'  Par '+h.par+'  '+h.yards+' '+t('yd')+'  '+now, north:-h.bearing*RAD });
   hood.userData.paint(); invalidate(3);
 }
@@ -159,11 +184,12 @@ export function hud(){
 }
 function updateAim(){
   if (!S) return;
-  ring.visible=aimLine.visible=false; if (S.phase!=='swing'){ invalidate(); return; }
+  ring.visible=aimLine.visible=aimDots.visible=false; if (S.phase!=='swing'){ invalidate(); return; }
   const c=bag()[S.club], p=predict(S.aim,c,S.strat), champ=S.mode==='champ';
   const len=champ?Math.min(60,p.carry)/YD:p.carry/YD;
   const pts=[]; for (let i=0;i<=24;i++) pts.push(world(move(S.ball,S.aim,len*i/24),0.3));
   aimLine.geometry.setFromPoints(pts); aimLine.computeLineDistances(); aimLine.visible=true;
+  { const curve=new THREE.CatmullRomCurve3(pts), n=Math.max(2,Math.min(40,Math.round(curve.getLength()/0.34))); for (let i=0;i<n;i++){ const q=curve.getPoint((i+1)/n); m4.makeTranslation(q.x,q.y,q.z); aimDots.setMatrixAt(i,m4); } aimDots.count=n; aimDots.instanceMatrix.needsUpdate=true; aimDots.visible=true; }
   if (!champ){ ring.position.copy(world(p.end,0.34)); ring.visible=true; }
   invalidate();
 }
@@ -199,18 +225,20 @@ async function swing(u){
   const e=u-0.5, miss=Math.max(0,Math.abs(e)-m.pure), sign=Math.sign(e);
   const kind=miss===0?'pure':e<0?(Math.abs(e)>0.22?'hook':'pull'):(Math.abs(e)>0.22?'slice':'push');
   S.acc.push(Math.max(0,1-Math.abs(e)*2));
-  let spread=(Math.random()-0.5)*0.035*strat.spread*(S.mode==='champ'?1.4:0.8);
+  let spread=S.demo?0:(Math.random()-0.5)*0.035*strat.spread*(S.mode==='champ'?1.4:0.8);
   if (startLie==='rough'||startLie==='bunker'||startLie==='wood') spread*=2.2;
   const ang=S.aim+sign*miss*m.angle*strat.spread+spread;
-  const gust=0.7+Math.random()*0.75; const calm=S.wind.mph; S.wind.mph=calm*gust;
+  const gust=S.demo?1:0.7+Math.random()*0.75; const calm=S.wind.mph; S.wind.mph=calm*gust;
   const p=predict(ang,c,S.strat); S.wind.mph=calm; const shotBase=p.base;
-  const vary=1-m.loss*miss+(Math.random()-0.5)*0.05*strat.spread;
+  const vary=1-m.loss*miss+(S.demo?0:(Math.random()-0.5)*0.05*strat.spread);
   let carry=p.carry*vary, curveYd=(kind==='hook'?-1:kind==='slice'?1:0)*miss*carry*0.35;
   let lipped=false;
   if (startLie==='bunker' && !WEDGE.includes(c[0]) && Math.random()<(S.mode==='champ'?0.4:0.2)){ lipped=true; carry=6; curveYd=0; }
   let end=move(move(S.ball,ang,carry/YD),ang+Math.PI/2,(p.drift*(carry/p.carry)+curveYd)/YD);
-  S.phase='flight'; S.strokes++; S.msg=t('m_'+kind)+(lipped?' · '+t('lipped'):''); hud(); ring.visible=aimLine.visible=false;
+  S.phase='flight'; S.strokes++; S.msg=t('m_'+kind)+(lipped?' · '+t('lipped'):''); hud(); ring.visible=aimLine.visible=aimDots.visible=false;
   Sound.play(startLie==='bunker'?'bunker':(c[1]>200?'wood':'iron'));
+  // the demo's par-3 tee shot finds the green, a few metres from the flag
+  if (S.demo&&h.par===3){ const p0=pin(); end=[p0[0]+2.4,p0[1]+3.2]; }
   // flight: launch along the start line, bend with wind and spin
   const bend=[end[0]-move(start,ang,dist(start,end))[0], end[1]-move(start,ang,dist(start,end))[1]];
   const apex=clamp(carry*S.s/YD*0.2*(1+Math.max(0,-p.tail)*S.wind.mph*0.012),0.6,6);
@@ -219,8 +247,10 @@ async function swing(u){
   if (S.tracer) disposeTree(S.tracer);
   S.tracer=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),96,0.05,5),new THREE.MeshBasicMaterial({color:0xF7D57E})); S.tracer.geometry.setDrawRange(0,0); scene.add(S.tracer);
   const total=S.tracer.geometry.index.count;
-  await tween(lipped?500:1700,k=>{ const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); S.tracer.geometry.setDrawRange(0,Math.floor(total*k/30)*30); if (k>0.4) unveil(); });
+  const g0={t:goal.t.clone(),dist:goal.dist};
+  await tween(lipped?500:S.demo?2600:1900,k=>{ const f=Math.sin(Math.PI*Math.min(1,k*0.92))*(S.demo?1:0.6); goal.t.copy(g0.t).lerp(ball.position,0.34*f); goal.dist=g0.dist*(1-0.14*f);  const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); S.tracer.geometry.setDrawRange(0,Math.floor(total*k/30)*30); if (k>0.34) unveil(); });
   if (S!==mine) return;
+  goal.t.copy(g0.t); goal.dist=g0.dist;
   // ground game
   end=[end[0], clamp(end[1],-h.halfL+3,h.halfL-3)];
   let lie=lieAt(end), rest=[...end], note='';
@@ -247,7 +277,7 @@ async function swing(u){
   if (holed){ Sound.play('cup'); S.msg=S.strokes===1?t('ace'):t('lie_holed'); return finish(); }
   if (S.strokes>=h.par+5){ S.msg=t('pickup'); S.strokes=h.par+5; return finish(); }
   if (lie==='green' || (toPin<8 && !['water','bunker'].includes(lie))) return startPutting();
-  S.phase='swing'; S.strat=['rough','bunker','wood'].includes(lie)?'recovery':'safe'; S.club=autoClub(); S.aim=autoAim(); hud(); updateAim();
+  S.hold=false; S.phase='swing'; S.strat=['rough','bunker','wood'].includes(lie)?'recovery':'safe'; S.club=autoClub(); S.aim=autoAim(); hud(); updateAim();
 }
 
 /* ---------- close-up putting ---------- */
@@ -263,12 +293,33 @@ function makePutt(){
   const lie=(x,z)=>lieAt([x+p[0],z+p[1]]);
   const P={ b, off:0, height, grad, lie, gx, gz, t:0 };
   const d=Math.hypot(b[0],b[1]), R=Math.max(16,d+9), sc=new THREE.Scene(); sc.background=new THREE.Color('#0d241b');
-  const N=256, c=canvas(N,N), g=c.getContext('2d'), id=g.createImageData(N,N);
-  const COL={ green:[72,150,92], fairway:[96,142,84], rough:[58,98,56], bunker:[226,214,184], water:[34,94,108], path:[182,168,138], wood:[34,70,46], tee:[112,164,100], building:[140,96,80], ob:[30,52,38] };
-  for (let j=0;j<N;j++) for (let i=0;i<N;i++){ const x=(i+0.5)/N*2*R-R, z=(j+0.5)/N*2*R-R, l=lie(x,z), col=COL[l]||COL.rough, hh=height(x,z);
-    const stripe=l==='green'||l==='fairway'?((Math.floor((x+z)/1.6)&1)?1.04:0.96):1, iso=Math.abs((hh/0.05)-Math.round(hh/0.05))<0.05?1.28:1, n=1+(Math.sin(i*12.9898+j*78.233)*43758.5453%1)*0.05;
-    id.data.set([col[0]*stripe*iso*n,col[1]*stripe*iso*n,col[2]*stripe*iso*n,255],(j*N+i)*4); }
-  g.putImageData(id,0,0);
+  const N=QUALITY.soft?768:QUALITY.low?1280:2048, c=canvas(N,N), g=c.getContext('2d'), k=N/(2*R);
+  const COL={ green:'#48965C', fairway:'#608E54', rough:'#3A6238', bunker:'#E2D6B8', water:'#225E6C', path:'#B6A88A', wood:'#22462F', tee:'#70A464', building:'#8C6050' };
+  const T=q=>[(q[0]-p[0]+R)*k,(q[1]-p[1]+R)*k];
+  const shape=f=>{ g.beginPath(); for (const ring of f.r){ ring.forEach((q,i)=>{ const [x,y]=T(q); i?g.lineTo(x,y):g.moveTo(x,y); }); if (!f.open) g.closePath(); } };
+  const stripes=(a1,a2,w,ang)=>{ g.save(); g.clip('evenodd'); g.translate(N/2,N/2); g.rotate(ang); for (let x=-N,i=0;x<N;x+=w*k,i++){ g.fillStyle=i%2?a1:a2; g.fillRect(x,-N,w*k+1,2*N); } g.restore(); };
+  g.fillStyle=COL.rough; g.fillRect(0,0,N,N);
+  if (h.sea){ for (let j=0;j<160;j++) for (let i=0;i<160;i++){ const x=(i+0.5)/160*2*R-R, z=(j+0.5)/160*2*R-R; if (lie(x,z)==='water'){ g.fillStyle=COL.water; g.fillRect(i*N/160-1,j*N/160-1,N/160+2,N/160+2); } } }
+  g.lineJoin=g.lineCap='round';
+  for (const kind of ['wood','fairway','water','tee','green','bunker','building','path']) for (const f of h.features.filter(f=>f.k===kind||(kind==='wood'&&f.k==='scrub'))){
+    shape(f);
+    if (f.open){ if (kind==='path'){ g.strokeStyle=COL.path; g.lineWidth=1.9*k; g.stroke(); } continue; }
+    if (kind==='green'||kind==='fairway'){ g.strokeStyle=kind==='green'?'#66A468':'#4C7C46'; g.lineWidth=(kind==='green'?1.5:1)*k; g.stroke(); }
+    if (kind==='bunker'){ g.strokeStyle='#2C4C2E'; g.lineWidth=0.6*k; g.stroke(); }
+    if (kind==='water'){ g.strokeStyle='#8E7B55'; g.lineWidth=0.9*k; g.stroke(); }
+    g.fillStyle=COL[kind]; g.fill('evenodd');
+    if (kind==='green') stripes('rgba(255,255,220,.075)','rgba(0,30,10,.075)',1.3,0.62);
+    if (kind==='fairway') stripes('rgba(255,255,220,.07)','rgba(0,30,10,.08)',2.6,-0.62);
+    if (kind==='bunker'){ g.save(); g.clip('evenodd'); g.strokeStyle='rgba(130,104,62,.4)'; g.lineWidth=Math.max(1.5,0.07*k); const q=f.r[0], [cx,cy]=T([q.reduce((a,v)=>a+v[0],0)/q.length+2,q.reduce((a,v)=>a+v[1],0)/q.length+2]); for (let rr=0.6;rr<16;rr+=0.45){ g.beginPath(); g.arc(cx,cy,rr*k,0,6.3); g.stroke(); } g.restore(); }
+  }
+  // velvet nap: fine two-tone fibres
+  { const q=rng(h.key+'nap'); g.lineWidth=Math.max(1,0.022*k); for (const col of ['rgba(235,255,215,.11)','rgba(0,24,8,.14)']){ g.strokeStyle=col; g.beginPath(); for (let i=0;i<22000;i++){ const x=q()*N, y=q()*N, an=q()*6.283, l=0.05*k+q()*0.08*k; g.moveTo(x,y); g.lineTo(x+Math.cos(an)*l,y+Math.sin(an)*l); } g.stroke(); } }
+  // contour lines every 5 cm, traced as smooth vectors
+  { const M=150, H=new Float32Array((M+1)*(M+1)); for (let j=0;j<=M;j++) for (let i=0;i<=M;i++) H[j*(M+1)+i]=height(i/M*2*R-R,j/M*2*R-R)/0.05;
+    g.strokeStyle='rgba(225,255,205,.34)'; g.lineWidth=Math.max(1.5,0.045*k); g.beginPath();
+    for (let j=0;j<M;j++) for (let i=0;i<M;i++){ const v=[H[j*(M+1)+i],H[j*(M+1)+i+1],H[(j+1)*(M+1)+i+1],H[(j+1)*(M+1)+i]], cs=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
+      for (let L=Math.ceil(Math.min(...v));L<=Math.max(...v);L++){ const pts=[]; for (let e=0;e<4;e++){ const a0=v[e], a1=v[(e+1)%4]; if ((a0<L)!==(a1<L)){ const u=(L-a0)/(a1-a0), q0=cs[e], q1=cs[(e+1)%4]; pts.push([(q0[0]+(q1[0]-q0[0])*u)*N/M,(q0[1]+(q1[1]-q0[1])*u)*N/M]); } } if (pts.length>=2){ g.moveTo(...pts[0]); g.lineTo(...pts[1]); } } }
+    g.stroke(); }
   const EX=3; P.y=(x,z)=>height(x,z)*EX;
   const geo=new THREE.PlaneGeometry(2*R,2*R,72,72); geo.rotateX(-Math.PI/2); const pos=geo.attributes.position; for (let i=0;i<pos.count;i++) pos.setY(i,P.y(pos.getX(i),pos.getZ(i))); geo.computeVertexNormals();
   const texm=tex(c); sc.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:texm})));
@@ -316,7 +367,7 @@ function puttLabels(){
   $('#target').style.left=(d/putMax()*100)+'%';
 }
 function startPutting(){
-  S.phase='putt'; S.putt=makePutt(); hood.visible=false; if (!S.unveiled) S.unveiled=true;
+  S.phase='putt'; S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); hood.visible=false; if (!S.unveiled) S.unveiled=true;
   S.msg=t('onGreen',{d:putDist().toFixed(1)}); const P=S.putt;
   P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); puttAim(); hud(); resize(); Sound.play('slide');
   const k0=cam.dist*1.7; tween(700,k=>{ cam.dist=lerp(k0,goal.dist,ease(k)); });
@@ -342,7 +393,7 @@ async function putt(u){
 
 /* ---------- finishing ---------- */
 async function finish(){
-  const mine=S, h=S.hole; S.phase='done'; busy=false; ring.visible=aimLine.visible=false;
+  const mine=S, h=S.hole; S.phase='done'; busy=false; ring.visible=aimLine.visible=aimDots.visible=false;
   S.strokes=Math.min(S.strokes,h.par+5);
   if (S.putt){ disposeTree(S.putt.scene); S.putt=null; ball.position.copy(world(pin(),0.05)); ball.visible=false; }
   S.unveiled=true; hood.visible=false; if (S.tracer) S.tracer.visible=true;
@@ -355,7 +406,7 @@ async function finish(){
   const sx=sealDisc; sx.userData.paint(h.slug.split('-')[0].toUpperCase(),scoreLabel(diff),h.key); sx.position.set(3.6,1.5,4.6); sx.visible=true;
   await tween(420,k=>{ sx.position.y=lerp(9,1.5,k*k); sx.scale.setScalar(lerp(1.6,1,k)); });
   if (S!==mine) return; Sound.play('stamp'); burst(new THREE.Vector3(3.6,1.4,4.6),0xC5A25D,30,1.6,0.06);
-  await wait(700); if (S!==mine) return; openSeal();
+  await wait(700); if (S!==mine) return; if (!S.demo) openSeal();
 }
 export function openSeal(){
   if (!S?.result) return; const h=S.hole, res=S.result, diff=res.strokes-h.par;
@@ -377,7 +428,7 @@ function fit(points,target,az,el,rect){
   let lo=2, hi=700; for (let i=0;i<30;i++){ const m=(lo+hi)/2, [a,b,c,e]=measure(m); (c-a>rect.w||e-b>rect.h)?lo=m:hi=m; }
   const [a,b,c,e]=measure(hi); return { dist:hi, ox:(a+c)/2-(rect.x+rect.w/2), oy:(b+e)/2-(rect.y+rect.h/2) };
 }
-function safeRect(){ const g=$('#gap').getBoundingClientRect(); const s=vh<600?24:34; return { x:g.left+5, y:g.top+3, w:g.width-10, h:Math.max(90,g.height-s-6) }; }
+function safeRect(){ const g=$('#gap').getBoundingClientRect(); const tall=vh>vw&&vw<600; const lift=tall&&vh>=640?32:0; const s=S?.demo?52:vh<600?20:lift?10:22; return { x:g.left+(tall?-6:5), y:g.top+2-lift, w:g.width+(tall?12:-10), h:Math.max(90,g.height-s-2+lift) }; }
 function frame(snap){
   if (!S) return; invalidate(); const rect=safeRect();
   let pts, tg, az, el;
@@ -386,8 +437,8 @@ function frame(snap){
     for (const [q,h] of [[[0,0],0],[[0,0],2],[b,0]]) for (const s of [-w,w]) pts.push(new THREE.Vector3(q[0]+r[0]*s,h+P.y(...q),q[1]+r[1]*s));
     pts.push(new THREE.Vector3(-f[0]*-1.2,0,-f[1]*-1.2), new THREE.Vector3(b[0]-f[0]*1.2,P.y(...b),b[1]-f[1]*1.2));
   } else {
-    const wide=vw>=900||(vw>vh&&vh<=500); az=wide?0.34:0.06; el=wide?0.72:0.9; tg=new THREE.Vector3(0,-0.6,0.8); pts=[];
-    for (const x of [-HALF_W-0.65,HALF_W+0.65]) for (const y of [BASE_Y-1,0.5]) for (const z of [-HALF_L-0.65,HALF_L+2.5]) pts.push(new THREE.Vector3(x,y,z));
+    const wide=vw>=900||(vw>vh&&vh<=500); az=wide?0.34:0.06; el=wide?0.72:0.86; tg=new THREE.Vector3(0,-0.6,0.8); pts=[];
+    for (const x of [-HALF_W-0.65,HALF_W+0.65]) for (const y of [BASE_Y-0.6,0.5]) for (const z of [-HALF_L-0.65,HALF_L+2.5]) pts.push(new THREE.Vector3(x,y,z));
   }
   const f=fit(pts,tg,az,el,rect); goal.t.copy(tg); goal.az=az; goal.el=el; goal.dist=f.dist; goal.ox=f.ox; goal.oy=f.oy;
   if (snap){ cam.t.copy(goal.t); for (const k of ['az','el','dist','ox','oy']) cam[k]=goal[k]; }
@@ -399,13 +450,15 @@ const m4=new THREE.Matrix4();
 function loop(now){
   if (!running) return;
   const raw=(now-last)/1000, dt=Math.min(0.05,raw); last=now;
-  if (didRender){ slowFrames=raw>0.055?slowFrames+1:Math.max(0,slowFrames-1); if (slowFrames>6&&pr>0.85){ slowFrames=0; pr=Math.max(0.85,pr-0.3); renderer.setPixelRatio(pr); renderer.setSize(vw,vh,false); invalidate(); } }
+  // adaptive resolution: watch the gap between back-to-back rendered frames; step down only if the median is slow
+  if (didRender&&tweens.length){ frames.push(raw); if (frames.length>=24){ frames.sort((x,y)=>x-y); const med=frames[12]; frames=[]; const floor=Math.min(maxPr,1.5); if (med>0.045&&pr>floor){ pr=Math.max(floor,pr-0.35); renderer.setPixelRatio(pr); renderer.setSize(vw,vh,false); invalidate(); } } }
   didRender=false;
   if (S){
-    if (S.phase==='swing'||S.phase==='putt'){ needle=sweepNow(now); $('#needle').style.left=(needle*100).toFixed(1)+'%'; }
+    if ((S.phase==='swing'||S.phase==='putt')&&!S.demo){ needle=sweepNow(now); $('#needle').style.left=(needle*100).toFixed(1)+'%'; }
     let moving=tweens.length>0||particles.length>0;
     for (let i=tweens.length-1;i>=0;i--){ const w=tweens[i]; w.t+=raw*1000; const k=Math.min(1,w.t/w.dur); w.fn(k); if (k>=1){ tweens.splice(i,1); w.res(); } }
     for (let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.t+=dt; const a=p.pts.geometry.attributes.position; for (let j=0;j<p.v.length;j++){ const v=p.v[j]; v[1]-=6*dt; a.setXYZ(j,a.getX(j)+v[0]*dt,Math.max(p.floor,a.getY(j)+v[1]*dt),a.getZ(j)+v[2]*dt); } a.needsUpdate=true; p.pts.material.opacity=Math.max(0,1-p.t/1.1); if (p.t>1.1){ disposeTree(p.pts); particles.splice(i,1); } }
+    if (S.demo&&!S.putt&&S.phase!=='done'){ if (S.az0===undefined) S.az0=goal.az; goal.az=S.az0+Math.sin(now/1000*1.5)*0.065; } else if (S.az0!==undefined){ goal.az=S.az0; S.az0=undefined; }
     const k=1-Math.exp(-dt*7); for (const key of ['az','el','dist','ox','oy']){ const d=goal[key]-cam[key]; if (Math.abs(d)>0.002){ cam[key]+=d*k; moving=true; } else cam[key]=goal[key]; }
     if (cam.t.distanceToSquared(goal.t)>1e-5){ cam.t.lerp(goal.t,k); moving=true; }
     // idle animation (flag, wind dust, slope beads) runs at a modest rate
@@ -424,10 +477,10 @@ function loop(now){
         if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; }
         renderer.render(scene,camera);
       }
-      lastRender=now; rendered++; didRender=true; if (dirty>0) dirty--;
+      lastRender=now; rendered++; reveal(); didRender=true; if (dirty>0) dirty--;
     }
   }
-  requestAnimationFrame(loop);
+  raf=requestAnimationFrame(loop);
 }
 
 /* ---------- input ---------- */

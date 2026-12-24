@@ -6,6 +6,10 @@ export const Sound = {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { this.ctx = new AC(); } catch { return; }
     this.out = this.ctx.createGain(); this.out.gain.value = this.muted?0:0.9; this.out.connect(this.ctx.destination);
+    // the wind bed is generated after the next frame, so the first touch answers at once
+    setTimeout(()=>this.bed(),250);
+  },
+  bed(){ if (!this.ctx||this.windGain) return;
     // soft wind bed
     const n = this.ctx.sampleRate*4, b = this.ctx.createBuffer(1,n,this.ctx.sampleRate), d = b.getChannelData(0);
     let last=0; for (let i=0;i<n;i++){ last = last*0.985 + (Math.random()*2-1)*0.015; d[i]=last*3; }

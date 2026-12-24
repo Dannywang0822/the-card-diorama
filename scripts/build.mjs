@@ -13,8 +13,7 @@ async function target(taptap){
   await build({ entryPoints:[join(root,'src/app.js')], bundle:true, format:'iife', minify:true, target:'es2020', charset:'utf8',
     define:{ __TAPTAP__:String(taptap) }, loader:{'.json':'json'}, outfile:join(out,'app.bundle.js'), legalComments:'none' });
   const html=fill(tpl,{
-    // the TapTap App draws its own bar over the top 52 px of the frame, so no control may sit there
-    SDK: taptap?'<style>:root{--safe-top:52px}</style>\n<script src="xd-play.js"></script>':'',
+    SDK: (taptap?'<script>window.__taptap=1</script>\n':'')+'<script>\n'+readFileSync(join(root,'src/bridge.js'),'utf8')+'</script>'+(taptap?'\n<script src="xd-play.js"></script>':''),
     // the sandbox blocks navigation and downloads, so the bundle carries credits as plain text only
     SAVEPNG: taptap?'<p class="muted" data-t="png_hint"></p>':'<a class="btn wide" id="png-save" download="unveil-18-scorecard.png" data-t="png_save"></a>',
     SOURCES: taptap?'':'<p><a href="https://www.golfcore.org/" target="_blank" rel="noopener noreferrer">GolfCore</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></p>',

@@ -1,40 +1,67 @@
 {
  "generated_at": "2026-12-24T16:29:24+08:00",
+ "pruned_at": "2026-12-24T17:55:00+08:00",
  "total": {
-  "courses": 79,
-  "holes": 1422,
-  "osm_full": 1118,
-  "osm_partial": 85,
-  "metadata_guided": 219
+  "courses": 58,
+  "holes": 1044,
+  "osm_full": 985,
+  "osm_partial": 59,
+  "metadata_guided": 0
  },
  "china_incl_hong_kong": {
-  "courses": 13,
-  "holes": 234,
+  "courses": 3,
+  "holes": 54,
   "osm_full": 26,
-  "osm_partial": 40,
-  "metadata_guided": 168
+  "osm_partial": 28,
+  "metadata_guided": 0
  },
  "rest_of_world": {
-  "courses": 66,
-  "holes": 1188,
-  "osm_full": 1092,
-  "osm_partial": 45,
-  "metadata_guided": 51
+  "courses": 55,
+  "holes": 990,
+  "osm_full": 959,
+  "osm_partial": 31,
+  "metadata_guided": 0
  },
- "courses_with_any_osm_hole": 70,
- "courses_fully_18_mapped": 58,
- "elevation_samples": 7990,
- "elevation_courses": 79,
- "elevation_sources": [
+ "removed_for_missing_osm": {
+  "reason": "courses with any schematic (no OpenStreetMap) hole were removed from the shipped game; their data is kept in versions/v2-20261224-1659/",
+  "slugs": [
+   "ballybunion-golf-club",
+   "black-mountain-golf-course-th",
+   "cabo-del-sol",
+   "chongqing-poly-golf-club-phoenix",
+   "emirates-golf-club",
+   "genzon-golf-club",
+   "hong-kong-golf-club-new-course",
+   "jinsha-lake-golf-club",
+   "kasumigaseki-country-club",
+   "kiawah-island-golf-resort-the-ocean-course",
+   "lake-malaren-golf-club",
+   "lu-hui-tou-golf-course",
+   "mission-hills-golf-club-shenzhen-world-cup",
+   "muirfield",
+   "nine-bridges-cc",
+   "north-berwick",
+   "royal-birkdale-gc",
+   "shanqin-bay-golf-course",
+   "tomson-shanghai-pudong-golf-club",
+   "tpc-blue-monster",
+   "yalong-bay-golf-club"
+  ]
+ },
+ "v2_fetch_courses_with_any_osm_hole": 70,
+ "v2_fetch_courses_fully_18_mapped": 58,
+ "v2_fetch_elevation_samples": 7990,
+ "v2_fetch_elevation_courses": 79,
+ "v2_fetch_elevation_sources": [
   "open-meteo (Copernicus GLO-90)"
  ],
- "holes_with_elevation": 1203,
- "wind_courses": 79,
- "wind_source": "Open-Meteo archive, daily values 2025-12-01..2026-11-30",
- "wiki_blurb_courses": 38,
- "architect_courses": 53,
- "opening_year_courses": 56,
- "skipped": [
+ "v2_fetch_holes_with_elevation": 1203,
+ "v2_fetch_wind_courses": 79,
+ "v2_fetch_wind_source": "Open-Meteo archive, daily values 2025-12-01..2026-11-30",
+ "v2_fetch_wiki_blurb_courses": 38,
+ "v2_fetch_architect_courses": 53,
+ "v2_fetch_opening_year_courses": 56,
+ "v2_fetch_skipped": [
   [
    "Royal Portrush",
    "no confident match: Dunluce Links, Royal Porthcawl Golf Club, Royal Cinque Ports Golf Club"
@@ -80,18 +107,18 @@
    "no complete 18-hole card"
   ]
  ],
- "not_accessed": [
+ "v2_fetch_not_accessed": [
   "GolfCore REST api.golfcore.org/v1 (key required)",
   "golfdata / any paid or private API key",
   "no key file was read"
  ],
- "sources": [
+ "v2_fetch_sources": [
   "GolfCore public keyless MCP (mcp.golfcore.org) + verified course list",
   "OpenStreetMap Overpass API",
   "Open-Meteo elevation & archive",
   "Wikidata / Wikipedia"
  ],
- "per_course": [
+ "v2_fetch_per_course": [
   {
    "slug": "tpc-sawgrass",
    "full": 18,

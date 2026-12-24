@@ -1,6 +1,6 @@
 // Turns one baked hole (real OSM polygons, local metres) into a sculpted 3D model slab.
 import * as THREE from 'three';
-import { canvas, tex, rng, fibres, feltTile, strataTexture } from './textures.js';
+import { canvas, tex, rng, fibres, feltTile, strataTexture, QUALITY } from './textures.js';
 
 export const HALF_L = 10, HALF_W = 6.8, BASE_Y = -1.7, SEA_Y = -0.78, POND_Y = -0.12;
 let STRATA;
@@ -39,7 +39,7 @@ function blur(src,w,h,r,passes=2){ let a=Float32Array.from(src), b=new Float32Ar
 
 export function buildTerrain(hole, hi){
   const s = HALF_L / hole.halfL;                         // world units per metre
-  const tw = hi?748:340, th = hi?1100:500, px = tw/(2*HALF_W);  // texture pixels per world unit
+  const th = hi?Math.min(QUALITY.maxTex,QUALITY.low?1536:2048):500, tw = Math.round(th*HALF_W/HALF_L), px = tw/(2*HALF_W);  // texture pixels per world unit
   const T = p => [(p[0]+hole.halfW)/(2*hole.halfW)*tw, (p[1]+hole.halfL)/(2*hole.halfL)*th];
   const r = rng(hole.key+(hi?'h':'l'));
   const by = {}; for (const f of hole.features) (by[f.k]||=[]).push(f);
@@ -47,6 +47,10 @@ export function buildTerrain(hole, hi){
   // ---------- class masks (for both height field and paint) ----------
   const sea = decodeSea(hole.sea);
   let seaCv=null; if (sea){ seaCv=canvas(sea.w,sea.h); const g=seaCv.getContext('2d'), id=g.createImageData(sea.w,sea.h); for (let i=0;i<sea.a.length;i++){ id.data[i*4+3]=sea.a[i]*255; id.data[i*4]=255; } g.putImageData(id,0,0); }
+  // smooth the OSM coastline raster into a crisp curve: bilinear upsample, then a narrow threshold
+  if (seaCv){ const w=Math.round(tw/2), h=Math.round(th/2), c=canvas(w,h), g=c.getContext('2d',{willReadFrequently:true});
+    g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(seaCv,0,0,w,h);
+    const id=g.getImageData(0,0,w,h), d=id.data; for (let i=3;i<d.length;i+=4) d[i]=Math.max(0,Math.min(255,(d[i]-128)*5+128)); g.putImageData(id,0,0); seaCv=c; }
   const maskOf = (list, isSea) => { const c=canvas(nx,nz), g=c.getContext('2d',{willReadFrequently:true});
     if (isSea){ if (seaCv) g.drawImage(seaCv,0,0,nx,nz); }
     else { const Tm=p=>[(p[0]+hole.halfW)/(2*hole.halfW)*nx,(p[1]+hole.halfL)/(2*hole.halfL)*nz]; g.fillStyle='#fff';
@@ -121,7 +125,7 @@ export function buildTerrain(hole, hi){
   for (const f of by.building||[]){ trace(g,f,T); g.fillStyle='#8D8069'; g.fill('evenodd'); }
   // wool felt grain over everything
   g.globalCompositeOperation='overlay'; g.fillStyle=g.createPattern(feltTile(),'repeat'); g.globalAlpha=0.55; g.fillRect(0,0,tw,th); g.globalAlpha=1; g.globalCompositeOperation='source-over';
-  fibres(g,tw,th,hi?5000:1400,r,'rgba(255,248,215,.07)','rgba(0,0,0,.09)');
+  fibres(g,tw,th,hi?16000:1400,r,'rgba(255,248,215,.07)','rgba(0,0,0,.09)');
 
   // ---------- meshes ----------
   const group=new THREE.Group();
@@ -140,15 +144,38 @@ export function buildTerrain(hole, hi){
         const w=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({color:0x1d646c,roughness:0.12,metalness:0,transparent:true,opacity:0.8,side:THREE.DoubleSide})); w.position.x=0; group.add(w); } };
   const row=j=>Array.from({length:nx},(_,i)=>j*nx+i), col=i=>Array.from({length:nz},(_,j)=>j*nx+i);
   side(row(nz-1),2.4); side(row(0).reverse(),2.4); side(col(0),3.4); side(col(nx-1).reverse(),3.4);
-  // epoxy resin water, deeper toward the centre, with a foam rim
-  const resin=(mask,soft,level)=>{ const p=[],c=[],ix=[], id=new Int32Array(nx*nz).fill(-1); const deep=new THREE.Color('#123F4C'), mid=new THREE.Color('#277780'), foam=new THREE.Color('#CFE6DC');
+  // epoxy resin water: the outline is painted as vectors into its own texture, so shorelines stay razor sharp
+  const resin=(mask,level,paint)=>{ const p=[],uv=[],ix=[], id=new Int32Array(nx*nz).fill(-1);
     const vert=k=>{ if (id[k]>=0) return id[k]; const i=k%nx, j=(k/nx)|0; const x=(i/(nx-1)-.5)*2*HALF_W, z=(j/(nz-1)-.5)*2*HALF_L;
-      p.push(x,level+(level===SEA_Y?0:macro(x,z)+lift)+Math.sin(x*3.1+z*1.7)*0.008+Math.sin(z*4.3-x*2.2)*0.006,z);
-      const d=Math.max(0,Math.min(1,(soft[k]-0.45)*2)); const col=mid.clone().lerp(deep,d); if (soft[k]<0.56 && mask[k]<0.985) col.lerp(foam,Math.min(0.75,(0.56-soft[k])*3)); c.push(col.r,col.g,col.b); return (id[k]=p.length/3-1); };
-    for (let j=0;j<nz-1;j++) for (let i=0;i<nx-1;i++){ const k=j*nx+i, q=[k,k+1,k+nx,k+nx+1]; if (!q.some(v=>mask[v]>0.35)) continue; const [a,b,d,e]=q.map(vert); ix.push(a,d,b, b,d,e); }
-    if (!ix.length) return; const wg=new THREE.BufferGeometry(); wg.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); wg.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); wg.setIndex(ix); wg.computeVertexNormals();
-    const m=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.09,metalness:0.05,transparent:true,opacity:0.9})); m.receiveShadow=true; group.add(m); };
-  resin(M.water,bW2,POND_Y); if (sea) resin(M.sea,bS2,SEA_Y);
+      p.push(x,level+(level===SEA_Y?0:macro(x,z)+lift)+Math.sin(x*3.1+z*1.7)*0.008+Math.sin(z*4.3-x*2.2)*0.006,z); uv.push(i/(nx-1),1-j/(nz-1)); return (id[k]=p.length/3-1); };
+    for (let j=0;j<nz-1;j++) for (let i=0;i<nx-1;i++){ const k=j*nx+i; let wet=false;
+      for (let y=Math.max(0,j-1);y<=Math.min(nz-1,j+2)&&!wet;y++) for (let x=Math.max(0,i-1);x<=Math.min(nx-1,i+2);x++) if (mask[y*nx+x]>0.02){ wet=true; break; }
+      if (!wet) continue; const [a,b,d,e]=[k,k+1,k+nx,k+nx+1].map(vert); ix.push(a,d,b, b,d,e); }
+    if (!ix.length) return;
+    const wc=canvas(Math.round(tw*0.75),Math.round(th*0.75)), w=wc.getContext('2d'); paint(w,wc.width,wc.height);
+    const wg=new THREE.BufferGeometry(); wg.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); wg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); wg.setIndex(ix); wg.computeVertexNormals();
+    const m=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({map:tex(wc),roughness:0.09,metalness:0.05,transparent:true,opacity:0.94,alphaTest:0.01})); m.receiveShadow=true; group.add(m); };
+  const glints=(w,cw,ch,k)=>{ w.globalCompositeOperation='source-atop'; w.strokeStyle='rgba(210,245,240,.16)'; w.lineWidth=Math.max(1,0.022*k); w.lineCap='round';
+    const q=rng(hole.key+'glint'); for (let i=0;i<520;i++){ const x=q()*cw, y=q()*ch, l=(0.08+q()*0.22)*k; w.beginPath(); w.moveTo(x-l,y); w.quadraticCurveTo(x,y-l*0.28,x+l,y); w.stroke(); } w.globalCompositeOperation='source-over'; };
+  const islands=(w,Tw)=>{ w.globalCompositeOperation='destination-out'; w.fillStyle='#000'; w.strokeStyle='#000'; for (const k of ['green','bunker','tee']) for (const f of by[k]||[]) if (!f.open){ trace(w,f,Tw); w.fill('evenodd'); } w.globalCompositeOperation='source-over'; };
+  if ((by.water||[]).some(f=>!f.open)) resin(M.water,POND_Y,(w,cw,ch)=>{
+    const k=cw/(2*HALF_W), Tw=pt=>{ const q=T(pt); return [q[0]*cw/tw,q[1]*ch/th]; };
+    for (const f of by.water){ if (f.open) continue; trace(w,f,Tw); w.fillStyle='#154957'; w.fill('evenodd');
+      w.save(); w.clip('evenodd'); w.lineJoin='round';
+      for (const [wd,col] of [[1.15,'rgba(35,110,120,.55)'],[0.7,'rgba(46,135,140,.6)'],[0.34,'rgba(91,170,166,.7)'],[0.09,'rgba(226,246,236,.95)']]){ w.strokeStyle=col; w.lineWidth=wd*k; w.stroke(); }
+      w.restore(); }
+    glints(w,cw,ch,k); islands(w,Tw); });
+  if (sea) resin(M.sea,SEA_Y,(w,cw,ch)=>{
+    const k=cw/(2*HALF_W);
+    w.drawImage(seaCv,0,0,cw,ch); w.globalCompositeOperation='source-in'; w.fillStyle='#154957'; w.fillRect(0,0,cw,ch);
+    // shallows and foam: distance-to-shore from a shrunken copy of the coast
+    const soft=canvas(cw>>4,ch>>4), sg=soft.getContext('2d'); sg.drawImage(seaCv,0,0,soft.width,soft.height);
+    const land=canvas(cw,ch), lg=land.getContext('2d'); lg.fillStyle='#5BAAA6'; lg.fillRect(0,0,cw,ch); lg.globalCompositeOperation='destination-out'; lg.drawImage(soft,0,0,cw,ch);
+    w.globalCompositeOperation='source-atop'; w.globalAlpha=0.9; w.drawImage(land,0,0);
+    const foam=canvas(cw,ch), fg=foam.getContext('2d'); fg.fillStyle='#E2F6EC'; fg.fillRect(0,0,cw,ch); fg.globalCompositeOperation='destination-out';
+    const d=0.06*k; fg.drawImage(seaCv,-d,-d,cw,ch); fg.globalCompositeOperation='destination-in'; fg.drawImage(seaCv,0,0,cw,ch);
+    fg.globalCompositeOperation='source-over'; w.drawImage(foam,0,0); w.globalAlpha=1; w.globalCompositeOperation='source-over';
+    glints(w,cw,ch,k); });
   // shoreline boulders where the land meets the sea
   if (sea){ const spots=[]; for (let j=1;j<nz-1;j++) for (let i=1;i<nx-1;i++){ const k=j*nx+i; if (bS[k]>0.35&&bS[k]<0.75&&r()<(hi?0.16:0.2)) spots.push([(i/(nx-1)-.5)*2*HALF_W+(r()-.5)*.12,H[k],(j/(nz-1)-.5)*2*HALF_L+(r()-.5)*.12]); }
     const rock=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.16,0),new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),spots.length); const m=new THREE.Matrix4(), q=new THREE.Quaternion(), e=new THREE.Euler();

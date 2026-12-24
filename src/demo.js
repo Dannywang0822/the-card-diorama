@@ -1,0 +1,34 @@
+// The self-playing round shown in the TapTap feed: aim, swing, the hood slides open, putt, wax seal, next course.
+import * as Stage from './stage.js';
+import { Sound } from './audio.js';
+
+export const DEMO_HOLES=[['tpc-sawgrass',17],['pebble-beach',7],['st-andrews-old-course',17],['hirono-golf-club',15]];
+let token=0, index=0;
+export const demoHole=()=>DEMO_HOLES[index%DEMO_HOLES.length];
+export function stopDemo(){ token++; document.querySelector('#tapdot').classList.remove('on'); }
+
+function touch(sel){ const dot=document.querySelector('#tapdot'), r=document.querySelector(sel).getBoundingClientRect();
+  dot.style.left=(r.left+r.width/2)+'px'; dot.style.top=(r.top+r.height/2)+'px'; dot.classList.remove('on'); void dot.offsetWidth; dot.classList.add('on'); }
+
+/** openHole(slug,n) puts a hole on stage and resolves true once it is drawn */
+export async function runDemo(openHole){
+  const my=++token, live=()=>my===token;
+  const [slug,n]=demoHole();
+  if (!await openHole(slug,n) || !live()) return;
+  // Stage.wait runs on the render clock: it freezes while the host pauses the game.
+  const next=()=>{ if (!live()) return; index++; runDemo(openHole); };
+  Stage.wait(21000).then(next);                       // hard limit, below demo.maxMs
+  await Stage.wait(500); if (!live()) return;
+  await Stage.sway(1500); if (!live()) return;
+  await Stage.meterTo(0.5,700); if (!live()) return;
+  touch('#swingb'); await Stage.strike(0.5); if (!live()) return;
+  await Stage.wait(500); if (!live()) return;
+  if (Stage.debug.state.phase==='swing') Stage.demoGreen(5.5);   // cut to the green
+  if (Stage.debug.state.phase==='putt'){
+    await Stage.wait(900); if (!live()) return;
+    const u=Stage.debug.solvePutt();
+    await Stage.meterTo(u,600); if (!live()) return;
+    touch('#swingb'); await Stage.strike(u); if (!live()) return;
+  }
+  await Stage.wait(1700); next();
+}

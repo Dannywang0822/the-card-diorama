@@ -1,0 +1,2300 @@
+{
+  "schema": "xd-quality/1",
+  "tool": {
+    "name": "taptap-play",
+    "version": "1.0.0+13c5e60076"
+  },
+  "generatedAt": "2026-12-24T10:57:30.026Z",
+  "purpose": "Self-check before publishing. Facts that were measured, suggestions tied to them, and questions only a person can answer. Not a score, not a gate. Observations with \"gate\": \"recommend\" are what the recommendation review would send back; \"review\" holds that rehearsal.",
+  "game": {
+    "title": "掀雾一杆",
+    "ai": true,
+    "inputsDeclared": [
+      "tap",
+      "mouse"
+    ],
+    "platforms": [
+      "mobile",
+      "desktop"
+    ],
+    "orientation": "any",
+    "demo": {
+      "maxMs": 22000,
+      "end": "restart"
+    },
+    "takeover": "fresh",
+    "files": 67,
+    "bytes": 4021904
+  },
+  "check": {
+    "ok": true,
+    "blocking": 0,
+    "blockingIds": [],
+    "warnings": 1,
+    "ids": [
+      "i18n.suggested"
+    ]
+  },
+  "transfer": {
+    "estimatedBytes": 330951,
+    "limitBytes": 4194304,
+    "over": false
+  },
+  "browser": {
+    "used": true,
+    "name": "Chromium-based browser",
+    "version": "157.0.8103.78",
+    "source": "system",
+    "parallelism": 2,
+    "headless": true,
+    "gpu": "software (no GPU)",
+    "note": "Frame times show main-thread stalls only; judge real speed on a phone."
+  },
+  "runConfig": {
+    "sizes": [
+      {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "flow": "full"
+      },
+      {
+        "name": "small",
+        "width": 320,
+        "height": 568,
+        "flow": "short"
+      },
+      {
+        "name": "foldable",
+        "width": 626,
+        "height": 890,
+        "flow": "short"
+      },
+      {
+        "name": "landscape",
+        "width": 890,
+        "height": 626,
+        "flow": "short"
+      },
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 800,
+        "flow": "short"
+      }
+    ],
+    "playSeconds": 10,
+    "seededInputs": true,
+    "externalRequests": "blocked",
+    "modelCalls": "none",
+    "uploads": "none"
+  },
+  "sizes": [
+    {
+      "name": "phone",
+      "label": "Phone portrait",
+      "width": 390,
+      "height": 844,
+      "flow": "full",
+      "input": "touch",
+      "steps": [
+        {
+          "name": "open",
+          "status": "ok",
+          "ms": 93
+        },
+        {
+          "name": "touch-navigation",
+          "status": "ok",
+          "ms": 8
+        },
+        {
+          "name": "demo-strip-0",
+          "status": "ok",
+          "ms": 955
+        },
+        {
+          "name": "demo-strip-1000",
+          "status": "ok",
+          "ms": 491
+        },
+        {
+          "name": "demo-early",
+          "status": "ok",
+          "ms": 614
+        },
+        {
+          "name": "demo-strip-2000",
+          "status": "ok",
+          "ms": 267
+        },
+        {
+          "name": "demo-strip-3000",
+          "status": "ok",
+          "ms": 284
+        },
+        {
+          "name": "demo-later",
+          "status": "ok",
+          "ms": 4641
+        },
+        {
+          "name": "takeover",
+          "status": "ok",
+          "ms": 1750
+        },
+        {
+          "name": "tap-centre",
+          "status": "ok",
+          "ms": 1131
+        },
+        {
+          "name": "tap-upper left",
+          "status": "ok",
+          "ms": 1174
+        },
+        {
+          "name": "tap-upper right",
+          "status": "ok",
+          "ms": 1137
+        },
+        {
+          "name": "tap-lower left",
+          "status": "ok",
+          "ms": 1170
+        },
+        {
+          "name": "tap-lower right",
+          "status": "ok",
+          "ms": 2489
+        },
+        {
+          "name": "drag-horizontal",
+          "status": "ok",
+          "ms": 2116
+        },
+        {
+          "name": "drag-vertical",
+          "status": "ok",
+          "ms": 1956
+        },
+        {
+          "name": "long-press",
+          "status": "ok",
+          "ms": 2433
+        },
+        {
+          "name": "play",
+          "status": "ok",
+          "ms": 10699
+        },
+        {
+          "name": "exit",
+          "status": "ok",
+          "ms": 2434
+        },
+        {
+          "name": "retake",
+          "status": "ok",
+          "ms": 160
+        },
+        {
+          "name": "recovery",
+          "status": "ok",
+          "ms": 5522
+        }
+      ],
+      "shots": [
+        {
+          "file": "phone-01-demo-early.jpg",
+          "label": "demo-early",
+          "atMs": 1500,
+          "sha256": "525907c560b6de5b17cd5a6dadb8ce6f691e065810c32cf872df68e864e71ab4"
+        },
+        {
+          "file": "phone-02-demo-later.jpg",
+          "label": "demo-later",
+          "atMs": 5000,
+          "sha256": "eaaa890a15bdfc5debac0dfc06675c82b9d535b595d1f3f2ab6cbdbc45aac775"
+        },
+        {
+          "file": "phone-demo-strip.jpg",
+          "label": "demo-strip",
+          "atMs": null,
+          "strip": true,
+          "sha256": "43553140c6b558e17f380b36f8924b5f82b5a0ec7fc7d1eb2814e374b459c40e"
+        },
+        {
+          "file": "phone-takeover-strip.jpg",
+          "label": "takeover-strip",
+          "atMs": null,
+          "strip": true,
+          "sha256": "46f3c493fba5e99c0fc76eed657102849e0f3541761220690475a61867e45a8f"
+        },
+        {
+          "file": "phone-05-after-takeover.jpg",
+          "label": "after-takeover",
+          "atMs": null,
+          "sha256": "1541f17976161d3dc5b0dc0dc396e3d086e87e19ea5aa114d8f0bcf223abbb0c"
+        },
+        {
+          "file": "phone-06-mid-play.jpg",
+          "label": "mid-play",
+          "atMs": 5316,
+          "sha256": "dbfd12eebf18a75c6147556446d20117c901b40e5c2ace1b0c391ba29be8737f"
+        },
+        {
+          "file": "phone-07-end-play.jpg",
+          "label": "end-play",
+          "atMs": 10000,
+          "sha256": "22229d970f24fc05616e74ca3c2e8d3e58110d5b79423fac8ae16d2d38f41b53"
+        },
+        {
+          "file": "phone-08-after-retake.jpg",
+          "label": "after-retake",
+          "atMs": null,
+          "sha256": "3f5d157e649d6aea42908060523ed865b69ab81b1a877914d08da12c17791a98"
+        },
+        {
+          "file": "phone-09-after-reload.jpg",
+          "label": "after-reload",
+          "atMs": null,
+          "sha256": "08e9d8c43aa223ec16e92a5eaab0fe164ec25c2173e33d0306f308967e38ec37"
+        }
+      ],
+      "errors": {
+        "page": [],
+        "console": [],
+        "game": [],
+        "failedRequests": [],
+        "blockedExternal": 0
+      },
+      "ready": {
+        "ok": true,
+        "ms": 5427,
+        "timeoutMs": 15000
+      },
+      "visual": {
+        "first": {
+          "flatPct": 12.6,
+          "colors": 33,
+          "lumaP5": 34,
+          "lumaP95": 172,
+          "contrast": 137,
+          "range": 209,
+          "meanLuma": 89,
+          "edgePct": 25.9,
+          "blank": false
+        },
+        "demo": {
+          "flatPct": 13.4,
+          "colors": 26,
+          "lumaP5": 34,
+          "lumaP95": 134,
+          "contrast": 100,
+          "range": 212,
+          "meanLuma": 73,
+          "edgePct": 25.9,
+          "blank": false
+        },
+        "play": {
+          "flatPct": 10.2,
+          "colors": 32,
+          "lumaP5": 35,
+          "lumaP95": 239,
+          "contrast": 204,
+          "range": 213,
+          "meanLuma": 109,
+          "edgePct": 29.6,
+          "blank": false
+        },
+        "playSamples": 10
+      },
+      "demo": {
+        "observedMs": 5229,
+        "states": 6,
+        "maxStateGapMs": 1174,
+        "motionPct": 34.3,
+        "scoreChanged": false,
+        "shots": [
+          {
+            "atMs": 1500
+          },
+          {
+            "atMs": 5000
+          }
+        ],
+        "vibrateInDemo": 0,
+        "firstMotionMs": 1819,
+        "firstStateChangeMs": null,
+        "stripAtMs": [
+          1327,
+          1819,
+          2262,
+          2701,
+          3284,
+          5223
+        ],
+        "strip": "phone-demo-strip.jpg"
+      },
+      "dom": {
+        "smallText": [],
+        "smallTargets": [],
+        "topBar": [],
+        "overflowX": false,
+        "canvases": [
+          {
+            "w": 390,
+            "h": 844,
+            "cssW": 390,
+            "cssH": 844
+          },
+          {
+            "w": 720,
+            "h": 240,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 340,
+            "h": 400,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 300,
+            "h": 300,
+            "cssW": 0,
+            "cssH": 0
+          }
+        ],
+        "textElements": 21,
+        "clickable": 13,
+        "viewport": {
+          "w": 390,
+          "h": 844
+        }
+      },
+      "takeover": {
+        "ok": true,
+        "ms": 26,
+        "modeAfter": "human",
+        "exitButton": true,
+        "via": "touch",
+        "declared": "fresh",
+        "scoreBefore": 0,
+        "scoreAfter": 0,
+        "roundBefore": 0,
+        "roundAfter": 17,
+        "demoEnded": false,
+        "readyAgain": false,
+        "blankAfter": 0,
+        "strip": "phone-takeover-strip.jpg"
+      },
+      "inputs": [
+        {
+          "kind": "tap",
+          "where": "centre",
+          "idlePct": 0.2,
+          "afterPct": 0.6,
+          "afterLocalPct": 4.9,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "upper left",
+          "idlePct": 0.2,
+          "afterPct": 0.1,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "upper right",
+          "idlePct": 0.2,
+          "afterPct": 0.2,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "lower left",
+          "idlePct": 0.2,
+          "afterPct": 0.6,
+          "afterLocalPct": 0.5,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "lower right",
+          "idlePct": 0.2,
+          "afterPct": 0.2,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "drag",
+          "where": "left to right",
+          "idlePct": 0.2,
+          "afterPct": 0.6,
+          "afterLocalPct": null,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "drag",
+          "where": "bottom to top",
+          "idlePct": 0.2,
+          "afterPct": 0.2,
+          "afterLocalPct": null,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "hold",
+          "where": "centre, 700 ms",
+          "idlePct": 0.2,
+          "afterPct": 0.2,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        }
+      ],
+      "play": {
+        "seconds": 10.7,
+        "inputs": 27,
+        "states": 10,
+        "maxStateGapMs": 1049,
+        "storeWrites": 2,
+        "overCount": 0,
+        "scoreFirst": 0,
+        "scoreLast": 0,
+        "roundLast": 17,
+        "labelLast": "UNVEIL 18",
+        "audioStates": [
+          "running"
+        ]
+      },
+      "perf": {
+        "fps": 14.6,
+        "p95FrameMs": 100.1,
+        "maxFrameGapMs": 1166.7,
+        "frames": 157,
+        "longTasks": 0,
+        "longTaskMaxMs": 0,
+        "note": "Browser without a GPU; indicative of main-thread stalls only"
+      },
+      "levels": {
+        "demo": 0,
+        "starts": 0,
+        "win": 0,
+        "fail": 0,
+        "restart": 0,
+        "exit": 0,
+        "invalid": 0,
+        "unfinished": 0,
+        "human": true,
+        "guide": "https://play.taptap.com/create/levels.md"
+      },
+      "render": {
+        "contexts": {
+          "webgl2": 2,
+          "2d": 24
+        },
+        "contextsFailed": {},
+        "listeners": {
+          "pointerdown": 4,
+          "pointermove": 1,
+          "pointerup": 1,
+          "pointercancel": 1,
+          "click": 42,
+          "keydown": 2
+        },
+        "vibrateTotal": 0
+      },
+      "exit": {
+        "ok": true,
+        "modeAfter": "ai",
+        "demoMotionPct": 16.5
+      },
+      "retake": {
+        "ok": true,
+        "ms": 14,
+        "modeAfter": "human",
+        "ready": true
+      },
+      "recovery": {
+        "ok": true,
+        "ms": 3125,
+        "timeoutMs": 10000,
+        "storeWritesBefore": 3,
+        "scoreBefore": 0,
+        "scoreAfter": 0,
+        "roundBefore": 17,
+        "roundAfter": 0
+      }
+    },
+    {
+      "name": "small",
+      "label": "Small phone",
+      "width": 320,
+      "height": 568,
+      "flow": "short",
+      "input": "touch",
+      "steps": [
+        {
+          "name": "open",
+          "status": "ok",
+          "ms": 73
+        },
+        {
+          "name": "touch-navigation",
+          "status": "ok",
+          "ms": 5
+        },
+        {
+          "name": "demo-early",
+          "status": "ok",
+          "ms": 959
+        },
+        {
+          "name": "demo-later",
+          "status": "ok",
+          "ms": 467
+        },
+        {
+          "name": "takeover",
+          "status": "ok",
+          "ms": 1148
+        },
+        {
+          "name": "tap-centre",
+          "status": "ok",
+          "ms": 4630
+        },
+        {
+          "name": "tap-upper left",
+          "status": "ok",
+          "ms": 1393
+        },
+        {
+          "name": "tap-lower right",
+          "status": "ok",
+          "ms": 1053
+        },
+        {
+          "name": "play-short",
+          "status": "ok",
+          "ms": 3517
+        }
+      ],
+      "shots": [
+        {
+          "file": "small-01-demo-early.jpg",
+          "label": "demo-early",
+          "atMs": 1500,
+          "sha256": "75a6737a5f597cafd3c5d34089f50a7ad105592391469bdf598ae961f832665f"
+        },
+        {
+          "file": "small-02-demo-later.jpg",
+          "label": "demo-later",
+          "atMs": 3000,
+          "sha256": "4f48579ad4990f2f53f5e32c62f8c7e30a5f3733b5345f114361051acc907053"
+        },
+        {
+          "file": "small-03-after-takeover.jpg",
+          "label": "after-takeover",
+          "atMs": null,
+          "sha256": "f8ba41031fe9dca391394c361f871b44920fed12b1af7ef572b9c4504dbc7b24"
+        },
+        {
+          "file": "small-04-end-play.jpg",
+          "label": "end-play",
+          "atMs": 3000,
+          "sha256": "0dcd4a922a856c00828270074c21f852a04b7a9523e1d6ad4de1fe11979d3ee6"
+        }
+      ],
+      "errors": {
+        "page": [],
+        "console": [],
+        "game": [],
+        "failedRequests": [],
+        "blockedExternal": 0
+      },
+      "ready": {
+        "ok": true,
+        "ms": 5401,
+        "timeoutMs": 15000
+      },
+      "visual": {
+        "first": {
+          "flatPct": 17.5,
+          "colors": 18,
+          "lumaP5": 34,
+          "lumaP95": 239,
+          "contrast": 205,
+          "range": 210,
+          "meanLuma": 84,
+          "edgePct": 21.7,
+          "blank": false
+        },
+        "demo": {
+          "flatPct": 15.4,
+          "colors": 20,
+          "lumaP5": 34,
+          "lumaP95": 239,
+          "contrast": 205,
+          "range": 209,
+          "meanLuma": 86,
+          "edgePct": 21.6,
+          "blank": false
+        },
+        "play": {
+          "flatPct": 30.6,
+          "colors": 18,
+          "lumaP5": 33,
+          "lumaP95": 239,
+          "contrast": 206,
+          "range": 211,
+          "meanLuma": 132,
+          "edgePct": 28.9,
+          "blank": false
+        },
+        "playSamples": 4
+      },
+      "demo": {
+        "observedMs": 3307,
+        "states": 4,
+        "maxStateGapMs": 1173,
+        "motionPct": 8.4,
+        "scoreChanged": false,
+        "shots": [
+          {
+            "atMs": 1500
+          },
+          {
+            "atMs": 3000
+          }
+        ],
+        "vibrateInDemo": 0
+      },
+      "dom": {
+        "smallText": [],
+        "smallTargets": [],
+        "topBar": [],
+        "overflowX": false,
+        "canvases": [
+          {
+            "w": 320,
+            "h": 568,
+            "cssW": 320,
+            "cssH": 568
+          },
+          {
+            "w": 720,
+            "h": 240,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 340,
+            "h": 400,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 300,
+            "h": 300,
+            "cssW": 0,
+            "cssH": 0
+          }
+        ],
+        "textElements": 21,
+        "clickable": 4,
+        "viewport": {
+          "w": 320,
+          "h": 568
+        }
+      },
+      "takeover": {
+        "ok": true,
+        "ms": 87,
+        "modeAfter": "human",
+        "exitButton": true,
+        "via": "touch",
+        "declared": "fresh",
+        "scoreBefore": 0,
+        "scoreAfter": 0,
+        "roundBefore": 0,
+        "roundAfter": 17,
+        "demoEnded": false,
+        "readyAgain": false
+      },
+      "inputs": [
+        {
+          "kind": "tap",
+          "where": "centre",
+          "idlePct": 0.4,
+          "afterPct": 7,
+          "afterLocalPct": 36.2,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": true
+        },
+        {
+          "kind": "tap",
+          "where": "upper left",
+          "idlePct": 0.3,
+          "afterPct": 0.3,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "lower right",
+          "idlePct": 0.3,
+          "afterPct": 0.7,
+          "afterLocalPct": 2.9,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        }
+      ],
+      "mini": {
+        "seconds": 3.5,
+        "inputs": 10,
+        "states": 4,
+        "maxStateGapMs": 1000,
+        "storeWrites": 0,
+        "overCount": 0,
+        "scoreFirst": 0,
+        "scoreLast": 0,
+        "roundLast": 17,
+        "labelLast": "UNVEIL 18",
+        "audioStates": [
+          "running"
+        ]
+      },
+      "levels": {
+        "demo": 0,
+        "starts": 0,
+        "win": 0,
+        "fail": 0,
+        "restart": 0,
+        "exit": 0,
+        "invalid": 0,
+        "unfinished": 0,
+        "human": true,
+        "guide": "https://play.taptap.com/create/levels.md"
+      },
+      "render": {
+        "contexts": {
+          "webgl2": 2,
+          "2d": 23
+        },
+        "contextsFailed": {},
+        "listeners": {
+          "pointerdown": 4,
+          "pointermove": 1,
+          "pointerup": 1,
+          "pointercancel": 1,
+          "click": 42,
+          "keydown": 2
+        },
+        "vibrateTotal": 0
+      }
+    },
+    {
+      "name": "foldable",
+      "label": "Foldable / small tablet",
+      "width": 626,
+      "height": 890,
+      "flow": "short",
+      "input": "touch",
+      "steps": [
+        {
+          "name": "open",
+          "status": "ok",
+          "ms": 49
+        },
+        {
+          "name": "touch-navigation",
+          "status": "ok",
+          "ms": 11
+        },
+        {
+          "name": "demo-early",
+          "status": "ok",
+          "ms": 994
+        },
+        {
+          "name": "demo-later",
+          "status": "ok",
+          "ms": 581
+        },
+        {
+          "name": "takeover",
+          "status": "ok",
+          "ms": 1141
+        },
+        {
+          "name": "tap-centre",
+          "status": "ok",
+          "ms": 1800
+        },
+        {
+          "name": "tap-upper left",
+          "status": "ok",
+          "ms": 1459
+        },
+        {
+          "name": "tap-lower right",
+          "status": "ok",
+          "ms": 1897
+        },
+        {
+          "name": "play-short",
+          "status": "ok",
+          "ms": 3706
+        }
+      ],
+      "shots": [
+        {
+          "file": "foldable-01-demo-early.jpg",
+          "label": "demo-early",
+          "atMs": 1500,
+          "sha256": "845823348157b2c950ef457b84f351d08e69bef03fdcc8e4e2d8a42a37d1ebc8"
+        },
+        {
+          "file": "foldable-02-demo-later.jpg",
+          "label": "demo-later",
+          "atMs": 3000,
+          "sha256": "99a24e5487f69566a6adcaa3930ce13919495b9aa58bfecc424111b064c4024e"
+        },
+        {
+          "file": "foldable-03-after-takeover.jpg",
+          "label": "after-takeover",
+          "atMs": null,
+          "sha256": "0b254c09c8b2251d68b326678f0fa263a36abe1f45675132483ecda46c523156"
+        },
+        {
+          "file": "foldable-04-end-play.jpg",
+          "label": "end-play",
+          "atMs": 3000,
+          "sha256": "6cd7d6d4872711cedde95685936e051e87377a3cdd8f621204e55206b830fc6e"
+        }
+      ],
+      "errors": {
+        "page": [],
+        "console": [],
+        "game": [],
+        "failedRequests": [],
+        "blockedExternal": 0
+      },
+      "ready": {
+        "ok": true,
+        "ms": 2966,
+        "timeoutMs": 15000
+      },
+      "visual": {
+        "first": {
+          "flatPct": 11.9,
+          "colors": 27,
+          "lumaP5": 40,
+          "lumaP95": 169,
+          "contrast": 129,
+          "range": 199,
+          "meanLuma": 92,
+          "edgePct": 25.5,
+          "blank": false
+        },
+        "demo": {
+          "flatPct": 12.7,
+          "colors": 30,
+          "lumaP5": 41,
+          "lumaP95": 174,
+          "contrast": 133,
+          "range": 199,
+          "meanLuma": 96,
+          "edgePct": 29,
+          "blank": false
+        },
+        "play": {
+          "flatPct": 11.2,
+          "colors": 28,
+          "lumaP5": 41,
+          "lumaP95": 239,
+          "contrast": 198,
+          "range": 210,
+          "meanLuma": 106,
+          "edgePct": 28.9,
+          "blank": false
+        },
+        "playSamples": 4
+      },
+      "demo": {
+        "observedMs": 3341,
+        "states": 5,
+        "maxStateGapMs": 1043,
+        "motionPct": 33.1,
+        "scoreChanged": false,
+        "shots": [
+          {
+            "atMs": 1500
+          },
+          {
+            "atMs": 3000
+          }
+        ],
+        "vibrateInDemo": 0
+      },
+      "dom": {
+        "smallText": [],
+        "smallTargets": [],
+        "topBar": [],
+        "overflowX": false,
+        "canvases": [
+          {
+            "w": 626,
+            "h": 890,
+            "cssW": 626,
+            "cssH": 890
+          },
+          {
+            "w": 720,
+            "h": 240,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 340,
+            "h": 400,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 300,
+            "h": 300,
+            "cssW": 0,
+            "cssH": 0
+          }
+        ],
+        "textElements": 21,
+        "clickable": 13,
+        "viewport": {
+          "w": 626,
+          "h": 890
+        }
+      },
+      "takeover": {
+        "ok": true,
+        "ms": 36,
+        "modeAfter": "human",
+        "exitButton": true,
+        "via": "touch",
+        "declared": "fresh",
+        "scoreBefore": 0,
+        "scoreAfter": 0,
+        "roundBefore": 0,
+        "roundAfter": 17,
+        "demoEnded": false,
+        "readyAgain": false
+      },
+      "inputs": [
+        {
+          "kind": "tap",
+          "where": "centre",
+          "idlePct": 0.1,
+          "afterPct": 0.1,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "upper left",
+          "idlePct": 0.2,
+          "afterPct": 0.1,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "lower right",
+          "idlePct": 0.1,
+          "afterPct": 0.5,
+          "afterLocalPct": 1.1,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        }
+      ],
+      "mini": {
+        "seconds": 3.7,
+        "inputs": 13,
+        "states": 4,
+        "maxStateGapMs": 1064,
+        "storeWrites": 0,
+        "overCount": 0,
+        "scoreFirst": 0,
+        "scoreLast": 0,
+        "roundLast": 17,
+        "labelLast": "UNVEIL 18",
+        "audioStates": [
+          "running"
+        ]
+      },
+      "levels": {
+        "demo": 0,
+        "starts": 0,
+        "win": 0,
+        "fail": 0,
+        "restart": 0,
+        "exit": 0,
+        "invalid": 0,
+        "unfinished": 0,
+        "human": true,
+        "guide": "https://play.taptap.com/create/levels.md"
+      },
+      "render": {
+        "contexts": {
+          "webgl2": 2,
+          "2d": 23
+        },
+        "contextsFailed": {},
+        "listeners": {
+          "pointerdown": 4,
+          "pointermove": 1,
+          "pointerup": 1,
+          "pointercancel": 1,
+          "click": 42,
+          "keydown": 2
+        },
+        "vibrateTotal": 0
+      }
+    },
+    {
+      "name": "landscape",
+      "label": "Phone landscape",
+      "width": 890,
+      "height": 626,
+      "flow": "short",
+      "input": "touch",
+      "steps": [
+        {
+          "name": "open",
+          "status": "ok",
+          "ms": 77
+        },
+        {
+          "name": "touch-navigation",
+          "status": "ok",
+          "ms": 12
+        },
+        {
+          "name": "demo-early",
+          "status": "ok",
+          "ms": 1112
+        },
+        {
+          "name": "demo-later",
+          "status": "ok",
+          "ms": 778
+        },
+        {
+          "name": "takeover",
+          "status": "ok",
+          "ms": 1377
+        },
+        {
+          "name": "tap-centre",
+          "status": "ok",
+          "ms": 2167
+        },
+        {
+          "name": "tap-upper left",
+          "status": "ok",
+          "ms": 1389
+        },
+        {
+          "name": "tap-lower right",
+          "status": "ok",
+          "ms": 2591
+        },
+        {
+          "name": "play-short",
+          "status": "ok",
+          "ms": 4346
+        }
+      ],
+      "shots": [
+        {
+          "file": "landscape-01-demo-early.jpg",
+          "label": "demo-early",
+          "atMs": 1500,
+          "sha256": "493e16717ad896483971ce7a1050622c134b7f6213d5f068ad779f71e5b6367d"
+        },
+        {
+          "file": "landscape-02-demo-later.jpg",
+          "label": "demo-later",
+          "atMs": 3000,
+          "sha256": "7d322596a03fd7fa80276d20cb193f06dade859e0322da05db2cf403bf20c538"
+        },
+        {
+          "file": "landscape-03-after-takeover.jpg",
+          "label": "after-takeover",
+          "atMs": null,
+          "sha256": "e8c4739e913a51dbbc341d03f30a6a0f51a1ee994e2b224d67b2e9df720e7193"
+        },
+        {
+          "file": "landscape-04-end-play.jpg",
+          "label": "end-play",
+          "atMs": 3000,
+          "sha256": "3e3fc944114d04d3d8d4ed47275f8a9f25d933aadeae86a394f2d562eb4656e3"
+        }
+      ],
+      "errors": {
+        "page": [],
+        "console": [],
+        "game": [],
+        "failedRequests": [],
+        "blockedExternal": 0
+      },
+      "ready": {
+        "ok": true,
+        "ms": 2806,
+        "timeoutMs": 15000
+      },
+      "visual": {
+        "first": {
+          "flatPct": 29.3,
+          "colors": 21,
+          "lumaP5": 34,
+          "lumaP95": 160,
+          "contrast": 126,
+          "range": 170,
+          "meanLuma": 72,
+          "edgePct": 21.6,
+          "blank": false
+        },
+        "demo": {
+          "flatPct": 30.7,
+          "colors": 17,
+          "lumaP5": 35,
+          "lumaP95": 160,
+          "contrast": 125,
+          "range": 178,
+          "meanLuma": 72,
+          "edgePct": 22.3,
+          "blank": false
+        },
+        "play": {
+          "flatPct": 18,
+          "colors": 19,
+          "lumaP5": 36,
+          "lumaP95": 239,
+          "contrast": 203,
+          "range": 210,
+          "meanLuma": 112,
+          "edgePct": 23.9,
+          "blank": false
+        },
+        "playSamples": 4
+      },
+      "demo": {
+        "observedMs": 3548,
+        "states": 5,
+        "maxStateGapMs": 1156,
+        "motionPct": 5,
+        "scoreChanged": false,
+        "shots": [
+          {
+            "atMs": 1500
+          },
+          {
+            "atMs": 3000
+          }
+        ],
+        "vibrateInDemo": 0
+      },
+      "dom": {
+        "smallText": [],
+        "smallTargets": [],
+        "topBar": [],
+        "overflowX": false,
+        "canvases": [
+          {
+            "w": 890,
+            "h": 626,
+            "cssW": 890,
+            "cssH": 626
+          },
+          {
+            "w": 720,
+            "h": 240,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 340,
+            "h": 400,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 300,
+            "h": 300,
+            "cssW": 0,
+            "cssH": 0
+          }
+        ],
+        "textElements": 21,
+        "clickable": 4,
+        "viewport": {
+          "w": 890,
+          "h": 626
+        }
+      },
+      "takeover": {
+        "ok": true,
+        "ms": 38,
+        "modeAfter": "human",
+        "exitButton": true,
+        "via": "touch",
+        "declared": "fresh",
+        "scoreBefore": 0,
+        "scoreAfter": 0,
+        "roundBefore": 0,
+        "roundAfter": 17,
+        "demoEnded": false,
+        "readyAgain": false
+      },
+      "inputs": [
+        {
+          "kind": "tap",
+          "where": "centre",
+          "idlePct": 0.1,
+          "afterPct": 0.1,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "upper left",
+          "idlePct": 0.1,
+          "afterPct": 0.1,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "lower right",
+          "idlePct": 0.1,
+          "afterPct": 6.6,
+          "afterLocalPct": 29.9,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": true
+        }
+      ],
+      "mini": {
+        "seconds": 4.3,
+        "inputs": 8,
+        "states": 5,
+        "maxStateGapMs": 1000,
+        "storeWrites": 0,
+        "overCount": 0,
+        "scoreFirst": 0,
+        "scoreLast": 0,
+        "roundLast": 17,
+        "labelLast": "UNVEIL 18",
+        "audioStates": [
+          "running"
+        ]
+      },
+      "levels": {
+        "demo": 0,
+        "starts": 0,
+        "win": 0,
+        "fail": 0,
+        "restart": 0,
+        "exit": 0,
+        "invalid": 0,
+        "unfinished": 0,
+        "human": true,
+        "guide": "https://play.taptap.com/create/levels.md"
+      },
+      "render": {
+        "contexts": {
+          "webgl2": 2,
+          "2d": 23
+        },
+        "contextsFailed": {},
+        "listeners": {
+          "pointerdown": 4,
+          "pointermove": 1,
+          "pointerup": 1,
+          "pointercancel": 1,
+          "click": 42,
+          "keydown": 2
+        },
+        "vibrateTotal": 0
+      }
+    },
+    {
+      "name": "desktop",
+      "label": "Desktop",
+      "width": 1280,
+      "height": 800,
+      "flow": "short",
+      "input": "mouse",
+      "steps": [
+        {
+          "name": "open",
+          "status": "ok",
+          "ms": 58
+        },
+        {
+          "name": "demo-early",
+          "status": "ok",
+          "ms": 897
+        },
+        {
+          "name": "demo-later",
+          "status": "ok",
+          "ms": 907
+        },
+        {
+          "name": "takeover",
+          "status": "ok",
+          "ms": 1101
+        },
+        {
+          "name": "tap-centre",
+          "status": "ok",
+          "ms": 1654
+        },
+        {
+          "name": "tap-upper left",
+          "status": "ok",
+          "ms": 1669
+        },
+        {
+          "name": "tap-lower right",
+          "status": "ok",
+          "ms": 1510
+        },
+        {
+          "name": "keys",
+          "status": "ok",
+          "ms": 8558
+        },
+        {
+          "name": "play-short",
+          "status": "ok",
+          "ms": 3848
+        }
+      ],
+      "shots": [
+        {
+          "file": "desktop-01-demo-early.jpg",
+          "label": "demo-early",
+          "atMs": 1500,
+          "sha256": "fccdb4e8dfc687c7f16c637b42d624ab5c0cd399a0535eb99d80a69ed80681d0"
+        },
+        {
+          "file": "desktop-02-demo-later.jpg",
+          "label": "demo-later",
+          "atMs": 3000,
+          "sha256": "e36441904daec0f56e14ff29f566816fa96c77537bddbfbb2ad8ab61d2495aa3"
+        },
+        {
+          "file": "desktop-03-after-takeover.jpg",
+          "label": "after-takeover",
+          "atMs": null,
+          "sha256": "c177eca8823c8e125f2e735db11c592b2d1b2aeacc03141931cf67af8b88fb1a"
+        },
+        {
+          "file": "desktop-04-end-play.jpg",
+          "label": "end-play",
+          "atMs": 3000,
+          "sha256": "11ddceecd9af2d278562ca9aa50b5a4e05fc886b565844ba66407365b81f5359"
+        }
+      ],
+      "errors": {
+        "page": [],
+        "console": [],
+        "game": [],
+        "failedRequests": [],
+        "blockedExternal": 0
+      },
+      "ready": {
+        "ok": true,
+        "ms": 2912,
+        "timeoutMs": 15000
+      },
+      "visual": {
+        "first": {
+          "flatPct": 27.3,
+          "colors": 24,
+          "lumaP5": 37,
+          "lumaP95": 160,
+          "contrast": 123,
+          "range": 180,
+          "meanLuma": 76,
+          "edgePct": 18.3,
+          "blank": false
+        },
+        "demo": {
+          "flatPct": 26.3,
+          "colors": 22,
+          "lumaP5": 38,
+          "lumaP95": 163,
+          "contrast": 125,
+          "range": 190,
+          "meanLuma": 79,
+          "edgePct": 19.3,
+          "blank": false
+        },
+        "play": {
+          "flatPct": 19.6,
+          "colors": 23,
+          "lumaP5": 39,
+          "lumaP95": 177,
+          "contrast": 138,
+          "range": 208,
+          "meanLuma": 87,
+          "edgePct": 20.8,
+          "blank": false
+        },
+        "playSamples": 9
+      },
+      "demo": {
+        "observedMs": 3550,
+        "states": 4,
+        "maxStateGapMs": 1025,
+        "motionPct": 30.5,
+        "scoreChanged": false,
+        "shots": [
+          {
+            "atMs": 1500
+          },
+          {
+            "atMs": 3000
+          }
+        ],
+        "vibrateInDemo": 0
+      },
+      "dom": {
+        "smallText": [],
+        "smallTargets": [],
+        "topBar": [],
+        "overflowX": false,
+        "canvases": [
+          {
+            "w": 1280,
+            "h": 800,
+            "cssW": 1280,
+            "cssH": 800
+          },
+          {
+            "w": 720,
+            "h": 240,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 340,
+            "h": 400,
+            "cssW": 0,
+            "cssH": 0
+          },
+          {
+            "w": 300,
+            "h": 300,
+            "cssW": 0,
+            "cssH": 0
+          }
+        ],
+        "textElements": 21,
+        "clickable": 13,
+        "viewport": {
+          "w": 1280,
+          "h": 800
+        }
+      },
+      "takeover": {
+        "ok": true,
+        "ms": 43,
+        "modeAfter": "human",
+        "exitButton": true,
+        "via": "mouse",
+        "declared": "fresh",
+        "scoreBefore": 0,
+        "scoreAfter": 0,
+        "roundBefore": 0,
+        "roundAfter": 17,
+        "demoEnded": false,
+        "readyAgain": false
+      },
+      "inputs": [
+        {
+          "kind": "tap",
+          "where": "centre",
+          "idlePct": 0,
+          "afterPct": 0.4,
+          "afterLocalPct": 3.9,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "upper left",
+          "idlePct": 0,
+          "afterPct": 0.4,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "tap",
+          "where": "lower right",
+          "idlePct": 0,
+          "afterPct": 0.5,
+          "afterLocalPct": 0,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "key",
+          "where": "ArrowLeft",
+          "idlePct": 0,
+          "afterPct": 0,
+          "afterLocalPct": null,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "key",
+          "where": "ArrowRight",
+          "idlePct": 0,
+          "afterPct": 0,
+          "afterLocalPct": null,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "key",
+          "where": "ArrowUp",
+          "idlePct": 0,
+          "afterPct": 0,
+          "afterLocalPct": null,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": false
+        },
+        {
+          "kind": "key",
+          "where": "Space",
+          "idlePct": 0,
+          "afterPct": 7.5,
+          "afterLocalPct": null,
+          "stateChanged": false,
+          "conclusive": true,
+          "responded": true
+        },
+        {
+          "kind": "key",
+          "where": "Enter",
+          "idlePct": 24.3,
+          "afterPct": 17.3,
+          "afterLocalPct": null,
+          "stateChanged": false,
+          "conclusive": false,
+          "responded": null
+        }
+      ],
+      "mini": {
+        "seconds": 3.8,
+        "inputs": 7,
+        "states": 3,
+        "maxStateGapMs": 1000,
+        "storeWrites": 0,
+        "overCount": 0,
+        "scoreFirst": 0,
+        "scoreLast": 0,
+        "roundLast": 17,
+        "labelLast": "UNVEIL 18",
+        "audioStates": [
+          "running"
+        ]
+      },
+      "levels": {
+        "demo": 0,
+        "starts": 0,
+        "win": 0,
+        "fail": 0,
+        "restart": 0,
+        "exit": 0,
+        "invalid": 0,
+        "unfinished": 0,
+        "human": true,
+        "guide": "https://play.taptap.com/create/levels.md"
+      },
+      "render": {
+        "contexts": {
+          "webgl2": 2,
+          "2d": 23
+        },
+        "contextsFailed": {},
+        "listeners": {
+          "pointerdown": 4,
+          "pointermove": 1,
+          "pointerup": 1,
+          "pointercancel": 1,
+          "click": 42,
+          "keydown": 2
+        },
+        "vibrateTotal": 0
+      }
+    }
+  ],
+  "snapshot": "2867a74993c7fdcf3499",
+  "resumed": [],
+  "review": {
+    "purpose": "Rehearsal of the recommendation review on this computer: the same measurements and the same limits, in the local preview shell. Not the review itself.",
+    "device": "390×844 phone window, software rendering (no GPU)",
+    "steps": [
+      {
+        "name": "warm-up",
+        "status": "ok",
+        "ms": 4628
+      },
+      {
+        "name": "startup",
+        "status": "ok",
+        "ms": 10453
+      },
+      {
+        "name": "low-end",
+        "status": "ok",
+        "ms": 12360
+      },
+      {
+        "name": "weak-net",
+        "status": "ok",
+        "ms": 3143
+      },
+      {
+        "name": "layout-320x568",
+        "status": "ok",
+        "ms": 5188
+      },
+      {
+        "name": "layout-390x844",
+        "status": "ok",
+        "ms": 4566
+      },
+      {
+        "name": "layout-430x932",
+        "status": "ok",
+        "ms": 4525
+      }
+    ],
+    "notRun": [],
+    "startup": {
+      "samples": [
+        {
+          "coldMs": 3118,
+          "readyMs": 2809,
+          "uncertain": false,
+          "still": false,
+          "gapMs": 276,
+          "warmMs": 42,
+          "takeoverMs": 81,
+          "inputMs": 231
+        },
+        {
+          "coldMs": 3029,
+          "readyMs": 2644,
+          "uncertain": false,
+          "still": false,
+          "gapMs": 189,
+          "warmMs": 102,
+          "takeoverMs": 83,
+          "inputMs": 162
+        }
+      ],
+      "limits": {
+        "coldMs": 1000,
+        "warmMs": 100,
+        "gapMs": 250,
+        "takeoverMs": 200,
+        "inputMs": 200
+      },
+      "network": {
+        "latencyMs": 80,
+        "downloadBps": 1250000,
+        "uploadBps": 250000
+      }
+    },
+    "lowEnd": {
+      "cpuRate": 4,
+      "phase": "demo",
+      "windowMs": 6952,
+      "frames": 50,
+      "fps": 7.2,
+      "maxFrameGapMs": 167,
+      "p95FrameMs": 116.6,
+      "longTasks": 3,
+      "longTaskMaxMs": 4104,
+      "contextLost": 0,
+      "contexts": {
+        "made": [
+          "webgl2"
+        ],
+        "tried": [
+          "webgl2"
+        ],
+        "madeAfterTakeover": []
+      },
+      "takeoverPainted": true,
+      "modeAfter": "human",
+      "throttled": true,
+      "cpuCheckMs": {
+        "baseline": 15.199999999254942,
+        "slowed": 61.5
+      },
+      "tag3d": true,
+      "classified": {
+        "as": "3d",
+        "why": "context",
+        "detail": "it created a webgl2 context before the low-end sample ended"
+      }
+    },
+    "weakNet": {
+      "ai": true,
+      "warnMs": 6000,
+      "blockMs": 9000,
+      "network": {
+        "latencyMs": 150,
+        "downloadBps": 200000,
+        "uploadBps": 93750
+      },
+      "ready": true,
+      "ms": 2649
+    },
+    "layout": [
+      {
+        "width": 320,
+        "height": 568,
+        "mode": "human",
+        "watch": {
+          "box": [
+            8,
+            52,
+            252,
+            492
+          ],
+          "marked": true,
+          "safe": {
+            "top": 52,
+            "bottom": 76,
+            "right": 60
+          },
+          "inside": true
+        },
+        "play": {
+          "box": [
+            8,
+            52,
+            312,
+            492
+          ],
+          "marked": true,
+          "safe": {
+            "top": 52,
+            "bottom": 76,
+            "right": 0
+          },
+          "inside": true
+        },
+        "moved": true
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "mode": "human",
+        "watch": {
+          "box": [
+            8,
+            100,
+            322,
+            748
+          ],
+          "marked": true,
+          "safe": {
+            "top": 52,
+            "bottom": 76,
+            "right": 60
+          },
+          "inside": true
+        },
+        "play": {
+          "box": [
+            8,
+            100,
+            382,
+            748
+          ],
+          "marked": true,
+          "safe": {
+            "top": 52,
+            "bottom": 76,
+            "right": 0
+          },
+          "inside": true
+        },
+        "moved": true
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "mode": "human",
+        "watch": {
+          "box": [
+            8,
+            100,
+            362,
+            836
+          ],
+          "marked": true,
+          "safe": {
+            "top": 52,
+            "bottom": 76,
+            "right": 60
+          },
+          "inside": true
+        },
+        "play": {
+          "box": [
+            8,
+            100,
+            422,
+            836
+          ],
+          "marked": true,
+          "safe": {
+            "top": 52,
+            "bottom": 76,
+            "right": 0
+          },
+          "inside": true
+        },
+        "moved": true
+      }
+    ],
+    "firstScreen": {
+      "bytes": 330951,
+      "files": 5,
+      "largest": [
+        {
+          "path": "app.bundle.js",
+          "bytes": 280694
+        },
+        {
+          "path": "cover.webp",
+          "bytes": 37474
+        },
+        {
+          "path": "xd-play.js",
+          "bytes": 5465
+        },
+        {
+          "path": "style.css",
+          "bytes": 4588
+        },
+        {
+          "path": "index.html",
+          "bytes": 2730
+        }
+      ],
+      "until": "ready",
+      "limitBytes": 4194304,
+      "warnBytes": 2097152
+    }
+  },
+  "remaining": [],
+  "partial": false,
+  "observations": [
+    {
+      "evidence": [
+        "review.startup.samples"
+      ],
+      "area": "tech",
+      "retest": "Run `taptap-play quality` again and read \"review\" in report.json.",
+      "id": "review.startup.coldMs",
+      "level": "fix",
+      "gate": "recommend",
+      "title": "Opening the game to a visible first screen is over the review limit",
+      "finding": "Opening the game to a visible first screen: 3118 ms, 3029 ms in two samples; the limit is 1000 ms.",
+      "basis": "The recommendation review measures this the same way and reads the same limit (server/shared/game-rules.js). This run used the local preview shell on this computer with software rendering; the review machine is a different, usually slower computer. Network for this item: 10 Mbps down, 2 Mbps up, 80 ms latency. The review sends a game back when the same item is over the limit in both of two samples.",
+      "suggestion": "Draw the first playable round before sending `ready`. Move later levels, high-resolution art and music out of the start path, and look for downloads that wait for each other."
+    },
+    {
+      "evidence": [
+        "sizes[].ready.ms"
+      ],
+      "id": "ready.slow",
+      "area": "tech",
+      "level": "consider",
+      "title": "Slow to become playable, even on localhost",
+      "finding": "Ready took up to 5427 ms at phone, small, foldable, landscape, desktop on localhost.",
+      "basis": "Local timing ends at \"ready\". Mobile recommendation review allows 1000 ms from mounting the game to a visible scene with a 10 Mbps connection and 80 ms latency. Local measurements are advisory.",
+      "suggestion": "Defer everything the first round does not need until after `ready`: later levels, extra art and music, big models. Build large procedural meshes lazily or at lower detail first, and keep the first screen under 3 MiB.",
+      "retest": "Run `taptap-play quality` again; compare \"ready.ms\"."
+    },
+    {
+      "evidence": [
+        "sizes[].demo.firstMotionMs",
+        "sizes[].demo.strip"
+      ],
+      "id": "demo.slow-hook",
+      "area": "playability",
+      "level": "consider",
+      "title": "The demo takes a while to get going",
+      "finding": "The play area first changed visibly 1.8 s after ready at phone; the frame at 1 s still matched the first one.",
+      "basis": "Screenshots of the play area as soon as the game is ready (about half a second in) and at about 1, 1.5, 2, 3 and 5 s, each compared with the first; a frame counts as changed when at least 0.5% of grid cells differ. A small moving object can stay under that bar.",
+      "suggestion": "A player who scrolls to the game decides within a few seconds. Start the demo mid-action: something moves in the first second, and within about three seconds it is clear what is being controlled. Look at the demo strip and answer the question \"demo-hook\".",
+      "retest": "Run `taptap-play quality` and compare the demo strip; \"demo.firstMotionMs\" should be 1000 or less."
+    },
+    {
+      "evidence": [
+        "sizes[].perf"
+      ],
+      "id": "perf.freeze",
+      "area": "tech",
+      "level": "consider",
+      "title": "The page froze for a moment",
+      "finding": "Longest frame gap 1167 ms, 0 long task(s) at phone.",
+      "basis": "Measured from requestAnimationFrame gaps and the Long Tasks API in a browser without a GPU. This only shows main-thread stalls; it is not a frame rate on a phone.",
+      "suggestion": "Find what runs at that moment (level build, big allocations, mesh generation, JSON parse) and spread it over frames or do it before `ready`. Then test the busiest moment on a real device.",
+      "retest": "Run `taptap-play quality --size 390x844` and compare \"perf\"."
+    },
+    {
+      "evidence": [
+        "review.startup.samples"
+      ],
+      "area": "tech",
+      "retest": "Run `taptap-play quality` again and read \"review\" in report.json.",
+      "id": "review.startup.warmMs",
+      "level": "consider",
+      "title": "Resuming after a pause is over the review limit in one sample",
+      "finding": "Resuming after a pause: 42 ms, 102 ms; the limit is 100 ms.",
+      "basis": "The recommendation review measures this the same way and reads the same limit (server/shared/game-rules.js). This run used the local preview shell on this computer with software rendering; the review machine is a different, usually slower computer. Network for this item: 10 Mbps down, 2 Mbps up, 80 ms latency. Only a repeated excess sends a game back, but a slower review machine can turn this into one.",
+      "suggestion": "Keep the scene and its resources while the demo is paused. On `run` with `on: true`, draw first; do not download or rebuild."
+    },
+    {
+      "evidence": [
+        "review.startup.samples"
+      ],
+      "area": "tech",
+      "retest": "Run `taptap-play quality` again and read \"review\" in report.json.",
+      "id": "review.startup.gapMs",
+      "level": "consider",
+      "title": "Longest frame gap in the first second is over the review limit in one sample",
+      "finding": "Longest frame gap in the first second: 276 ms, 189 ms; the limit is 250 ms.",
+      "basis": "The recommendation review measures this the same way and reads the same limit (server/shared/game-rules.js). This run used the local preview shell on this computer with software rendering; the review machine is a different, usually slower computer. Network for this item: 10 Mbps down, 2 Mbps up, 80 ms latency. Only a repeated excess sends a game back, but a slower review machine can turn this into one.",
+      "suggestion": "Look at long tasks in the first second of the demo. Spread model generation, texture work and shader compilation over several frames, and let the main subject move first."
+    },
+    {
+      "evidence": [
+        "review.startup.samples"
+      ],
+      "area": "tech",
+      "retest": "Run `taptap-play quality` again and read \"review\" in report.json.",
+      "id": "review.startup.inputMs",
+      "level": "consider",
+      "title": "First touch to the next frame is over the review limit in one sample",
+      "finding": "First touch to the next frame: 231 ms, 162 ms; the limit is 200 ms.",
+      "basis": "The recommendation review measures this the same way and reads the same limit (server/shared/game-rules.js). This run used the local preview shell on this computer with software rendering; the review machine is a different, usually slower computer. Network for this item: 10 Mbps down, 2 Mbps up, 80 ms latency. Only a repeated excess sends a game back, but a slower review machine can turn this into one.",
+      "suggestion": "Check that no overlay swallows the first touch. In the input handler update the game and draw first; do saving and audio setup later."
+    },
+    {
+      "evidence": [
+        "sizes[].inputs"
+      ],
+      "id": "input.partial",
+      "area": "controls",
+      "level": "note",
+      "title": "Some spots of the screen did not react",
+      "finding": "Of 17 scripted taps, 2 changed the picture, 15 showed no detectable response and 0 were inconclusive. Check phone (centre), phone (upper left), phone (upper right), phone (lower left).",
+      "basis": "Scripted touches at five fixed spots; targets in games are often not there.",
+      "suggestion": "If those spots are meant to be inert, fine. If a player would expect a reaction there, add a visible response (marker, hint, nearest-target highlight).",
+      "retest": "Run `taptap-play quality --size 390x844`."
+    },
+    {
+      "evidence": [
+        "sizes[].render.contexts"
+      ],
+      "id": "render.realtime-3d",
+      "area": "visual",
+      "level": "note",
+      "title": "Graphics context observed",
+      "finding": "The game created a webgl2 context.",
+      "basis": "Recorded from canvas context requests at run time.",
+      "suggestion": "A graphics API alone cannot establish the art style. Inspect the silhouette, lighting and contact in play. Check speed on a real device.",
+      "retest": "Use the questions \"real-time-3d-and-procedural\" and \"light-and-contact\"."
+    },
+    {
+      "evidence": [
+        "review.lowEnd.contexts",
+        "review.lowEnd.classified"
+      ],
+      "area": "tech",
+      "retest": "Run `taptap-play quality` again and read \"review\" in report.json.",
+      "id": "review.render-class",
+      "level": "note",
+      "title": "The review would treat this game as 3D",
+      "finding": "Judged as 3D because it created a webgl2 context before the low-end sample ended. The review can still send back a 3D game for a frozen picture, a lost context or a failed takeover.",
+      "basis": "The review calls a game 3D when it creates a WebGL or WebGPU context before the low-end sample ends, or when game.json lists the tag \"3D\". Nothing else is read: not the engine, not the look of the picture.",
+      "suggestion": "Nothing to change. Check real speed on a phone."
+    }
+  ],
+  "unverified": [
+    {
+      "id": "feel",
+      "what": "Hand feel and input latency on a real finger and a real phone",
+      "why": "Scripted touches in a desktop browser cannot judge feel; the browser runs without a phone GPU.",
+      "how": "Answer the play questions in the \"controls\" group on a phone, and play the busiest moment on the lowest-end device you have."
+    },
+    {
+      "id": "performance",
+      "what": "Real frame rate, heat, memory and battery",
+      "why": "This run uses software rendering on this computer.",
+      "how": "Play 5 minutes on a real phone; open the host performance monitor if you have it."
+    },
+    {
+      "id": "network",
+      "what": "Loading over a mobile network",
+      "why": "Everything is served from this computer.",
+      "how": "Use the first-screen estimate from `taptap-play check` and test on a real connection."
+    },
+    {
+      "id": "depth",
+      "what": "Whether the game stays interesting later (new decisions, consequences, mastery)",
+      "why": "Only a person playing can tell.",
+      "how": "Answer the \"depth\" questions with the opening, middle and late game."
+    },
+    {
+      "id": "recognition",
+      "what": "Whether the game is recognised at a glance and feels solid",
+      "why": "Needs real players.",
+      "how": "Answer the \"visual\" questions with five people."
+    },
+    {
+      "id": "sound",
+      "what": "Sound and vibration feel",
+      "why": "The check browser is silent.",
+      "how": "Answer \"sound-and-haptics\"."
+    },
+    {
+      "id": "lifecycle",
+      "what": "Switching apps, rotating mid-round, losing the graphics context, going offline",
+      "why": "Not driven by this run.",
+      "how": "Do it by hand once on a phone."
+    },
+    {
+      "id": "review.machine",
+      "what": "The numbers the review machine will actually measure",
+      "why": "The review runs on another computer, in the platform shell, and also checks content, languages in play and several things this rehearsal does not.",
+      "how": "Treat anything marked \"review sends back\" as certain to fix, and anything close to a limit as a risk. `taptap-play recommend status` shows the real result after you apply."
+    }
+  ],
+  "playQuestions": [
+    {
+      "id": "demo-hook",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Does the demo make a stranger want to play?",
+      "ask": "Open the report's \"demo strip\" (the first seconds of the demo, frame by frame), then show the muted demo to someone who has not seen the game and say nothing. After the first second: is something already moving? After three seconds: can they say what is being controlled and what it is for? Before the demo ends: was there one moment that looked impressive or risky? Do they reach for the screen on their own?",
+      "ifNo": "Nothing moves at first: start the demo mid-action, not on a title, a count-in or an empty board. They cannot tell what is controlled: show the touch on the object itself and make its response the biggest change on screen. Nothing stands out: script one near miss, combo or reversal inside the demo limit. They watch but do not tap: end the demo on an open decision, never on the solved state, and do not play later content for them.",
+      "retest": "Run `taptap-play quality` again and compare the new demo strip with the old one, then repeat with a new person; three of five should reach for the screen."
+    },
+    {
+      "id": "first-touch",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Can a new player start without being taught?",
+      "ask": "Mute the phone and cover every instruction, button label and score with a sticky note. Hand it to someone who has not seen the game and say nothing. Note where they touch first, whether a valid move happens within 5 seconds, and whether within 30 seconds they repeat or vary it on purpose.",
+      "ifNo": "They tap the wrong place: show the action once on the object they can control, and hide the hint as soon as they start. They tap a moving target and nothing happens: handle that tap against the layout from before takeover, so the first touch already changes the board. They do right but cannot tell: put the result where the action happened, and check that it reads with effects off.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "result-at-fingertip",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Does every input show its result where it happened?",
+      "ask": "Make 10 inputs of different kinds (tap, drag, hold). For each one, say what changed on screen and where. Turn effects off or squint: can you still tell a right move from a wrong one, and the direction and the hit?",
+      "ifNo": "Move the feedback to the point of contact; make the state change itself readable (shape, position, colour), not only particles or sound; make the first input of a round change the situation.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "takeover-flow",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Is the player playing the moment they tap?",
+      "ask": "Check the way your game.json declares it. With \"takeover\": \"continue\" (the default): during the demo, tap in the middle of a round, once on a moving target. Does the same round continue with that first tap counted, with nothing jumping? With \"takeover\": \"fresh\": tap during the demo. Does a new round start at once, with no menu, no second tap and no reload, and does its opening match what the demo showed? In both: could a first-time player act within a second, and do they know which round they are in? Then exit play: does the demo restart from the beginning, and does your progress survive?",
+      "ifNo": "Continue: cancel any pending demo action on takeover, keep the round, and apply the tap to the layout that was on screen when the finger went down. Fresh: start the human round on `mode: \"human\"` itself; keep the scene and camera, skip title and mode screens, and do not treat the takeover tap as a move. If a round cannot be joined halfway (a puzzle level, a deck, a song), switch to \"fresh\"; if every moment is readable, \"continue\" loses less. On handing back, save the human progress and restart the demo from its start.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "retry-loop",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "How fast and how safely can the player try again?",
+      "ask": "Fail on purpose three times. Time from the failure to the next valid input. Does the retry control stay in the same place and focus? Hit it from a rapid double tap, after rotating, and after returning from another screen: does anything else get triggered (reset save, share, claim twice)?",
+      "ifNo": "Keep one primary retry action fixed, away from where fingers were just tapping; ignore stray taps for a short moment after a result appears; keep destructive actions far from the tap zone.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "thumb-and-edges",
+      "area": "controls",
+      "areaLabel": "Controls",
+      "title": "Does the thumb hide the target, and do the edges work?",
+      "ask": "Play a whole round with one thumb on a small phone (320 × 568, or the smallest you have). Does your finger cover what you must see? Can you hit targets at the extreme corners and under the top 52 px bar? Rotate to landscape in the middle of a round: are the layout and hit areas still aligned?",
+      "ifNo": "Offset aim indicators from the finger, keep the main targets inside the safe area but extend the scene behind the bars, give controls at least 44 × 44 CSS px, and re-layout on every `safe` and resize message without restarting.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "silhouette-glance",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Can someone recognise this game at a glance?",
+      "ask": "Take a screenshot of the busiest moment. Remove the name, logo and score, and mix it with the play screens of two games of the same kind. Show five people for two seconds each. How many pick yours, and what reason do they give?",
+      "ifNo": "Name the one thing that should make it recognisable (subject silhouette, colour world, camera, motion) and push only that until a stranger can name it. Do not add decoration everywhere.",
+      "retest": "Repeat with five new people after the change; four of five should recognise it and say why."
+    },
+    {
+      "id": "real-time-3d-and-procedural",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Is the play view as deep and as solid as it could be?",
+      "ask": "Freeze a frame from the real play camera. Does the main subject read by its silhouette, or is it a flat sticker? Would this idea gain from real-time 3D with code-generated (procedural) models, where proportions, curves and bevels come from parameters? If you chose 2D on purpose, say so in your notes and ask instead whether layering (overlap, shadow, parallax, scale) gives the scene depth.",
+      "ifNo": "Real-time 3D with procedural geometry is the default recommendation: build the main subject and the scene in code, check the silhouette from the real camera, then add materials, light, contact shadows and motion feedback. Keep meshes cheap and shared, and keep the first screen light. Staying 2D is a valid choice: strengthen it with layering and consistent light instead.",
+      "retest": "Compare the same moment before and after; ask a player which one they would rather play."
+    },
+    {
+      "id": "light-and-contact",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Do light, shadow and contact agree with each other?",
+      "ask": "Move the camera or objects around. Do highlights and shadows come from one believable light? Do rough and glossy surfaces reflect differently? Does anything float, clip into another object, or lack a contact shadow? Watch start, turn and stop at normal speed: do weight and inertia feel right?",
+      "ifNo": "Fix the light first, then material response, then contact shadows; adjust acceleration and deceleration so motion has weight; make impacts show on the thing that was hit.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "busiest-moment",
+      "area": "visual",
+      "areaLabel": "Visuals",
+      "title": "Is the thing that matters the most readable when it is busiest?",
+      "ask": "Play the darkest or busiest moment on a small phone at normal speed. Hide the hints. Can you distinguish a reward from a hazard and spot a safe route while you can still steer? Can you track your character through a hit?",
+      "ifNo": "Separate obstacles from the background with shape, motion or rim lighting. Reduce competing effects. Frame the next decision earlier and keep the character visible during damage feedback.",
+      "retest": "Replay the same stretch without pausing. Ask a new player to point out the hazard and steer around it before the last safe turn."
+    },
+    {
+      "id": "minute-moments",
+      "area": "depth",
+      "areaLabel": "Depth",
+      "title": "Is there something new to decide late in the game?",
+      "ask": "Play the opening, the middle and the late game (use a save or a debug jump, and say which you used). For each, write the one experience you would tell a friend about. Are the three different? Then find the two most similar segments, strip numbers and colours: is there still a new decision?",
+      "ifNo": "Start from the earliest place where the player repeats the same decision and change it there: make a choice leave a consequence, let earlier effort open something that was not possible, or let skill change which moves are good. Do not add more of the same.",
+      "retest": "Replay the same three moments after the change and write the three experiences again."
+    },
+    {
+      "id": "choices-leave-consequences",
+      "area": "depth",
+      "areaLabel": "Depth",
+      "title": "Do choices change what happens next?",
+      "ask": "From one place, make two different decisions and play on for a while. What is different afterwards: who or what the player meets, where they can go, which problem they now have?",
+      "ifNo": "Make at least one early decision change what appears or what is possible later, and show the player that link when it pays off.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "mastery-changes-play",
+      "area": "depth",
+      "areaLabel": "Depth",
+      "title": "Does a practised player see something a beginner misses?",
+      "ask": "Let someone who has played an hour replay the opening. What opportunities do they use that a beginner does not? Change the situation: does the old best move still work, or does it need a new idea?",
+      "ifNo": "Add situations where the old solution stops working, or small rewards that only reveal themselves after practice, so skill changes the way the game is played.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "difficulty-ramp",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Is the difficulty fair from one segment to the next?",
+      "ask": "For two neighbouring segments, play once badly and once well. Is it too hard to learn, impossible to control for long, or can a player win with eyes closed? Compare the first try, the failure reason and where players quit if you have level data.",
+      "ifNo": "Add one new idea per step, give a recoverable failure with a clear reason, and remove stretches where nothing is at stake.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "sound-and-haptics",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Does it still read with sound and vibration off?",
+      "ask": "Play once with sound on, once muted and with vibration off. Can you still judge what is happening? Is the game silent in the background and when muted? Is the demo bearable to hear on repeat, and does it never vibrate?",
+      "ifNo": "Make every important event visible as well as audible; start audio from the first gesture; keep demo sound sparse; keep haptics for the player, not the demo.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    },
+    {
+      "id": "leave-and-return",
+      "area": "playability",
+      "areaLabel": "Playability",
+      "title": "Does leaving and coming back keep the player safe?",
+      "ask": "Leave in the middle of a run (switch app, reload the page) and come back. Is the position kept? After a result, hold and release, then restart at once: any double reward, lost progress or accidental reset?",
+      "ifNo": "Save the player progress through the host (the `store` message) at the moments that matter, restore it on start, and make rewards and results idempotent.",
+      "retest": "Change one thing, run `taptap-play quality` again and read \"sincePrevious\" in the report, then repeat this question with the same kind of player and the same setup."
+    }
+  ],
+  "retest": {
+    "command": "taptap-play quality",
+    "note": "Run it again after each change; \"sincePrevious\" lists what was resolved or is new."
+  },
+  "nextSteps": [
+    "Before applying for recommendation, fix what the review would send back: review.startup.coldMs. These are measured the way the review measures them, against the same limits.",
+    "Look at shots/phone-demo-strip.jpg and shots/phone-takeover-strip.jpg first, as a stranger scrolling past would: do the first seconds of the demo make you want to play, and is the player in play the moment they tap (the same round with \"takeover\": \"continue\", a new round with \"fresh\")?",
+    "Look at these and decide, they are not necessarily wrong: ready.slow, demo.slow-hook, perf.freeze, review.startup.warmMs, review.startup.gapMs, review.startup.inputMs.",
+    "Play the game on a phone and answer the questions in \"playQuestions\" (feel, visuals, depth, playability). Pick the first \"no\" and change one thing for it.",
+    "Real-time 3D with procedural models is the default recommendation for depth and solidity; if the author chose 2D on purpose, keep it and strengthen layering, light and motion feedback instead.",
+    "Retest with `taptap-play quality` and read \"sincePrevious\"; nothing here is required for publishing to the community."
+  ],
+  "sincePrevious": null
+}

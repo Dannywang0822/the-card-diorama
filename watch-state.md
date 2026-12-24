@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-24 17:05 UTC+8
+Last updated: 2026-12-24 19:05 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,11 +11,12 @@ Last updated: 2026-12-24 17:05 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v2**
-- Current live snapshot: `5ab0e044b00aed9f85a3` (`check: "passed"`, `render: "3d"`, `rules: []`, `status: "live"`, published 2026-12-24 16:59 UTC+8)
-- Previous live snapshot: `f38ac079b25486571c54` (v1)
-- Recommendation status: **rejected by server** on v2: `game.json: Recommendation needs a demo that plays by itself, and this version has none ("ai": false)`. Needs an `ai` demo mode + takeover before re-applying.
-- Archive: `versions/v2-20261224-1659/` (live v2 build), `versions/v1-20261224-1541/` (v1, untouched)
+- Current live version: **v3**
+- Current live snapshot: `2867a74993c7fdcf3499` (`check: "passed"`, `render: "3d"`, `rules: []`, `status: "live"`, published 2026-12-24 18:57 UTC+8)
+- Previous live snapshots: `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
+- Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
+- Recommendation status: **approved** on v3 snapshot `2867a74993c7fdcf3499` (2026-12-24 19:01 UTC+8): "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推"; `recommended: true`. (v2 was rejected: `"ai": false`.)
+- Archive: `versions/v3-20261224-1857/` (live v3 build), `versions/v2-20261224-1659/` (v2 build incl. removed course data), `versions/v1-20261224-1541/` (v1, untouched)
 
 ## Hard Boundaries (Never Violate)
 - Stay strictly inside `/workspace/the-card-diorama/`.
@@ -54,3 +55,11 @@ Last updated: 2026-12-24 17:05 UTC+8
 4. Low-end FPS: renders ~15 fps under 4x CPU throttle; bake shadows / lower DPR while orbiting.
 5. Optional locales (zh-TW, ja, ko...).
 6. Measure on a real phone.
+
+## v3 (2026-12-24 18:57 UTC+8) — live & recommendation approved
+- 58 courses / 1,044 holes; 21 courses with any schematic (no-OSM) hole removed (slugs in `data/api-coverage.json` → `removed_for_missing_osm`). OSM full 985, partial 59, schematic 0. China incl. Hong Kong: 3 courses / 54 holes.
+- Phone safe-area floors for host top bar and bottom pill, sharper textures / adaptive render scale, auto-demo (`ai: true`, fresh takeover).
+- Audit: 396 states / 6,682 controls, every counter 0. smoke3 & smoke: errors [], external [].
+- Local quality (software rendering): coldMs 3118/3029 ms vs 1000 limit; server review nevertheless approved.
+- Package 67 files / 4,021,904 bytes; first screen ~0.3 MiB.
+- Open: measure sharpness/perf on a real phone; local cold-start rehearsal still above the 1000 ms limit.

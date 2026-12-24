@@ -7,10 +7,11 @@ import { join } from 'node:path';
 const v1=process.argv.includes('--v1')?process.argv[process.argv.indexOf('--v1')+1]:null;
 const dir=process.argv.includes('--web')?ROOT:v1||join(ROOT,'taptap-play');
 const tag=v1?'v1':process.argv.includes('--web')?'web':'taptap';
-const VPS=[[320,568,2],[375,667,2],[390,844,3],[1280,720,1],[844,390,3]];
-const shots=join(ROOT,'screenshots/v2'); mkdirSync(shots,{recursive:true});
+const VPS=[[320,568,2],[375,667,2],[390,844,3],[412,915,2.625],[1280,720,1],[844,390,3]];
+const shots=join(ROOT,'screenshots/v3'); mkdirSync(shots,{recursive:true});
 const s=await serve(dir), browser=await launch();
-const report={ tag, states:0, controls:0, clipped:[], overlaps:[], textOverlaps:[], occluded:[], small:[], smallFont:[], hOverflow:[], truncated:[], cjk:[], errors:[], external:[], topBar:[] };
+const HI=()=>{ window.__tier='hi'; };
+const report={ tag, states:0, controls:0, clipped:[], overlaps:[], textOverlaps:[], occluded:[], small:[], smallFont:[], hOverflow:[], truncated:[], cjk:[], errors:[], external:[], topBar:[], chrome:[] };
 
 function measure(){ // runs in the page
   const vis=e=>{ for (let n=e;n&&n.nodeType===1;n=n.parentElement){ const c=getComputedStyle(n); if (c.display==='none'||c.visibility==='hidden'||+c.opacity===0) return false; } const r=e.getBoundingClientRect(); return r.width>0.5&&r.height>0.5; };
@@ -42,13 +43,15 @@ function measure(){ // runs in the page
   if (document.documentElement.scrollWidth>innerWidth) out.hOverflow.push('document');
   for (const e of all){ const r=e.getBoundingClientRect(); if (r.right>innerWidth+0.6||r.left<-0.6) out.hOverflow.push(name(e)); else if (e.scrollWidth>e.clientWidth+1&&/(auto|scroll)/.test(getComputedStyle(e).overflowX)) out.hOverflow.push(name(e)+' scrolls-x'); }
   out.topBar=controls.filter(e=>!e.closest('#scroll,.scroll,.card')&&e.getBoundingClientRect().top<51.5).map(name);
+  const ch=window.__chrome; out.chrome=[];
+  if (ch) for (const e of controls){ const sc2=scrollers(e); for (const n of sc2) n.scrollTop=n.scrollHeight; e.scrollIntoView({block:'nearest'}); const r=inter(R(e.getBoundingClientRect()),clipOf(e)); if (r.y0<ch.top||r.y1>innerHeight-ch.bottom) out.chrome.push(name(e)+' '+Math.round(r.y0)+'-'+Math.round(r.y1)); for (const n of sc2) n.scrollTop=0; }
   return out;
 }
 
 const cjk=/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
-async function run([w,h,dpr],lang,safe){
+async function run([w,h,dpr],lang,safe,feed){
   const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,hasTouch:w<900,isMobile:w<900});
-  const page=await ctx.newPage(); const key=w+'x'+h+(safe?'-safe':'')+' '+lang;
+  if (process.env.TIER!=='soft') await ctx.addInitScript(HI); const page=await ctx.newPage(); const key=w+'x'+h+(safe?'-safe':'')+(feed?'-feed':'')+' '+lang;
   page.on('pageerror',e=>report.errors.push(key+' '+e.message)); page.on('console',m=>{ if (m.type()==='error'&&!/Failed to load resource/.test(m.text())) report.errors.push(key+' '+m.text().slice(0,160)); });
   page.on('request',q=>{ const u=q.url(); if (!u.startsWith(s.url)&&!u.startsWith('data:')&&!u.startsWith('blob:')) report.external.push(u.slice(0,120)); });
   await page.addInitScript(()=>{ window.__cjk=[]; const f=CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText=function(t,...a){ if (/[\u3400-\u9fff]/.test(t)) window.__cjk.push(String(t)); return f.call(this,t,...a); }; });
@@ -56,12 +59,14 @@ async function run([w,h,dpr],lang,safe){
   await page.goto(s.url+'?lang='+lang); await page.waitForFunction(()=>window.__u18,null,{timeout:60000});
   if (v1) await page.evaluate(()=>window.__u18.ready);
   if (safe) await page.evaluate(()=>{ const s=document.documentElement.style; s.setProperty('--safe-top','47px'); s.setProperty('--safe-bottom','34px'); });
+  if (feed) await page.evaluate(()=>{ const s=document.documentElement.style; s.setProperty('--safe-top','108px'); s.setProperty('--safe-bottom','92px'); window.__chrome={top:104,bottom:90};
+    const d=document.createElement('div'); d.innerHTML='<div style="position:fixed;left:0;right:0;top:0;height:108px;background:rgba(0,0,0,.6);z-index:99;pointer-events:none;color:#fff;font:15px sans-serif;padding:56px 14px">✕　❚❚　　推荐 发现 玩过</div><div style="position:fixed;left:38%;right:14px;bottom:40px;height:50px;border-radius:25px;background:rgba(20,20,22,.8);z-index:99;pointer-events:none;color:#fff;font:20px sans-serif;text-align:center;line-height:50px">♡　○　⚑　⇧　⌄</div>'; for (const c of [...d.children]){ c.dataset.chrome=1; document.documentElement.append(c); } });
   const nap=ms=>page.waitForTimeout(ms);
   const check=async (state,shot)=>{ if (process.env.LOG) console.log('  state',w,lang,state); await nap(350); const m=await page.evaluate(measure); report.states++; report.controls+=m.controls;
-    for (const k of ['clipped','overlaps','textOverlaps','occluded','small','smallFont','hOverflow','truncated',...(tag==='taptap'?['topBar']:[])]) for (const x of new Set(m[k])) report[k].push(key+' '+state+': '+x);
+    for (const k of ['clipped','overlaps','textOverlaps','occluded','small','smallFont','hOverflow','truncated','chrome',...(tag==='taptap'?['topBar']:[])]) for (const x of new Set(m[k])) report[k].push(key+' '+state+': '+x);
     if (lang==='en'){ const txt=await page.evaluate(()=>[document.body.innerText,document.title,...[...document.querySelectorAll('[aria-label],img[alt]')].map(e=>e.getAttribute('aria-label')||e.alt),...window.__cjk].join('\n'));
       const bad=txt.split('\n').filter(x=>cjk.test(x)); if (bad.length) report.cjk.push(key+' '+state+': '+bad.slice(0,3).join(' | ')); }
-    if (shot&&!safe&&!v1) await page.screenshot({path:join(shots,w+'-'+lang+'-'+state+'.png')}); };
+    if (shot&&!safe&&!v1) await page.screenshot({path:join(shots,w+'-'+lang+'-'+(feed?'feed-':'')+state+'.png')}); };
   const u=(fn,arg)=>page.evaluate(fn,arg);
   const waitPhase=p=>page.waitForFunction(p=>{ const s=window.__u18.state; return p.includes(s.phase)&&!s.busy; },p,{timeout:90000,polling:200});
   if (v1){
@@ -77,7 +82,7 @@ async function run([w,h,dpr],lang,safe){
   for (const tab of ['all','cn','europe']){ await page.click('#tabs button[data-tab='+tab+']'); await nap(900); await check('home-'+tab,tab==='cn'); }
   await page.click('#infob'); await check('about',1); await page.click('#about [data-close]');
   await u(()=>window.__u18.openCourse('st-andrews-old-course')); await check('course',1);
-  await u(()=>window.__u18.openCourse('shanqin-bay-golf-course')); await nap(500); await check('course-china',1);
+  await u(()=>window.__u18.openCourse('mission-hills-golf-club-haikou-blackstone')); await nap(500); await check('course-china',1);
   // loading failure with retry
   await u(()=>window.__u18.openCourse('the-serapong')); await nap(800); await check('load-fail'); await page.click('#loadclose'); await page.unroute('**/data/courses/the-serapong.json');
   await u(()=>window.__u18.play('tpc-sawgrass',17)); await waitPhase(['swing']); await nap(1500); await check('blind',1);
@@ -98,6 +103,7 @@ async function run([w,h,dpr],lang,safe){
 const only=process.env.VP;
 for (const vp of VPS) for (const lang of ['zh','en']){ if (only&&!only.split(',').includes(String(vp[0]))) continue; try{ await run(vp,lang); }catch(e){ report.errors.push(vp[0]+' '+lang+' run: '+e.message.split('\n').slice(0,12).join(' / ')); } console.log('done',vp[0],lang); }
 if (!v1&&!only) for (const lang of ['zh','en']) for (const vp of [VPS[1],VPS[2]]){ try{ await run(vp,lang,true); }catch(e){ report.errors.push('safe '+vp[0]+' '+lang+': '+e.message.split('\n')[0]); } console.log('done safe',vp[0],lang); }
+if (!v1&&!only) for (const lang of ['zh','en']) for (const vp of [VPS[1],VPS[2],VPS[3]]){ try{ await run(vp,lang,false,true); }catch(e){ report.errors.push('feed '+vp[0]+' '+lang+': '+e.message.split('\n')[0]); } console.log('done feed',vp[0],lang); }
 await browser.close(); s.close();
 report.external=[...new Set(report.external)];
 writeFileSync(join(ROOT,'qa/audit-'+tag+'.json'),JSON.stringify(report,null,1));

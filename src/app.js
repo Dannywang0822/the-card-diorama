@@ -6,6 +6,7 @@ import { paintThumb } from './thumbs.js';
 import { Sound } from './audio.js';
 import { drawScorecard, scoreLabel } from './scorecard.js';
 import * as Stage from './stage.js';
+import { runDemo, stopDemo, demoHole } from './demo.js';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if (cls) e.className=cls; if (txt!=null) e.textContent=txt; return e; };
@@ -44,7 +45,7 @@ function card(c){
   rail.append(el('b',null,cname(c)), el('span',null,country(c.cc)+' · '+(mapped?t('qc_full',{n:mapped}):t('qc_guided'))), el('span',done?'done':null,done?t('progress',{n:done}):t('par',{p:c.par})+' · '+c.yards+' '+t('yd')));
   b.append(cv,rail); b.setAttribute('aria-label',cname(c)); b.addEventListener('click',()=>openCourse(c.slug)); return b;
 }
-function renderTabs(){ const nav=$('#tabs'); nav.textContent=''; for (const k of TABS){ const b=el('button',save.tab===k?'on':'',t('tab_'+k)+' '+COURSES.filter(c=>inTab(c,k)).length); b.dataset.tab=k; b.addEventListener('click',()=>{ save.tab=k; persist(); Sound.unlock(); Sound.play('tick'); renderTabs(); renderGrid(); $('#scroll').scrollTop=0; }); nav.append(b); } }
+function renderTabs(){ const nav=$('#tabs'); nav.textContent=''; if (!COURSES.some(c=>inTab(c,save.tab))) save.tab='all'; for (const k of TABS.filter(k=>COURSES.some(c=>inTab(c,k)))){ const b=el('button',save.tab===k?'on':'',t('tab_'+k)+' '+COURSES.filter(c=>inTab(c,k)).length); b.dataset.tab=k; b.addEventListener('click',()=>{ save.tab=k; persist(); Sound.unlock(); Sound.play('tick'); renderTabs(); renderGrid(); $('#scroll').scrollTop=0; }); nav.append(b); } }
 function renderGrid(){ const g=$('#grid'); g.textContent=''; thumbs.disconnect(); queue.length=0; for (const c of COURSES.filter(c=>inTab(c,save.tab))){ const k=card(c); g.append(k); thumbs.observe(k.querySelector('canvas')); } }
 /* ---------- desk map with golden great-circle arcs ---------- */
 function gc(a,b,k){ const R=Math.PI/180, v=c=>[Math.cos(c.lat*R)*Math.cos(c.lng*R), Math.cos(c.lat*R)*Math.sin(c.lng*R), Math.sin(c.lat*R)]; const p=v(a), q=v(b), w=Math.acos(Math.max(-1,Math.min(1,p[0]*q[0]+p[1]*q[1]+p[2]*q[2])))||1e-6;
@@ -102,6 +103,7 @@ function renderCourse(){
 function play(slug,n){ Sound.unlock(); withCourse(slug,d=>{ course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
   loading(true); setTimeout(()=>{ const ok=Stage.open(hole); loading(false); if (!ok){ show('course'); toast(t('webglFail')); return; } aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); },30); }); }
 Stage.setHooks({ onFinish(h,res){
+  if (demoing) return { newBest:false };
   const b=save.best[h.key]||={}, prev=b[res.mode]; const newBest=!prev||res.strokes<prev.strokes||(res.strokes===prev.strokes&&res.iq>prev.iq);
   if (newBest) b[res.mode]=res; save.last[h.key]=res; save.order=save.order.filter(k=>k!==h.key); save.order.push(h.key); if (save.order.length>200) save.order.shift();
   save.streak=res.strokes<=h.par?save.streak+1:0; save.bestStreak=Math.max(save.bestStreak,save.streak); persist();
@@ -130,7 +132,7 @@ function applyLang(){
   $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); $$('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
   $('#png-img').alt=t('png_title'); $$('#soundb,#sound2b').forEach(b=>b.classList.toggle('off',save.muted));
   const s=$('#splash'); if (s) s.firstElementChild.textContent=t('title');
-  renderTabs(); renderBar(); if (view==='home'){ paintRoute(); renderGrid(); } if (view==='course') renderCourse();
+  renderTabs(); renderBar(); if (view==='home'&&window.__feed.mode!=='ai'){ paintRoute(); renderGrid(); } if (view==='course') renderCourse();
   if (view==='stage'){ Stage.labels(); Stage.hud(); const h=makeHole(holeRef.slug,course.data,holeRef.n); aerial($('#c-aerial'),h.url,'chip link',true); aerial($('#seal-aerial'),h.url,'btn ghost wide'); if (!$('#seal').hidden) Stage.openSeal(); Stage.resize(); }
 }
 const on=(sel,fn)=>$$(sel).forEach(e=>e.addEventListener('click',fn));
@@ -155,13 +157,44 @@ $('#swingb').addEventListener('pointerdown',e=>{ e.preventDefault(); Stage.strik
 $('#swingb').addEventListener('click',e=>{ if (e.detail===0) Stage.strike(); });
 addEventListener('keydown',e=>{ if (view!=='stage'||!$('#seal').hidden) return; if (e.key===' '&&e.target.tagName!=='BUTTON'){ e.preventDefault(); Stage.strike(); } else if (e.key==='ArrowLeft') Stage.nudge(-1); else if (e.key==='ArrowRight') Stage.nudge(1); });
 addEventListener('resize',()=>{ if (view==='stage') Stage.resize(); });
-/* host messages inside the TapTap feed: safe-area insets and pause state */
-addEventListener('message',e=>{ const d=e.data; if (!d||d.__h!==1||e.source!==window.parent) return;
-  if (d.safe){ const s=document.documentElement.style; s.setProperty('--safe-top',Math.max(__TAPTAP__?52:0,+d.safe.top||0)+'px'); s.setProperty('--safe-bottom',(+d.safe.bottom||0)+'px'); s.setProperty('--safe-right',(+d.safe.right||0)+'px'); if (view==='stage') Stage.resize(); }
-  if (d.type==='mute') Sound.setMuted(!!d.muted||save.muted);
-});
+/* ---------- TapTap Play feed: self-playing demo, takeover, heartbeat ---------- */
+const feed=window.__feed;
+let demoing=false, ready=false;
+const snapshot=()=>{ const all=Object.values(save.best).map(b=>(b.champ||b.club||{}).iq||0); const best=all.length?Math.max(...all):0, score=demoing?0:(Stage.debug.state.result?.iq||0);
+  return { score, best, personalScore:demoing?0:score, round:demoing?0:(holeRef?.n||1), over:false, label:t('title'), audio:Sound.ctx?Sound.ctx.state:'none' }; };
+const report=type=>send(type,snapshot());
+function markReady(){ if (ready) return; ready=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('#splash')?.remove(); report('ready'); })); }
+/** put a hole on stage without the loading veil (the demo and takeover must not stall) */
+async function stageHole(slug,n,opts){ const d=await loadCourse(slug); if (opts.stale?.()) return false; course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
+  if (!Stage.open(hole,opts)){ show('home'); paintRoute(); renderGrid(); return false; }
+  aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); return true; }
+function startDemo(){
+  demoing=true; token++; document.body.classList.add('demo'); $('#seal').hidden=$('#export').hidden=$('#about').hidden=true; loading(false);
+  runDemo(async (slug,n)=>{ const ok=await stageHole(slug,n,{demo:true,stale:()=>!demoing}); markReady(); if (ok&&!feed.running) Stage.setPaused(true); return ok; });
+}
+/** a tap during the demo starts a fresh round on the hole being watched */
+function takeover(){
+  if (!demoing) return; demoing=false; stopDemo(); document.body.classList.remove('demo'); feed.mode='human';
+  const [slug,n]=demoHole(); const c=course; if (c&&c.slug===slug){ const hole=makeHole(slug,c.data,n); Stage.open(hole,{takeover:true}); aerial($('#c-aerial'),hole.url,'chip link',true); Stage.resize(); } else stageHole(slug,n,{takeover:true});
+  Sound.unlock(); course=null; report('state');   // "‹" from this round opens the 79-course drawer
+}
+$('#takeb').addEventListener('click',takeover);
+// outside the feed there is no host to switch modes: any touch or key takes over
+for (const n of ['pointerdown','keydown']) addEventListener(n,e=>{ if (demoing&&!feed.in){ e.preventDefault(); e.stopPropagation(); takeover(); } },true);
+feed.on=d=>{
+  if (d.safe||d.type==='safe'){ if (view==='stage') Stage.resize(); }
+  if (d.type==='init'||d.type==='mode'){ const ai=feed.mode==='ai'; if (ai&&!demoing){ if (d.type==='mode') persist(); startDemo(); } else if (!ai&&demoing) takeover(); }
+  if (d.type==='run'){ Stage.setPaused(!feed.running); if (Sound.ctx) (feed.running?Sound.ctx.resume():Sound.ctx.suspend()).catch(()=>{}); if (feed.running&&ready) report('state'); }
+  if (d.type==='mute'||d.type==='init') Sound.setMuted(feed.muted||save.muted);
+  if (d.type==='unlock') Sound.unlock();
+  if (d.type==='restart'){ if (demoing) startDemo(); else if (view==='stage'&&holeRef) play(holeRef.slug,holeRef.n); }
+};
+addEventListener('pointerdown',()=>{ if (feed.in&&!demoing) send('activity'); },{passive:true});
+setInterval(()=>{ if (ready&&feed.running) report('state'); },1000);
 
-applyLang(); show('home'); paintRoute();
-$('#splash')?.remove();
-const deep=(qs.get('hole')||'').split(':'); if (BY[deep[0]]) play(deep[0],Math.max(1,Math.min(18,+deep[1]||1)));
-window.__u18={ courses:COURSES, meta:META, home, openCourse, play, openExport, openAbout, save, get view(){ return view; }, get state(){ return Stage.debug.state; }, stage:Stage, debug:Stage.debug };
+applyLang(); 
+if (qs.get('mode')==='ai') feed.mode='ai';
+if (feed.mode==='ai') startDemo();
+else { show('home'); paintRoute(); $('#splash')?.remove(); markReady();
+  const deep=(qs.get('hole')||'').split(':'); if (BY[deep[0]]) play(deep[0],Math.max(1,Math.min(18,+deep[1]||1))); }
+window.__u18={ takeover, startDemo, get demo(){ return demoing; }, courses:COURSES, meta:META, home, openCourse, play, openExport, openAbout, save, get view(){ return view; }, get state(){ return Stage.debug.state; }, stage:Stage, debug:Stage.debug };

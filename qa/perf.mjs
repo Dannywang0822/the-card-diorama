@@ -4,6 +4,7 @@ import { join } from 'node:path';
 const dir=process.argv[2]||join(ROOT,'taptap-play'), v1=process.argv[3]==='v1';
 const s=await serve(dir), b=await launch(), ctx=await b.newContext({viewport:{width:375,height:667},deviceScaleFactor:2,hasTouch:true,isMobile:true}), p=await ctx.newPage();
 const cdp=await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate',{rate:4}); await cdp.send('Network.enable');
+if (process.env.TIER) await ctx.addInitScript(t=>{ window.__tier=t; },process.env.TIER);
 let bytes=0; const reqs=[]; cdp.on('Network.loadingFinished',e=>bytes+=e.encodedDataLength); p.on('request',r=>reqs.push(r.url().replace(s.url,'')));
 const t0=Date.now(); await p.goto(s.url+'?lang=zh'); await p.waitForFunction(()=>window.__u18,null,{timeout:60000}); if (v1) await p.evaluate(()=>window.__u18.ready);
 const out={ readyMs:Date.now()-t0 }; await p.waitForTimeout(3000); out.initialBytes=bytes; out.initialRequests=reqs.length;

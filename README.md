@@ -1,11 +1,13 @@
 # 掀雾一杆 · UNVEIL 18
 
-A museum-style 3D golf diorama. v2 holds 79 famous courses (1,422 holes) in a walnut model box; each hole sits under a frosted hood. Lift one out, play the tee shot blind, watch the fog peel back, putt out and stamp a wax seal. Chinese (default) and English.
+A museum-style 3D golf diorama. v3 holds 58 famous courses (1,044 holes), every one with OpenStreetMap outlines on all 18 holes, in a walnut model box; each hole sits under a frosted hood. Lift one out, play the tee shot blind, watch the fog peel back, putt out and stamp a wax seal. Chinese (default) and English.
 (Working title before the rename: "THE CARD · World Diorama Blind Golf".)
 
-## v2 live
-- TapTap Play: https://play.taptap.com/p/t2drry-unveil-18 (snapshot `5ab0e044b00aed9f85a3`, no wish linked).
-- Data coverage: `data/api-coverage.json`. Course files: `data/courses/*.json`.
+## v3
+- TapTap Play: https://play.taptap.com/p/t2drry-unveil-18 (no wish linked).
+- In the TapTap feed the game plays itself (aim, swing, hood slides open, putt, wax seal); a tap starts a fresh round on that hole.
+- Phone safe areas are reserved for the host's top bar and bottom action pill; sharper terrain, water and putting textures.
+- 21 courses that had any schematic (unmapped) hole were removed. Their slugs are listed in `data/api-coverage.json`.
 
 ## Play
 - Double-click `index.html` (works from `file://`), or run `python3 -m http.server 8790` in this folder and open http://127.0.0.1:8790/

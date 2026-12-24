@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <!--SDK-->
 </head>
-<body data-mode="home" data-feed-anchor>
+<body data-mode="home">
 <div id="splash"><b>掀雾一杆</b><span>UNVEIL 18</span></div>
 <canvas id="gl"></canvas>
 
@@ -61,7 +61,7 @@
     <div class="chip" id="c-elev"></div>
     <div id="c-aerial"></div>
   </div>
-  <div id="gap"><p id="status" aria-live="polite"></p></div>
+  <div id="gap"><p id="status" aria-live="polite"></p><button id="takeb" data-t="takeHint"></button></div>
   <section id="tray">
     <div id="swingui">
       <div class="row strats"><button class="strat" data-s="safe" data-t="safe"></button><button class="strat" data-s="layup" data-t="layup"></button><button class="strat" data-s="attack" data-t="attack"></button><button class="strat" data-s="recovery" data-t="recovery"></button></div>
@@ -77,6 +77,8 @@
 
 <div id="loading" hidden role="status"><div class="box"><i></i><p id="loadmsg"></p><div class="row"><button class="btn" id="retryb" data-t="retry" hidden></button><button class="btn ghost" id="loadclose" data-t="close" hidden></button></div></div></div>
 <div id="toast" role="status"></div>
+<div id="playAnchor" data-feed-anchor aria-hidden="true"></div>
+<div id="tapdot" aria-hidden="true"></div>
 
 <div class="sheet" id="seal" hidden>
   <div class="card">

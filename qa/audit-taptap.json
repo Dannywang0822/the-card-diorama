@@ -1,7 +1,7 @@
 {
  "tag": "taptap",
- "states": 252,
- "controls": 4970,
+ "states": 396,
+ "controls": 6682,
  "clipped": [],
  "overlaps": [],
  "textOverlaps": [],
@@ -13,5 +13,6 @@
  "cjk": [],
  "errors": [],
  "external": [],
- "topBar": []
+ "topBar": [],
+ "chrome": []
 }

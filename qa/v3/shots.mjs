@@ -1,0 +1,10 @@
+import { open } from './feed.mjs';
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const g=await open({});
+const wait=async(fn,ms=90000)=>g.frame().waitForFunction(fn,null,{timeout:ms,polling:50});
+await nap(1500); await g.shot('412-zh-demo-hook');
+await wait(()=>__u18.state.phase==='flight'); await wait(()=>__u18.state.unveiled); await nap(650); await g.send({type:'run',on:false}); await nap(600); await g.shot('412-zh-demo-midflight'); await g.send({type:'run',on:true});
+await wait(()=>__u18.state.phase==='done'); await nap(1300); await g.shot('412-zh-demo-seal');
+await g.send({type:'mode',mode:'human'}); await nap(2500); await g.shot('412-zh-blind-feed-overlay');
+await g.ev(()=>__u18.debug.toGreen(5)); await nap(3000); await g.shot('412-zh-putting-feed-overlay');
+console.log(g.errors, g.external); await g.b.close(); process.exit(0);

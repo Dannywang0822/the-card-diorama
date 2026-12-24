@@ -3,7 +3,9 @@ import * as THREE from 'three';
 export function rng(seed){ let h=2166136261; for (const c of String(seed)) { h^=c.charCodeAt(0); h=Math.imul(h,16777619); }
   let a=h>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 export function canvas(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
-export function tex(c, repeat){ const x=new THREE.CanvasTexture(c); x.colorSpace=THREE.SRGBColorSpace; x.anisotropy=4;
+/** sharpness budget, set once by the stage from the GPU limits */
+export const QUALITY={ aniso:8, maxTex:2048, low:false, soft:false };
+export function tex(c, repeat){ const x=new THREE.CanvasTexture(c); x.colorSpace=THREE.SRGBColorSpace; x.anisotropy=QUALITY.aniso;
   if (repeat){ x.wrapS=x.wrapT=THREE.RepeatWrapping; x.repeat.set(repeat[0],repeat[1]); } return x; }
 /** short random fibres = wool felt */
 export function fibres(g,w,h,n,r,light='rgba(255,250,225,.07)',dark='rgba(0,0,0,.10)'){
@@ -42,11 +44,12 @@ export function brushedBrass(g,w,h,seed='brass'){ const r=rng(seed);
   g.fillStyle=gr; g.fillRect(0,0,w,h);
   for (let i=0;i<h*5;i++){ g.strokeStyle=r()<0.5?'rgba(255,245,205,'+(r()*0.2)+')':'rgba(80,55,15,'+(r()*0.16)+')'; const y=r()*h,x=r()*w; g.beginPath(); g.moveTo(x,y); g.lineTo(x+20+r()*w*0.4,y); g.stroke(); }
 }
-export function frostTexture(){ const c=canvas(256,256), g=c.getContext('2d'), r=rng('frost');
-  g.fillStyle='#E4ECE8'; g.fillRect(0,0,256,256);
-  for (let i=0;i<60;i++){ const x=r()*256,y=r()*256,s=20+r()*60, gr=g.createRadialGradient(x,y,0,x,y,s); const col=r()<0.5?'255,255,255':'178,198,192';
-    gr.addColorStop(0,'rgba('+col+',.5)'); gr.addColorStop(1,'rgba('+col+',0)'); g.fillStyle=gr; g.fillRect(x-s,y-s,s*2,s*2); }
-  for (let i=0;i<700;i++){ const x=r()*256,y=r()*256,s=r()<0.05?1.8+r()*1.6:0.4+r(); g.fillStyle='rgba(255,255,255,.95)'; g.beginPath(); g.arc(x,y,s,0,6.3); g.fill(); g.fillStyle='rgba(90,120,115,.35)'; g.beginPath(); g.arc(x+s*.5,y+s*.6,s*.6,0,6.3); g.fill(); }
+export function frostTexture(){ const c=canvas(1024,1024), g=c.getContext('2d'), r=rng('frost');
+  g.fillStyle='#E6F1ED'; g.fillRect(0,0,1024,1024);
+  // fine acid-etched grain and two clean diagonal reflections
+  for (let i=0;i<26000;i++){ g.fillStyle=r()<0.55?'rgba(255,255,255,'+(0.35+r()*0.5)+')':'rgba(96,132,124,'+(0.1+r()*0.18)+')'; const s=0.8+r()*1.4; g.fillRect(r()*1024,r()*1024,s,s); }
+  const gr=g.createLinearGradient(0,0,1024,700); for (const [p,a] of [[0,0],[0.22,0],[0.27,0.75],[0.33,0],[0.56,0],[0.585,0.45],[0.61,0],[1,0]]) gr.addColorStop(p,'rgba(255,255,255,'+a+')');
+  g.fillStyle=gr; g.fillRect(0,0,1024,1024);
   return tex(c,[1,1]); }
 /** irregular vermilion wax seal with embossed text */
 export function drawSeal(g,cx,cy,R,top,main,seed='seal'){
