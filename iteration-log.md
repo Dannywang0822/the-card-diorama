@@ -26,3 +26,15 @@ First build (working title "THE CARD · World Diorama Blind Golf", renamed the s
 - Republished snapshot `f38ac079b25486571c54` → **`check: "passed"`**, **`status: "live"`**, **`render: "3d"`**, **`rules: []`**, live URL `https://play.taptap.com/p/t2drry-unveil-18`.
 - Initial transfer ~315 KB / 4 MB limit; package ~1.0 MB / 64 MB limit.
 - Held `recommend apply` for v2 after plaque framing, `window.name` store bridge, putting close-up, and tighter difficulty.
+
+## v2 — 2026-12-24 16:59 UTC+8
+Requested by Danny (16:43): full course map, pull as much API data as possible, raise difficulty, and fix blocked buttons once and for all.
+- Expanded from 4 signature holes to 79 courses / 1,422 holes (13 China incl. Hong Kong courses), with region tabs (Signature / All / China / Asia / Europe / Americas / Oceania) and a course sheet per course (18-hole picker, architect, opening year, relief, typical wind, blurb).
+- Data: GolfCore public keyless interface (scorecards, coordinates, time zones), OpenStreetMap Overpass outlines, Open-Meteo elevation (Copernicus GLO-90) and archive wind, Wikipedia/Wikidata blurbs. No private or paid API key was used. OSM full 1,118 / partial 85 / schematic 219 holes.
+- Difficulty: Champ mode (faster tempo, narrower sweet spot, bigger misses, stronger gusts, no landing marker) vs Club mode; wind and elevation change the shot; close-up putting view with slope beads and pace meter.
+- Layout: rebuilt as vertical flow layouts; drawer plaques no longer cover models; TapTap build defaults `--safe-top` to 52 px (and `Math.max(52, safe.top)` on host `safe` messages) so ♪ / ZH / About sit below the host top bar; short phones get shorter cards so every card fits the list viewport; landscape card names wrap instead of truncating; aerial chip widened to 48 px.
+- Persistence: feed save via `window.name` feedStore + `store` message, localStorage only as try/catch fallback outside the feed.
+- Card copy updated to 79 courses / 1,422 holes.
+- Audit (252 states, 4,970 controls): all layout counters 0. v1 baseline had clipped 3, occluded 2, hOverflow 2, truncated 9.
+- Published snapshot `5ab0e044b00aed9f85a3`: check passed, live, render 3d, rules [].
+- Recommendation apply rejected: recommendation needs a self-playing demo (`ai: false`).

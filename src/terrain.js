@@ -66,14 +66,23 @@ export function buildTerrain(hole, hi){
     y -= Math.min(1,bW[k]*1.6)*0.42;
     const sm=Math.min(1,Math.max(0,(bS[k]-0.15)*1.5)); if (sm>0) y = y*(1-sm) + (-1.3)*sm + (sm<0.95?(r()-.5)*0.22:0);
     H[k]=y; }
+  const el=hole.elev||{mid:0,green:0,gx:0,gz:0};
+  const zt=hole.line[0][1], zg=hole.line[hole.line.length-1][1], xg=hole.line[hole.line.length-1][0];
+  const EX=2.2, clampU=v=>Math.max(-0.9,Math.min(0.9,v));
+  const macro=(x,z)=>{ const zm=z/s, u=Math.max(0,Math.min(1,(zm-zt)/((zg-zt)||-1))); const m=u<0.5?el.mid*u*2:el.mid+(el.green-el.mid)*(u-0.5)*2;
+    const d=Math.hypot(x/s-xg,zm-zg), w=Math.max(0,1-d/45); return clampU(m*s*EX) + clampU((el.gx*(x/s-xg)+el.gz*(zm-zg))*s*EX)*w; };
+  const M0=new Float32Array(nx*nz); let lowest=0;
+  for (let j=0;j<nz;j++) for (let i=0;i<nx;i++){ const v=macro((i/(nx-1)-.5)*2*HALF_W,(j/(nz-1)-.5)*2*HALF_L); M0[j*nx+i]=v; lowest=Math.min(lowest,v); }
+  const lift=-lowest*(sea?1:0.6);   // keep land above a flat sea and inside the plinth
+  for (let j=0;j<nz;j++) for (let i=0;i<nx;i++){ const k=j*nx+i; const wet=sea?Math.min(1,Math.max(0,(bS[k]-0.15)*1.5)):0; H[k]+=(M0[k]+lift)*(1-wet); }
   const sample=(arr,x,z)=>{ const fx=Math.min(nx-1.001,Math.max(0,(x/HALF_W+1)/2*(nx-1))), fz=Math.min(nz-1.001,Math.max(0,(z/HALF_L+1)/2*(nz-1))); const i=fx|0,j=fz|0,u=fx-i,v=fz-j;
     return arr[j*nx+i]*(1-u)*(1-v)+arr[j*nx+i+1]*u*(1-v)+arr[(j+1)*nx+i]*(1-u)*v+arr[(j+1)*nx+i+1]*u*v; };
   const heightAt=(x,z)=>sample(H,x,z);                    // world coords
 
   // ---------- painted albedo ----------
   const cv=canvas(tw,th), g=cv.getContext('2d',{willReadFrequently:true});
-  const linksy = hole.key==='standrews';
-  g.fillStyle = linksy?'#6E7A45':'#2F5435'; g.fillRect(0,0,tw,th);
+  const linksy = hole.theme==='links';
+  g.fillStyle = linksy?'#6E7A45':hole.theme==='desert'?'#A98D62':'#2F5435'; g.fillRect(0,0,tw,th);
   for (let i=0;i<(hi?900:300);i++){ const x=r()*tw,y=r()*th,rad=(0.15+r()*0.7)*px; const gr=g.createRadialGradient(x,y,0,x,y,rad);
     const col = linksy ? (r()<0.5?'178,156,92':'74,92,52') : (r()<0.5?'94,122,62':'22,56,40'); gr.addColorStop(0,'rgba('+col+',.34)'); gr.addColorStop(1,'rgba('+col+',0)'); g.fillStyle=gr; g.fillRect(x-rad,y-rad,rad*2,rad*2); }
   const fill=(list,style,opts={})=>{ for (const f of list||[]){ if (f.open) continue; trace(g,f,T);
@@ -134,7 +143,7 @@ export function buildTerrain(hole, hi){
   // epoxy resin water, deeper toward the centre, with a foam rim
   const resin=(mask,soft,level)=>{ const p=[],c=[],ix=[], id=new Int32Array(nx*nz).fill(-1); const deep=new THREE.Color('#123F4C'), mid=new THREE.Color('#277780'), foam=new THREE.Color('#CFE6DC');
     const vert=k=>{ if (id[k]>=0) return id[k]; const i=k%nx, j=(k/nx)|0; const x=(i/(nx-1)-.5)*2*HALF_W, z=(j/(nz-1)-.5)*2*HALF_L;
-      p.push(x,level+Math.sin(x*3.1+z*1.7)*0.008+Math.sin(z*4.3-x*2.2)*0.006,z);
+      p.push(x,level+(level===SEA_Y?0:macro(x,z)+lift)+Math.sin(x*3.1+z*1.7)*0.008+Math.sin(z*4.3-x*2.2)*0.006,z);
       const d=Math.max(0,Math.min(1,(soft[k]-0.45)*2)); const col=mid.clone().lerp(deep,d); if (soft[k]<0.56 && mask[k]<0.985) col.lerp(foam,Math.min(0.75,(0.56-soft[k])*3)); c.push(col.r,col.g,col.b); return (id[k]=p.length/3-1); };
     for (let j=0;j<nz-1;j++) for (let i=0;i<nx-1;i++){ const k=j*nx+i, q=[k,k+1,k+nx,k+nx+1]; if (!q.some(v=>mask[v]>0.35)) continue; const [a,b,d,e]=q.map(vert); ix.push(a,d,b, b,d,e); }
     if (!ix.length) return; const wg=new THREE.BufferGeometry(); wg.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); wg.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); wg.setIndex(ix); wg.computeVertexNormals();
@@ -156,7 +165,9 @@ export function buildTerrain(hole, hi){
   const bBlock=blur(Float32Array.from(M.fairway,(v,i)=>Math.min(1,v+M.green[i]+M.tee[i]+M.bunker[i]+M.water[i]+M.sea[i]+M.building[i])),nx,nz,hi?3:2,1);
   const pathPts=(by.path||[]).flatMap(f=>{ const out=[]; const a=f.r[0]; for (let i=1;i<a.length;i++){ const n=Math.ceil(Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1])*s/0.2)+1; for (let k=0;k<=n;k++) out.push([(a[i-1][0]+(a[i][0]-a[i-1][0])*k/n)*s,(a[i-1][1]+(a[i][1]-a[i-1][1])*k/n)*s]); } return out; });
   const onPath=(x,z)=>pathPts.some(p=>Math.abs(p[0]-x)<0.22&&Math.abs(p[1]-z)<0.22);
-  const style={ sawgrass:{n:170,kinds:['pine','pine','canopy','palm'],gap:1.6}, pebble:{n:46,kinds:['cypress','cypress','shrub'],gap:1.5}, hirono:{n:520,kinds:['pine','pine','pine','cedar','canopy','maple'],gap:1.15}, standrews:{n:240,kinds:['gorse'],gap:1.1} }[hole.key];
+  const style={ links:{n:220,kinds:['gorse'],gap:1.1}, coast:{n:60,kinds:['cypress','cypress','shrub'],gap:1.5},
+    garden:{n:420,kinds:['pine','pine','pine','cedar','canopy','maple'],gap:1.15}, parkland:{n:300,kinds:['pine','canopy','canopy','cedar'],gap:1.3},
+    desert:{n:80,kinds:['shrub','shrub','palm'],gap:1.3}, tropical:{n:240,kinds:['palm','canopy','canopy','shrub'],gap:1.3} }[hole.theme]||{n:200,kinds:['pine','canopy'],gap:1.4};
   const th3 = Math.min(1.05,Math.max(0.42, 9*s));         // stylised tree height
   const trees={}; let placed=0; const cluster=[];
   for (let tries=0; tries<style.n*30 && placed<style.n*(hi?1:0.55); tries++){

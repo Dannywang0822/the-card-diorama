@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#17382A">
+<title>掀雾一杆</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<!--SDK-->
+</head>
+<body data-mode="home" data-feed-anchor>
+<div id="splash"><b>掀雾一杆</b><span>UNVEIL 18</span></div>
+<canvas id="gl"></canvas>
+
+<main id="home">
+  <header class="bar">
+    <div class="brand"><h1 data-t="title"></h1><p data-t="brandSub"></p></div>
+    <button class="icon" id="soundb" data-a="sound">♪</button>
+    <button class="icon txt langb" data-a="langAria" data-t="langBtn"></button>
+    <button class="icon" id="infob" data-a="about"><em>i</em></button>
+  </header>
+  <nav id="tabs"></nav>
+  <div id="scroll">
+    <figure id="route"><canvas id="routec" width="720" height="240"></canvas><figcaption><span id="routehint"></span><span id="routekm"></span></figcaption></figure>
+    <div id="grid"></div>
+  </div>
+  <footer id="homebar">
+    <div class="seg" role="group" id="modeseg"><button data-mode="champ" data-t="champ"></button><button data-mode="club" data-t="club"></button></div>
+    <div class="stat"><span id="progress"></span><span id="streak"></span></div>
+    <button class="btn" id="exportb" data-t="exportCard"></button>
+  </footer>
+</main>
+
+<section id="course" hidden>
+  <header class="bar">
+    <button class="icon" id="cback" data-a="backAria">‹</button>
+    <div class="brand"><h1 id="cname"></h1><p id="cloc"></p></div>
+    <button class="icon txt langb" data-a="langAria" data-t="langBtn"></button>
+  </header>
+  <div class="scroll" id="cbody">
+    <canvas id="cthumb" width="340" height="400"></canvas>
+    <p class="badge" id="cbadge"></p>
+    <ul id="cfacts"></ul>
+    <p id="cblurb"></p>
+    <h2 data-t="pickHole"></h2>
+    <div id="holes"></div>
+    <div id="caerial"></div>
+  </div>
+</section>
+
+<div id="stage" hidden>
+  <header class="bar">
+    <button class="icon" id="backb" data-a="backAria">‹</button>
+    <div class="brand"><h1 id="h-title"></h1><p id="h-sub"></p></div>
+    <button class="icon" id="sound2b" data-a="sound">♪</button>
+    <button class="icon txt langb" data-a="langAria" data-t="langBtn"></button>
+  </header>
+  <div id="chips">
+    <div class="chip" id="c-windbox"><span id="c-arrow">↑</span><span id="c-wind"></span></div>
+    <div class="chip" id="c-elev"></div>
+    <div id="c-aerial"></div>
+  </div>
+  <div id="gap"><p id="status" aria-live="polite"></p></div>
+  <section id="tray">
+    <div id="swingui">
+      <div class="row strats"><button class="strat" data-s="safe" data-t="safe"></button><button class="strat" data-s="layup" data-t="layup"></button><button class="strat" data-s="attack" data-t="attack"></button><button class="strat" data-s="recovery" data-t="recovery"></button></div>
+      <div class="row clubs"><button class="sq" id="aim-l" data-a="aimL">↺</button><button class="sq" id="club-prev" data-a="clubPrev">‹</button><div class="club"><b id="club-name"></b><span id="club-yd"></span></div><button class="sq" id="club-next" data-a="clubNext">›</button><button class="sq" id="aim-r" data-a="aimR">↻</button></div>
+    </div>
+    <div id="puttui" hidden>
+      <p id="slope"></p>
+      <div class="row clubs"><button class="sq" id="putt-l" data-a="aimL">‹</button><div class="club"><span id="aimoff"></span></div><button class="sq" id="putt-r" data-a="aimR">›</button></div>
+    </div>
+    <div class="row last"><button id="swingb"><span class="meter"><i id="sweet"></i><i id="target"></i><i id="needle"></i></span><span id="swinglabel"></span></button><button class="bag" id="bagb" data-a="bagAria"></button></div>
+  </section>
+</div>
+
+<div id="loading" hidden role="status"><div class="box"><i></i><p id="loadmsg"></p><div class="row"><button class="btn" id="retryb" data-t="retry" hidden></button><button class="btn ghost" id="loadclose" data-t="close" hidden></button></div></div></div>
+<div id="toast" role="status"></div>
+
+<div class="sheet" id="seal" hidden>
+  <div class="card">
+    <p class="kicker" data-t="sealTitle"></p>
+    <canvas id="sealc" width="300" height="300"></canvas>
+    <h2 id="seal-name"></h2><p id="seal-course" class="muted"></p>
+    <div class="stats"><div><b id="seal-strokes"></b><span data-t="score"></span></div><div><b id="seal-iq"></b><span data-t="iq"></span></div></div>
+    <p id="seal-badges"></p>
+    <p id="seal-sum" class="muted"></p>
+    <div id="seal-aerial" class="row wide"></div>
+    <button class="btn wide" id="nextb" data-t="next"></button>
+    <div class="row wide"><button class="btn ghost" id="returnb" data-t="back"></button><button class="btn ghost" id="replayb" data-t="replay"></button></div>
+  </div>
+</div>
+
+<div class="sheet" id="export" hidden>
+  <div class="card"><img id="png-img" alt=""><!--SAVEPNG--><button class="btn ghost wide" data-close data-t="close"></button></div>
+</div>
+
+<div class="sheet" id="about" hidden>
+  <div class="card left">
+    <h2 data-t="aboutTitle"></h2>
+    <h3 data-t="covTitle"></h3><p id="about-cov"></p>
+    <h3 data-t="aboutData"></h3>
+    <p data-t="aboutGC"></p><p data-t="aboutOSM"></p><p data-t="aboutDEM"></p><p data-t="aboutWiki"></p>
+    <!--SOURCES-->
+    <p class="muted" data-t="aboutSim"></p>
+    <p class="muted" data-t="aboutBrand"></p>
+    <button class="btn ghost wide" id="resetb" data-t="reset"></button>
+    <button class="btn wide" data-close data-t="close"></button>
+  </div>
+</div>
+
+<!--SCRIPTS-->
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+ "tag": "v1",
+ "states": 48,
+ "controls": 272,
+ "clipped": [
+  "320x568 en home: #exportb",
+  "375x667 en scorecard: button.btn",
+  "390x844 zh scorecard: button.btn"
+ ],
+ "overlaps": [],
+ "textOverlaps": [],
+ "occluded": [
+  "375x667 en scorecard: button.btn <- none",
+  "390x844 zh scorecard: button.btn <- none"
+ ],
+ "small": [],
+ "smallFont": [],
+ "hOverflow": [
+  "320x568 en home: div.boxbtns",
+  "320x568 en home: #exportb"
+ ],
+ "truncated": [
+  "320x568 zh blind: #h-sub",
+  "320x568 zh flight: #h-sub",
+  "320x568 zh after-shot: #h-sub",
+  "320x568 en blind: #h-title",
+  "320x568 en blind: #h-sub",
+  "320x568 en flight: #h-title",
+  "320x568 en flight: #h-sub",
+  "320x568 en after-shot: #h-title",
+  "320x568 en after-shot: #h-sub"
+ ],
+ "cjk": [],
+ "errors": [],
+ "external": []
+}

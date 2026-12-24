@@ -87,23 +87,3 @@ export function makeSealDisc(){
   return m;
 }
 
-/** walnut collector drawer with velvet compartments */
-export function makeDrawer(slots, cellW, cellL){
-  const g=new THREE.Group();
-  const xs=slots.map(s=>s.x), zs=slots.map(s=>s.z);
-  const minX=Math.min(...xs)-cellW/2, maxX=Math.max(...xs)+cellW/2, minZ=Math.min(...zs)-cellL/2, maxZ=Math.max(...zs)+cellL/2;
-  const W=maxX-minX, L=maxZ-minZ, cx=(minX+maxX)/2, cz=(minZ+maxZ)/2;
-  const box=(w,h,l,mat,x,y,z,rad=0.22)=>{ const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,l,2,rad),mat); m.position.set(x,y,z); m.castShadow=m.receiveShadow=true; g.add(m); return m; };
-  box(W+2.6,1.1,L+2.6,walnutMat(3,3,0xc9c2bd),cx,BASE_Y-0.6,cz,0.35);
-  const vel=new THREE.MeshLambertMaterial({color:0x0E2C20});
-  for (const s of slots) box(cellW-0.25,0.16,cellL-0.25,vel,s.x,BASE_Y-0.03,s.z,0.06);
-  const rimH=1.15, wm=walnutMat(0.3,3), wm2=walnutMat(3,0.3);
-  box(1.3,rimH,L+2.6,wm,minX-0.65,BASE_Y+rimH/2-0.1,cz); box(1.3,rimH,L+2.6,wm,maxX+0.65,BASE_Y+rimH/2-0.1,cz);
-  box(W+0.2,rimH,1.3,wm2,cx,BASE_Y+rimH/2-0.1,minZ-0.65); box(W+0.2,rimH,1.3,wm2,cx,BASE_Y+rimH/2-0.1,maxZ+0.65);
-  for (const x of new Set(xs)) if (x+cellW/2<maxX-0.1) box(0.34,0.8,L,wm,x+cellW/2,BASE_Y+0.3,cz,0.1);
-  for (const z of new Set(zs)) if (z+cellL/2<maxZ-0.1) box(W,0.8,0.34,wm2,cx,BASE_Y+0.3,z+cellL/2,0.1);
-  const bm=brassMat();
-  for (const x of [minX-0.65,maxX+0.65]) for (const z of [minZ-0.65,maxZ+0.65]){ const r=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.48,0.22,16),bm); r.position.set(x,BASE_Y+rimH-0.08,z); g.add(r); }
-  g.userData.bounds={minX:minX-1.3,maxX:maxX+1.3,minZ:minZ-1.3,maxZ:maxZ+1.3};
-  return g;
-}

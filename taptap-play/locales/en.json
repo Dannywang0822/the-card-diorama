@@ -1,12 +1,12 @@
 {
   "_meta": {
     "title": "UNVEIL 18",
-    "desc": "3D golf diorama blind-shot game using real OSM terrain and GolfCore holes. Stamp vermilion wax seals.",
+    "desc": "Blind golf diorama: 79 courses, 1,422 holes, real outlines, elevation and wind. Swing through fog, putt, seal.",
     "howto": [
-      "Tap a hole diorama in the walnut box to lift it out",
-      "Orbit under the fog hood, pick strategy and club",
-      "Tap the brass tempo arc to swing and peel back fog",
-      "Putt out to stamp a wax seal and save your scorecard"
+      "Pick one of 79 courses by region in the world model box, then lift out a hole",
+      "Orbit under the fog hood and read wind and elevation before choosing strategy and club",
+      "Tap the brass tempo arc to swing and peel back the fog",
+      "Read the slope up close, hole out, stamp a wax seal and save your scorecard"
     ],
     "hint": "Blind-shot diorama · Wax seals",
     "tags": [
@@ -18,7 +18,7 @@
   },
   "ui": {
     "title": "UNVEIL 18",
-    "subtitle": "Blind golf in miniature",
+    "subtitle": "79 Courses · Blind Diorama",
     "boxHint": "Tap a diorama to lift it out",
     "exportCard": "Export collector card"
   }

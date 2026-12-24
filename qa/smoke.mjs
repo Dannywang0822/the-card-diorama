@@ -1,0 +1,13 @@
+import { serve, launch, ROOT } from './lib.mjs';
+const s=await serve(ROOT), b=await launch(), p=await b.newPage({viewport:{width:375,height:667},deviceScaleFactor:2});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{ if (m.type()==='error'||m.type()==='warning') errs.push(m.text().slice(0,200)); });
+await p.goto(s.url+'?lang=zh'); await p.waitForTimeout(2500); await p.screenshot({path:'/tmp/s1.png'});
+await p.evaluate(()=>window.__u18.openCourse('shanqin-bay-golf-course')); await p.waitForTimeout(800); await p.screenshot({path:'/tmp/s2.png'});
+await p.evaluate(()=>window.__u18.play('tpc-sawgrass',17)); await p.waitForTimeout(5000); await p.screenshot({path:'/tmp/s3.png'});
+await p.evaluate(()=>window.__u18.stage.strike(0.5)); await p.waitForTimeout(9000); await p.screenshot({path:'/tmp/s4.png'});
+console.log(JSON.stringify(await p.evaluate(()=>window.__u18.state)));
+await p.evaluate(()=>window.__u18.debug.toGreen(7)); await p.waitForTimeout(3500); await p.screenshot({path:'/tmp/s5.png'});
+const u=await p.evaluate(()=>window.__u18.debug.solvePutt()); await p.evaluate(u=>window.__u18.stage.strike(u),u); await p.waitForTimeout(12000); await p.screenshot({path:'/tmp/s6.png'});
+console.log(JSON.stringify(await p.evaluate(()=>window.__u18.state)));
+console.log('errors',errs.slice(0,8));
+await b.close(); s.close();
