@@ -1,0 +1,162 @@
+{
+ "390-drawer": {
+  "sw": 390,
+  "iw": 390,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "lies": [
+  {
+   "key": "sawgrass",
+   "tee": "tee",
+   "pin": "green"
+  },
+  {
+   "key": "pebble",
+   "tee": "tee",
+   "pin": "green"
+  },
+  {
+   "key": "hirono",
+   "tee": "tee",
+   "pin": "green"
+  },
+  {
+   "key": "standrews",
+   "tee": "tee",
+   "pin": "green"
+  }
+ ],
+ "375-blind": {
+  "sw": 375,
+  "iw": 375,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "sawgrassShot": {
+  "mode": "stage",
+  "busy": false,
+  "frames": 181,
+  "rendered": 125,
+  "lowQ": true,
+  "pr": 1,
+  "key": "sawgrass",
+  "phase": "putt",
+  "strokes": 1,
+  "lie": "green",
+  "ball": [
+   -3.761171245267646,
+   -66.29932546342644
+  ],
+  "unveiled": true,
+  "club": "7i",
+  "results": {}
+ },
+ "375-seal": {
+  "sw": 375,
+  "iw": 375,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "results": {
+  "sawgrass": {
+   "strokes": 2,
+   "iq": 129,
+   "wind": 11,
+   "strategy": "safe",
+   "acc": 100,
+   "penalties": 0
+  },
+  "standrews": {
+   "strokes": 3,
+   "iq": 129,
+   "wind": 14,
+   "strategy": "safe",
+   "acc": 100,
+   "penalties": 0
+  },
+  "hirono": {
+   "strokes": 4,
+   "iq": 129,
+   "wind": 15,
+   "strategy": "safe",
+   "acc": 100,
+   "penalties": 0
+  },
+  "pebble": {
+   "strokes": 2,
+   "iq": 129,
+   "wind": 11,
+   "strategy": "safe",
+   "acc": 100,
+   "penalties": 0
+  }
+ },
+ "download": "掀雾一杆-scorecard.png",
+ "en": {
+  "drawer": "",
+  "about": "",
+  "stage": ""
+ },
+ "390-en": {
+  "sw": 390,
+  "iw": 390,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "390-en-about": {
+  "sw": 390,
+  "iw": 390,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "390-en-stage": {
+  "sw": 390,
+  "iw": 390,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "aerial": [
+  "https://www.golfcore.app/courses/tpc-sawgrass?ref=golfcore.org&hole=17",
+  "https://www.golfcore.app/courses/pebble-beach?ref=golfcore.org&hole=7",
+  "https://www.golfcore.app/courses/hirono-golf-club?ref=golfcore.org&hole=15",
+  "https://www.golfcore.app/courses/st-andrews-old-course?ref=golfcore.org&hole=17"
+ ],
+ "320-drawer": {
+  "sw": 320,
+  "iw": 320,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "320-stage": {
+  "sw": 320,
+  "iw": 320,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "aerial320": "https://www.golfcore.app/courses/pebble-beach?ref=golfcore.org&hole=7",
+ "1280-drawer": {
+  "sw": 1280,
+  "iw": 1280,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "1280-stage": {
+  "sw": 1280,
+  "iw": 1280,
+  "outside": [],
+  "small": [],
+  "tap": []
+ },
+ "aerial1280": "https://www.golfcore.app/courses/pebble-beach?ref=golfcore.org&hole=7",
+ "errors": []
+}

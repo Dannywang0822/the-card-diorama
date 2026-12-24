@@ -1,0 +1,18 @@
+{
+  "name": "unveil-18",
+  "version": "1.0.0",
+  "description": "掀雾一杆 · UNVEIL 18: 3D diorama blind golf",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node qa/shot.mjs"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0",
+    "playwright-core": "^1.66.1"
+  },
+  "private": true
+}

@@ -1,0 +1,9 @@
+node_modules/
+raw/
+versions/
+*.log
+__pycache__/
+.DS_Store
+taptap-play/.taptap-play.json
+taptap-play/.xd-quality/
+taptap-play/.xd-review/

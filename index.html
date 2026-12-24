@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#17382A">
+<title>掀雾一杆</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="drawer">
+<canvas id="gl"></canvas>
+<div id="splash"><b>掀雾一杆</b><span>UNVEIL 18</span></div>
+<div id="nogl"></div>
+
+<header id="top">
+  <button class="icon stage-only" id="backb" data-a="backAria">‹</button>
+  <div class="brand"><h1 id="h-title"></h1><p id="h-sub"></p></div>
+  <button class="icon" id="soundb" data-a="sound">♪</button>
+  <button class="icon txt" id="langb" data-a="langAria"></button>
+  <button class="icon" id="infob" data-a="about"><em>i</em></button>
+</header>
+
+<div class="drawer-only" id="tags">
+  <button class="tag" id="tag-sawgrass"><b></b><span></span><i></i></button>
+  <button class="tag" id="tag-pebble"><b></b><span></span><i></i></button>
+  <button class="tag" id="tag-hirono"><b></b><span></span><i></i></button>
+  <button class="tag" id="tag-standrews"><b></b><span></span><i></i></button>
+  <div class="km"></div><div class="km"></div><div class="km"></div><div class="km"></div>
+</div>
+
+<footer id="boxbar" class="drawer-only">
+  <div class="boxtxt"><b data-t="boxHint"></b><span id="progress"></span></div>
+  <div class="boxbtns"><button class="btn ghost" id="lightb"></button><button class="btn" id="exportb" data-t="exportCard"></button></div>
+</footer>
+
+<div id="chips" class="stage-only">
+  <div class="chip"><span id="c-arrow">↑</span><span id="c-wind"></span><small data-t="sim"></small></div>
+  <a class="chip link" id="aerial" target="_blank" rel="noopener" data-t="aerial"></a>
+</div>
+
+<section id="tray" class="stage-only">
+  <p id="status" aria-live="polite"></p>
+  <div class="row strats">
+    <button class="strat" data-s="safe"><b data-t="safe"></b><span data-t="safeHint"></span></button>
+    <button class="strat" data-s="layup"><b data-t="layup"></b><span data-t="layupHint"></span></button>
+    <button class="strat" data-s="attack"><b data-t="attack"></b><span data-t="attackHint"></span></button>
+  </div>
+  <div class="row clubs">
+    <button class="sq" id="club-prev" aria-label="−">‹</button>
+    <div class="club"><b id="club-name"></b><span id="club-yd"></span><em id="club-rec" data-t="rec"></em></div>
+    <button class="sq" id="club-next" aria-label="+">›</button>
+    <button class="bag" id="bagb" data-a="bagAria"></button>
+  </div>
+  <div class="row break"><span id="breakarrow"></span><b id="breaktxt"></b></div>
+  <button id="swingb">
+    <svg viewBox="0 0 320 104" aria-hidden="true">
+      <defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#8d6d33"/><stop offset=".5" stop-color="#e8cf8e"/><stop offset="1" stop-color="#8d6d33"/></linearGradient></defs>
+      <path d="M28 92 A132 72 0 0 1 292 92" fill="none" stroke="url(#br)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M131 21.6 A132 72 0 0 1 189 21.6" fill="none" stroke="#962820" stroke-width="14"/>
+      <path d="M149 20.3 A132 72 0 0 1 171 20.3" fill="none" stroke="#F4EFE4" stroke-width="5"/>
+      <g id="needle" transform="translate(160 20)"><circle r="11" fill="#F4EFE4" stroke="#17382A" stroke-width="3"/><circle r="3.5" fill="#962820"/></g>
+    </svg>
+    <span id="swinglabel"></span>
+  </button>
+</section>
+
+<div id="toast" role="status"></div>
+
+<div class="sheet" id="seal" hidden>
+  <div class="card">
+    <p class="kicker" data-t="sealTitle"></p>
+    <canvas id="sealc" width="300" height="300"></canvas>
+    <h2 id="seal-name"></h2><p id="seal-course" class="muted"></p>
+    <div class="stats"><div><b id="seal-strokes"></b><span data-t="summary"></span></div><div><b id="seal-iq"></b><span data-t="iq"></span></div></div>
+    <p id="seal-sum" class="muted"></p>
+    <a id="seal-aerial" class="alink" target="_blank" rel="noopener" data-t="aerial"></a>
+    <button class="btn wide" id="returnb" data-t="returnBox"></button>
+    <button class="btn ghost wide" id="replayb" data-t="replay"></button>
+  </div>
+</div>
+
+<div class="sheet" id="export" hidden>
+  <div class="card"><img id="png-img" alt=""><a class="btn wide" id="png-dl" data-t="png_save"></a><button class="btn ghost wide" data-close data-t="close"></button></div>
+</div>
+
+<div class="sheet" id="about" hidden>
+  <div class="card left">
+    <h2 data-t="aboutTitle"></h2>
+    <h3 data-t="aboutData"></h3>
+    <p><span data-t="aboutGC"></span> <a href="https://www.golfcore.org/" target="_blank" rel="noopener">GolfCore (https://www.golfcore.org/)</a></p>
+    <p><span data-t="aboutOSM"></span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">openstreetmap.org/copyright</a></p>
+    <p class="muted" data-t="aboutSim"></p>
+    <h3 data-t="aboutLen"></h3>
+    <table id="about-table"></table>
+    <button class="btn ghost wide" id="resetb" data-t="reset"></button>
+    <button class="btn wide" data-close data-t="close"></button>
+  </div>
+</div>
+
+<script>
+  // paint the title card before the 3D bundle starts working
+  if (/[?&]lang=en/.test(location.search) || /"lang":"en"/.test((()=>{try{return localStorage.getItem('unveil18.v1')||''}catch{return ''}})())) { document.querySelector('#splash b').textContent='UNVEIL 18'; document.querySelector('#splash span').remove(); document.title='UNVEIL 18'; }
+  requestAnimationFrame(()=>setTimeout(()=>{ const s=document.createElement('script'); s.src='app.bundle.js'; document.body.appendChild(s); },0));
+</script>
+</body>
+</html>

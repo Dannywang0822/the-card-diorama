@@ -1,0 +1,70 @@
+{
+ "errors": [],
+ "play": [
+  {
+   "key": "sawgrass",
+   "log": [
+    "2:tee:Water hazard · One-stroke penalty, drop behind entry",
+    "4:tee:Water hazard · One-stroke penalty, drop behind entry",
+    "5:green:On the green · 15 ft to cup",
+    "6:green:Holed · 1-putt"
+   ]
+  },
+  {
+   "key": "pebble",
+   "log": [
+    "1:rough:PW · 91 yd → Rough",
+    "2:green:On the green · 10 ft to cup",
+    "3:green:Holed · 1-putt"
+   ]
+  },
+  {
+   "key": "hirono",
+   "log": [
+    "1:rough:1W · 207 yd → Rough",
+    "2:fairway:1W · 197 yd → Fairway",
+    "3:green:On the green · 13 ft to cup",
+    "4:green:Holed · 1-putt"
+   ]
+  },
+  {
+   "key": "standrews",
+   "log": [
+    "1:rough:1W · 184 yd → Rough",
+    "2:rough:1W · 179 yd → Rough",
+    "3:green:On the green · 45 ft to cup",
+    "6:green:Holed · 3-putt"
+   ]
+  }
+ ],
+ "enCanvasCJK": [],
+ "persisted": [
+  "sawgrass",
+  "pebble",
+  "hirono",
+  "standrews"
+ ],
+ "firstFrameMs": 2721,
+ "allTerrainMs": 4956,
+ "fpsDrawerIdle": {
+  "raf": 54.2,
+  "render": 0,
+  "pr": 1.5,
+  "lowQ": false
+ },
+ "pullOutMs": 3185,
+ "fpsStageIdle": {
+  "raf": 25.7,
+  "render": 9.7,
+  "pr": 1,
+  "lowQ": true
+ },
+ "fpsStageOrbit": {
+  "raf": 14.3,
+  "render": 14.2,
+  "pr": 1,
+  "lowQ": true
+ },
+ "tris": 58361,
+ "fcpMs": 96
+}

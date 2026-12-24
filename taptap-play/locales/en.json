@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "title": "UNVEIL 18",
+    "desc": "3D golf diorama blind-shot game using real OSM terrain and GolfCore holes. Stamp vermilion wax seals.",
+    "howto": [
+      "Tap a hole diorama in the walnut box to lift it out",
+      "Orbit under the fog hood, pick strategy and club",
+      "Tap the brass tempo arc to swing and peel back fog",
+      "Putt out to stamp a wax seal and save your scorecard"
+    ],
+    "hint": "Blind-shot diorama · Wax seals",
+    "tags": [
+      "Golf",
+      "3D",
+      "Diorama",
+      "Casual"
+    ]
+  },
+  "ui": {
+    "title": "UNVEIL 18",
+    "subtitle": "Blind golf in miniature",
+    "boxHint": "Tap a diorama to lift it out",
+    "exportCard": "Export collector card"
+  }
+}
