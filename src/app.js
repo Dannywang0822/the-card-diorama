@@ -156,7 +156,7 @@ function renderCourse(){
 
 /* ---------- playing ---------- */
 function play(slug,n){ Sound.unlock(); withCourse(slug,d=>{ course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
-  loading(true); setTimeout(()=>{ const ok=Stage.open(hole); loading(false); if (!ok){ show('course'); toast(t('webglFail')); return; } aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); },30); }); }
+  loading(true); setTimeout(async ()=>{ const ok=await Stage.open(hole); loading(false); if (!ok){ show('course'); toast(t('webglFail')); return; } aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); },30); }); }
 Stage.setHooks({ onFinish(h,res){
   if (demoing) return { newBest:false };
   const b=save.best[h.key]||={}, prev=b[res.mode]; const newBest=!prev||res.strokes<prev.strokes||(res.strokes===prev.strokes&&res.iq>prev.iq);
@@ -288,13 +288,25 @@ addEventListener('resize',()=>{ if (view==='stage') Stage.resize(); });
 /* ---------- TapTap Play feed: self-playing demo, takeover, heartbeat ---------- */
 const feed=window.__feed;
 let demoing=false, ready=false;
-const snapshot=()=>{ const all=Object.values(save.best).map(b=>(b.champ||b.club||{}).iq||0); const best=all.length?Math.max(...all):0, score=demoing?0:(Stage.debug.state.result?.iq||0);
-  return { score, best, personalScore:demoing?0:score, round:demoing?0:(holeRef?.n||1), over:false, label:t('title'), audio:Sound.ctx?Sound.ctx.state:'none' }; };
+const PHASE_PTS={ swing:0, flight:10, landed:15, putt:20, rolling:25, done:40 };
+let demoHolesDone=0, demoLastKey=null;
+const snapshot=()=>{ const all=Object.values(save.best).map(b=>(b.champ||b.club||{}).iq||0); const best=all.length?Math.max(...all):0; const st=Stage.debug.state;
+  if (demoing){
+    // the feed demo reports the round it is really playing: strokes so far, unveils, putts and finished holes add up
+    if (st.key&&st.key!==demoLastKey){ if (demoLastKey) demoHolesDone++; demoLastKey=st.key; }
+    const strokes=st.strokes||0, iq=st.result?.iq||0;
+    const score=demoHolesDone*100 + strokes*10 + (st.unveiled?5:0) + (PHASE_PTS[st.phase]||0) + iq;
+    const round=demoHolesDone+1;
+    return { score, best, personalScore:score, round, level:st.key?+st.key.split(':')[1]:1, state:st.phase||'loading', over:false, label:t('title'), audio:Sound.ctx?Sound.ctx.state:'none' };
+  }
+  const score=st.result?.iq||0;
+  return { score, best, personalScore:score, round:holeRef?.n||1, over:false, label:t('title'), audio:Sound.ctx?Sound.ctx.state:'none' }; };
 const report=type=>send(type,snapshot());
 function markReady(){ if (ready) return; ready=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('#splash')?.remove(); report('ready'); })); }
 /** put a hole on stage without the loading veil (the demo and takeover must not stall) */
 async function stageHole(slug,n,opts){ const d=await loadCourse(slug); if (opts.stale?.()) return false; course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
-  if (!Stage.open(hole,opts)){ show('home'); paintRoute(); renderGrid(); return false; }
+  if (!await Stage.open(hole,opts)){ show('home'); paintRoute(); renderGrid(); return false; }
+  if (opts.stale?.()) return false;
   aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); return true; }
 function startDemo(){
   demoing=true; hideAchToast(); $('#achsheet').hidden=true; token++; document.body.classList.add('demo'); $('#seal').hidden=$('#export').hidden=$('#about').hidden=true; loading(false);
@@ -303,8 +315,8 @@ function startDemo(){
 /** a tap during the demo starts a fresh round on the hole being watched */
 function takeover(){
   if (!demoing) return; demoing=false; stopDemo(); document.body.classList.remove('demo'); feed.mode='human';
-  const [slug,n]=demoHole(); const c=course; if (c&&c.slug===slug){ const hole=makeHole(slug,c.data,n); Stage.open(hole,{takeover:true}); aerial($('#c-aerial'),hole.url,'chip link',true); Stage.resize(); } else stageHole(slug,n,{takeover:true});
-  Sound.unlock(); course=null; report('state');   // "‹" from this round opens the 79-course drawer
+  const [slug,n]=demoHole(); const c=course; if (c&&c.slug===slug){ const hole=makeHole(slug,c.data,n); Stage.open(hole,{takeover:true}).then(()=>{ aerial($('#c-aerial'),hole.url,'chip link',true); Stage.resize(); report('state'); }); } else stageHole(slug,n,{takeover:true});
+  course=null; report('state'); setTimeout(()=>Sound.unlock(),0);   // "‹" from this round opens the 79-course drawer
 }
 $('#takeb').addEventListener('click',takeover);
 // outside the feed there is no host to switch modes: any touch or key takes over
@@ -318,7 +330,9 @@ feed.on=d=>{
   if (d.type==='restart'){ if (demoing) startDemo(); else if (view==='stage'&&holeRef) play(holeRef.slug,holeRef.n); }
 };
 addEventListener('pointerdown',()=>{ if (feed.in&&!demoing) send('activity'); },{passive:true});
-setInterval(()=>{ if (ready&&feed.running) report('state'); },1000);
+setInterval(()=>{ if (ready&&feed.running) report('state'); },500);
+// v6: the feed demo reports every change of phase / strokes / hole right away, not only on the 1 s heartbeat
+let demoSig=''; setInterval(()=>{ if (!demoing||!ready||!feed.running) return; const st=Stage.debug.state; const sig=[st.key,st.phase,st.strokes,st.unveiled,st.putt?1:0].join('|'); if (sig!==demoSig){ demoSig=sig; report('state'); } },120);
 
 watchRoute();
 Ach.connectPlatform();

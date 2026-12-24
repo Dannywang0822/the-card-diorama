@@ -55,7 +55,7 @@ async function run([w,h,dpr],lang,safe,feed){
   page.on('pageerror',e=>report.errors.push(key+' '+e.message)); page.on('console',m=>{ if (m.type()==='error'&&!/Failed to load resource/.test(m.text())) report.errors.push(key+' '+m.text().slice(0,160)); });
   page.on('request',q=>{ const u=q.url(); if (!u.startsWith(s.url)&&!u.startsWith('data:')&&!u.startsWith('blob:')) report.external.push(u.slice(0,120)); });
   await page.addInitScript(()=>{ window.__cjk=[]; const f=CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText=function(t,...a){ if (/[\u3400-\u9fff]/.test(t)) window.__cjk.push(String(t)); return f.call(this,t,...a); }; });
-  if (!v1) await page.route('**/data/courses/the-serapong.json',r=>r.abort());
+  if (!v1) await page.route('**/data/courses/the-serapong.*',r=>r.abort());
   await page.goto(s.url+'?lang='+lang); await page.waitForFunction(()=>window.__u18,null,{timeout:60000});
   if (v1) await page.evaluate(()=>window.__u18.ready);
   if (safe) await page.evaluate(()=>{ const s=document.documentElement.style; s.setProperty('--safe-top','47px'); s.setProperty('--safe-bottom','34px'); });
@@ -85,7 +85,7 @@ async function run([w,h,dpr],lang,safe,feed){
   await u(()=>window.__u18.openCourse('st-andrews-old-course')); await check('course',1);
   await u(()=>window.__u18.openCourse('mission-hills-golf-club-haikou-blackstone')); await nap(500); await check('course-china',1);
   // loading failure with retry
-  await u(()=>window.__u18.openCourse('the-serapong')); await nap(800); await check('load-fail'); await page.click('#loadclose'); await page.unroute('**/data/courses/the-serapong.json');
+  await u(()=>window.__u18.openCourse('the-serapong')); await nap(800); await check('load-fail'); await page.click('#loadclose'); await page.unroute('**/data/courses/the-serapong.*');
   await u(()=>window.__u18.play('tpc-sawgrass',17)); await waitPhase(['swing']); await nap(1500); await check('blind',1);
   await page.click('#aim-l'); await page.click('#club-prev'); await page.click('.strat[data-s=attack]'); await check('blind-aim');
   await u(()=>window.__u18.stage.strike(0.62)); await nap(900); await check('flight',1);

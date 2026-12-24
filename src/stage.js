@@ -31,17 +31,27 @@ let paused=false, maxPr=2, frames=[], aimDots;
 const invalidate=(n=2)=>{ dirty=Math.max(dirty,n); };
 const bag=()=>BAGS[save.bag]||BAGS.classic;
 
-function init(){
+function initGL(){
   if (renderer) return true;
   // a phone GPU gets the full look; a browser drawing WebGL on the CPU gets a light tier it can keep up with
-  QUALITY.soft=false; try{ const g=document.createElement('canvas').getContext('webgl2'), x=g&&g.getExtension('WEBGL_debug_renderer_info'); QUALITY.soft=/swiftshader|llvmpipe|softpipe|software/i.test(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):''); g?.getExtension('WEBGL_lose_context')?.loseContext(); }catch{}
+  // v6: read the renderer string from the game's own context. The old probe created (and lost) a throwaway WebGL2
+  // context first, and the very first context costs ~350 ms on software GL, which stalled the demo's first second.
+  QUALITY.soft=false;
+  // v6: the TapTap page creates the canvas context while parsing, before the bundle loads and before run,
+  // so the costly first-context setup on software GL is not inside the demo's first second.
+  const mk=aa=>{ try{ const c=$('#gl'), pre=aa&&window.__glctx&&window.__glctx.canvas===c?window.__glctx:undefined; if(pre) window.__glctx=null; return new THREE.WebGLRenderer({canvas:c,context:pre,antialias:aa,powerPreference:'high-performance'}); }catch(e){ return null; } };
+  renderer=mk(true); if (!renderer) return false; renderer.debug.checkShaderErrors=false;
+  try{ const g=renderer.getContext(), x=g.getExtension('WEBGL_debug_renderer_info'); QUALITY.soft=/swiftshader|llvmpipe|softpipe|software/i.test(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):''); }catch{}
   if (window.__tier==='hi') QUALITY.soft=false;
-  try{ renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:!QUALITY.soft,powerPreference:'high-performance'}); }catch(e){ return false; }
+  if (QUALITY.soft){ renderer.dispose(); renderer=mk(false); if (!renderer) return false; }   // CPU drawing: no MSAA, as before
   const caps=renderer.capabilities;
   QUALITY.low=QUALITY.soft||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;
   QUALITY.aniso=Math.min(8,caps.getMaxAnisotropy()); QUALITY.maxTex=Math.min(QUALITY.soft?1024:2048,caps.maxTextureSize);
   maxPr=pr=Math.min(window.devicePixelRatio||1,QUALITY.soft?1:QUALITY.low?2:2.5); renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled=!QUALITY.soft; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
+  return true;
+}
+function initScene(){
   scene=new THREE.Scene(); scene.background=new THREE.Color('#0d241b');
   camera=new THREE.PerspectiveCamera(28,1,0.5,900); probe=camera.clone();
   scene.add(new THREE.HemisphereLight(0xdfe8f0,0x3a3020,1.5));
@@ -60,10 +70,11 @@ function init(){
   const dg=new THREE.BufferGeometry(), dp=new Float32Array(90*3), r=rng('dust'); for (let i=0;i<90;i++) dp.set([(r()-0.5)*2*HALF_W, 0.8+r()*2.6, (r()-0.5)*2*HALF_L],i*3);
   dg.setAttribute('position',new THREE.BufferAttribute(dp,3)); dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf4e3b0,size:2.4,sizeAttenuation:false,transparent:true,opacity:0.6,depthTest:false})); scene.add(dust);
   fx=new THREE.Group(); scene.add(fx);
-  return true;
 }
+
 function disposeTree(o){ o.traverse(m=>{ m.geometry?.dispose(); for (const x of [].concat(m.material||[])){ x.map?.dispose(); x.dispose(); } if (m.isInstancedMesh) m.dispose(); }); o.removeFromParent(); }
 function clearSession(){
+  if (puttCache){ disposeTree(puttCache.P.scene); puttCache=null; }
   if (!S) return; tweens.length=0; particles=[];
   if (S.terrain) disposeTree(S.terrain.group);
   if (S.tracer) disposeTree(S.tracer);
@@ -116,26 +127,113 @@ function autoClub(){ const d=dYd(S.ball,pin()), list=bag(); if (S.strokes===0&&S
 function autoAim(){ const c=bag()[S.club]; return angTo(S.ball,linePoint(S.ball,swingYd(c,S.strat)/YD)); }
 
 /* ---------- opening a hole ---------- */
+/* ---------- opening a hole, spread over animation frames ----------
+   v6: review #2780 measured a 506-590 ms main-thread stall while the first demo hole was built (renderer, procedural
+   textures, terrain, texture upload, shader compile, first draw). Every heavy step now ends with a yield to the next
+   frame, so no single task is long; the splash / previous frame stays on screen until the hole is ready. */
 export function setHooks(h){ hooks=h; }
-export function open(hole, opts={}){
-  if (!init()) return false;
+// yield to the event loop (a macrotask), not to the next vsync: the browser still paints between tasks, and on a slow
+// software rasteriser one vsync can be 100-250 ms, which would multiply the cost of every split step.
+const nextFrame=()=>new Promise(r=>setTimeout(r,0));
+let sceneReady=false, openSeq=0, warmPromise=null;
+const stats=window.__u18perf={ steps:[], yields:0 };
+async function step(name,fn){ const t=performance.now(); const v=fn&&fn(); stats.steps.push([name,Math.round(performance.now()-t),Math.round(performance.now())]); stats.yields++; await nextFrame(); return v; }
+async function buildScene(){
+  if (sceneReady) return;
+  await step('lights',()=>{ scene=new THREE.Scene(); scene.background=new THREE.Color('#0d241b');
+    camera=new THREE.PerspectiveCamera(28,1,0.5,900); probe=camera.clone();
+    scene.add(new THREE.HemisphereLight(0xdfe8f0,0x3a3020,1.5));
+    sun=new THREE.DirectionalLight(0xffe2b0,2.3); sun.castShadow=true; sun.shadow.mapSize.set(QUALITY.low?1024:2048,QUALITY.low?1024:2048); sun.shadow.bias=-0.0008; sun.shadow.normalBias=0.03;
+    const sc=sun.shadow.camera; sc.left=sc.bottom=-15.5; sc.right=sc.top=15.5; sc.near=1; sc.far=120; scene.add(sun,sun.target);
+    const fill=new THREE.DirectionalLight(0xbcd4ff,0.35); fill.position.set(20,15,10); scene.add(fill);
+    const rimL=new THREE.DirectionalLight(0xfff0d0,0.55); rimL.position.set(6,8,-26); scene.add(rimL); fx=new THREE.Group(); scene.add(fx); });
+  await step('table',()=>{ table=new THREE.Mesh(new THREE.PlaneGeometry(190,190),new THREE.MeshLambertMaterial({map:tableTexture()})); table.rotation.x=-Math.PI/2; table.position.y=BASE_Y-1.2; table.receiveShadow=true; scene.add(table); });
+  await step('plinth',()=>{ plinth=makePlinth(); scene.add(plinth); });
+  await step('hood',()=>{ hood=makeHood(); scene.add(hood); });
+  await step('props',()=>{ flag=makeFlag(); flag.scale.setScalar(1.35); sealDisc=makeSealDisc(); scene.add(flag,sealDisc);
+    ball=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,10),new THREE.MeshStandardMaterial({color:0xfffdf4,roughness:0.25,emissive:0x777060})); scene.add(ball);
+    ring=new THREE.Group(); const rm=new THREE.MeshBasicMaterial({color:0xFFE3A1,transparent:true,opacity:0.95,depthTest:false,side:THREE.DoubleSide});
+    for (const [a,b] of [[0.52,0.66],[0.09,0.17]]){ const m=new THREE.Mesh(new THREE.RingGeometry(a,b,28),rm); m.rotation.x=-Math.PI/2; m.renderOrder=20; ring.add(m); } scene.add(ring);
+    aimLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xFFE9B5,dashSize:0.32,gapSize:0.24,transparent:true,opacity:0.9,depthTest:false})); aimLine.renderOrder=19; scene.add(aimLine); aimLine.material.visible=false;
+    aimDots=new THREE.InstancedMesh(new THREE.SphereGeometry(0.075,10,8),new THREE.MeshBasicMaterial({color:0xFFE29A,depthTest:false,transparent:true}),40); aimDots.renderOrder=19; aimDots.frustumCulled=false; aimDots.count=0; scene.add(aimDots);
+    const dg=new THREE.BufferGeometry(), dp=new Float32Array(90*3), r=rng('dust'); for (let i=0;i<90;i++) dp.set([(r()-0.5)*2*HALF_W, 0.8+r()*2.6, (r()-0.5)*2*HALF_L],i*3);
+    dg.setAttribute('position',new THREE.BufferAttribute(dp,3)); dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf4e3b0,size:2.4,sizeAttenuation:false,transparent:true,opacity:0.6,depthTest:false})); scene.add(dust); });
+  sceneReady=true;
+}
+/** upload every texture of a scene graph one per frame (otherwise the first draw uploads them all in one task) */
+async function uploadTextures(root, live){
+  const list=[], seen=new Set();
+  root.traverse(o=>{ for (const m of [].concat(o.material||[])){ for (const k in m){ const v=m[k]; if (v&&v.isTexture&&!seen.has(v)){ seen.add(v); list.push(v); } } } });
+  for (const tx of list){ if (!live()) return; const t=performance.now(); try{ renderer.initTexture(tx); }catch{} stats.steps.push(['tex',Math.round(performance.now()-t),Math.round(performance.now())]); await nextFrame(); }
+}
+/** compile the programs of a scene graph a few objects at a time, without blocking on the driver (KHR_parallel_shader_compile) */
+async function warmPrograms(root, cam, live){
+  const objs=[]; root.traverse(o=>{ if ((o.isMesh||o.isLine||o.isPoints||o.isSprite)&&o.visible) objs.push(o); });
+  const grp=new THREE.Group(); const was=objs.map(o=>o.parent);
+  try{
+    for (let i=0;i<objs.length;i+=3){ if (!live()) return; const t=performance.now();
+      const batch=objs.slice(i,i+3); for (const o of batch) grp.add(o);
+      try{ await renderer.compileAsync(grp,cam,root.isScene?root:scene); }catch{}
+      batch.forEach((o,j)=>was[i+j]&&was[i+j].add(o));
+      stats.steps.push(['prog',Math.round(performance.now()-t),Math.round(performance.now())]); await nextFrame(); }
+  } finally { objs.forEach((o,j)=>was[j]&&was[j].add(o)); }
+}
+export async function open(hole, opts={}){
+  const my=++openSeq;
+  if (!initGL()) return false;
+  await nextFrame();
+  await buildScene();
+  if (my!==openSeq) return true;
   const keep=S&&S.hole.key===hole.key?S.terrain:null; if (keep) S.terrain=null;
   clearSession();
   const course=BY[hole.slug];
-  S={ hole, course, mode:save.mode, s:HALF_L/hole.halfL, phase:'swing', strokes:0, putts:0, pen:0, acc:[], shots:[], sand:false, rough:false, strat:'safe', msg:t(opts.takeover?'yourTurn':'aimHint'), demo:!!opts.demo };
-  S.lie=makeLie(hole); S.terrain=keep||buildTerrain(hole,true); if (!keep) scene.add(S.terrain.group); busy=false; hood.visible=true;
+  S={ hole, course, mode:save.mode, s:HALF_L/hole.halfL, phase:'swing', strokes:0, putts:0, pen:0, acc:[], shots:[], sand:false, rough:false, strat:'safe', msg:t(opts.takeover?'yourTurn':'aimHint'), demo:!!opts.demo, opening:true };
+  const mine=S, live=()=>my===openSeq&&S===mine;
+  await nextFrame();
+  stats.steps.push(['pre-lie',0,Math.round(performance.now())]); S.lie=makeLie(hole); stats.steps.push(['lie',0,Math.round(performance.now())]); await nextFrame();
+  S.terrain=keep||buildTerrain(hole,true); stats.steps.push(['terrain',0,Math.round(performance.now())]); if (!keep) scene.add(S.terrain.group); stats.steps.push(['added',0,Math.round(performance.now())]); busy=false; hood.visible=true;
+  await nextFrame(); stats.steps.push(['afterTerrainYield',0,Math.round(performance.now())]);
   S.ball=[...hole.line[0]]; S.lieNow='tee'; S.wind=makeWind(course); S.club=autoClub(); S.aim=autoAim();
   const p=pin(); flag.position.copy(world(p)); flag.rotation.set(0,0,0);
   flag.rotation.y=Math.atan2(S.wind.tail,S.wind.cross); flag.rotation.z=0;
   plinth.visible=table.visible=true; sealDisc.visible=false; ball.visible=true; ball.scale.setScalar(1); ball.position.copy(world(S.ball,0.17));
-  const a=hole.line[0][1]*S.s, b=p[1]*S.s; S.fog=clamp(a+(b-a)*0.4+HALF_L,6,2*HALF_L*0.78); hood.userData.set(S.fog,0.93); hood.userData.paint();
+  const a=hole.line[0][1]*S.s, b=p[1]*S.s; S.fog=clamp(a+(b-a)*0.4+HALF_L,6,2*HALF_L*0.78); hood.userData.set(S.fog,0.93);
   sun.position.set(-14,30,12);
-  $('#seal').hidden=true; dust.visible=true;
-  dust.visible=false; labels(); hud(); shadowDirty=true; resize(); updateAim();
-  if (QUALITY.soft){ lighten(scene); if (!keep) stage(); }
+  $('#seal').hidden=true; dust.visible=false; stats.steps.push(['setup',0,Math.round(performance.now())]);
+  await nextFrame(); stats.steps.push(['afterSetupYield',0,Math.round(performance.now())]);
+  hood.userData.paint(); stats.steps.push(['hoodpaint',0,Math.round(performance.now())]); await nextFrame();
+  labels(); stats.steps.push(['labels',0,Math.round(performance.now())]); await nextFrame();
+  hud(); shadowDirty=true; resize(); stats.steps.push(['resize',0,Math.round(performance.now())]); updateAim(); stats.steps.push(['aim',0,Math.round(performance.now())]);
+  await nextFrame();
+  if (QUALITY.soft){ lighten(scene); await nextFrame(); }
+  // first draw of this hole: upload textures and link programs beforehand, spread over frames
+  if (!keep){
+    await uploadTextures(scene,live);
+    await warmPrograms(scene,camera,live);
+  }
+  if (!live()) return true;
+  S.opening=false;
+  resize();
+  if (!QUALITY.soft) await warmDraw(scene,live);   // every object visible here, so all programs get their uniforms now
+  if (QUALITY.soft&&!keep) stage();
+  if (!live()) return true;
   start();
+  // pre-build the close-up putting scene while the player (or demo) is still on the tee, spread over frames
+  if (!keep) prebuildPutt(mine, live);
   return true;
 }
+/** draw the scene once into the real framebuffer before the hole is shown, so the first visible frame is not the one
+    that compiles programs and looks up uniforms (that first draw was a 190-230 ms stall right after ready) */
+async function warmDraw(root, live){
+  if (!renderer||!S) return;
+  const t=performance.now();
+  place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh);
+  const sh=shadowDirty; if (sh){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; }
+  try{ renderer.render(root,camera); }catch{}
+  stats.steps.push(['draw',Math.round(performance.now()-t),Math.round(performance.now())]);
+  await nextFrame();
+}
+function drawNow(){ if (renderer&&S&&!S.opening){ place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh); if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; } renderer.render(S.putt?S.putt.scene:scene,camera); } }
 let raf=0;
 function lighten(root){ const f=m=>m.isMeshStandardMaterial?new THREE.MeshLambertMaterial({map:m.map,color:m.color,emissive:m.emissive,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,side:m.side,alphaTest:m.alphaTest}):m;
   root.traverse(o=>{ if (o.material&&o.parent!==hood.children[0]) o.material=Array.isArray(o.material)?o.material.map(f):f(o.material); }); }
@@ -143,10 +241,10 @@ function lighten(root){ const f=m=>m.isMeshStandardMaterial?new THREE.MeshLamber
 let pending=[];
 function stage(){ pending=[]; scene.traverse(o=>{ if ((o.isMesh||o.isLine||o.isPoints)&&o.visible&&o!==S.terrain.group.children[0]){ o.visible=false; pending.push(o); } }); }
 function reveal(){ if (!pending.length) return; const key=o=>[].concat(o.material).map(m=>m.type+!!m.map+!!m.transparent+!!m.vertexColors).join()+!!o.isInstancedMesh; const k=key(pending[0]); pending=pending.filter(o=>key(o)!==k||(o.visible=true,false)); invalidate(); }
-function start(){ if (!running&&!paused){ running=true; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); } }
+function start(){ if (S&&S.opening) return; if (!running&&!paused){ running=true; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); } }
 export function close(){ clearSession(); running=false; }
 /** host pause: draw the current frame, then stop the clock */
-export function setPaused(v){ paused=v; if (v){ if (renderer&&S){ place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh); if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; } renderer.render(S.putt?S.putt.scene:scene,camera); } running=false; } else if (S) start(); }
+export function setPaused(v){ paused=v; if (v){ drawNow(); running=false; } else if (S){ invalidate(2); start(); } }
 /* demo hands: move the aim like a player weighing the shot, then walk the tempo bar onto a mark */
 export function sway(ms){ const a0=S.aim; return tween(ms,k=>{ S.aim=a0+Math.sin(k*Math.PI*2)*7*RAD*(1-k*0.3); updateAim(); }); }
 export function meterTo(u,ms){ S.hold=true; const from=needle; return tween(ms,k=>{ needle=lerp(from,u,ease(k)); $('#needle').style.left=(needle*100).toFixed(1)+'%'; }); }
@@ -220,7 +318,7 @@ function splashRing(pos){ const m=new THREE.Mesh(new THREE.RingGeometry(0.18,0.2
 function unveil(){ if (S.unveiled) return; S.unveiled=true; const depth=S.fog; Sound.play('unveil'); burst(new THREE.Vector3(0,0.8,0),0xE8CF8E,24,1.8,0.06); tween(1200,k=>{ const e=ease(k); hood.userData.set(depth,0.93*(1-e),e*7,e*1.6); }); }
 
 async function swing(u){
-  const mine=S; busy=true; Sound.unlock();
+  const mine=S; busy=true; setTimeout(()=>Sound.unlock(),0);
   const m=MODES[S.mode], h=S.hole, c=bag()[S.club], strat=STRAT[S.strat], startLie=S.lieNow, start=[...S.ball];
   const e=u-0.5, miss=Math.max(0,Math.abs(e)-m.pure), sign=Math.sign(e);
   const kind=miss===0?'pure':e<0?(Math.abs(e)>0.22?'hook':'pull'):(Math.abs(e)>0.22?'slice':'push');
@@ -367,8 +465,23 @@ function puttLabels(){
   $('#slope').textContent=t('puttHead',{d:d.toFixed(1)})+' · '+t('slopeRead',{p:(m*100).toFixed(1),d:dir})+' · '+t('beadsHint');
   $('#target').style.left=(d/putMax()*100)+'%';
 }
+// v6: build the close-up putting scene while the player is still on the tee and link its programs a few
+// objects at a time (compileAsync), so entering the green does not stall the main thread / heartbeat.
+let puttCache=null;
+async function prebuildPutt(mine, live){
+  await nextFrame(); await nextFrame();
+  if (!live()||S.putt||S.phase!=='swing'||puttCache) return;
+  let P; try{ P=makePutt(); }catch{ return; }
+  if (QUALITY.soft) lighten(P.scene);
+  await nextFrame();
+  if (!live()||S.putt){ disposeTree(P.scene); return; }
+  await uploadTextures(P.scene,()=>live()&&!S.putt);
+  await warmPrograms(P.scene,camera,()=>live()&&!S.putt);
+  if (!live()||S.putt){ disposeTree(P.scene); return; }
+  puttCache={key:mine.hole.key,P};
+}
 function startPutting(){
-  S.phase='putt'; S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); hood.visible=false; if (!S.unveiled) S.unveiled=true;
+  S.phase='putt'; if (puttCache&&puttCache.key===S.hole.key){ S.putt=puttCache.P; puttCache=null; } else { S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); } hood.visible=false; if (!S.unveiled) S.unveiled=true;
   S.msg=t('onGreen',{d:putDist().toFixed(1)}); const P=S.putt;
   P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); puttAim(); hud(); resize(); Sound.play('slide');
   const k0=cam.dist*1.7; tween(700,k=>{ cam.dist=lerp(k0,goal.dist,ease(k)); });
@@ -445,7 +558,7 @@ function frame(snap){
   const f=fit(pts,tg,az,el,rect); goal.t.copy(tg); goal.az=az; goal.el=el; goal.dist=f.dist; goal.ox=f.ox; goal.oy=f.oy;
   if (snap){ cam.t.copy(goal.t); for (const k of ['az','el','dist','ox','oy']) cam[k]=goal[k]; }
 }
-export function resize(){ if (!renderer) return; vw=window.innerWidth; vh=window.innerHeight; renderer.setSize(vw,vh,false); camera.aspect=vw/vh; frame(true); }
+export function resize(){ if (!renderer||!camera) return; vw=window.innerWidth; vh=window.innerHeight; renderer.setSize(vw,vh,false); camera.aspect=vw/vh; frame(true); }
 
 /* ---------- loop: render only when something changed ---------- */
 const m4=new THREE.Matrix4();
@@ -455,6 +568,7 @@ function loop(now){
   // adaptive resolution: watch the gap between back-to-back rendered frames; step down only if the median is slow
   if (didRender&&tweens.length){ frames.push(raw); if (frames.length>=24){ frames.sort((x,y)=>x-y); const med=frames[12]; frames=[]; const floor=Math.min(maxPr,1.5); if (med>0.045&&pr>floor){ pr=Math.max(floor,pr-0.35); renderer.setPixelRatio(pr); renderer.setSize(vw,vh,false); invalidate(); } } }
   didRender=false;
+  if (S&&S.opening){ raf=requestAnimationFrame(loop); return; }   // a hole still being built over several frames is not drawn yet
   if (S){
     if ((S.phase==='swing'||S.phase==='putt')&&!S.demo){ needle=sweepNow(now); $('#needle').style.left=(needle*100).toFixed(1)+'%'; }
     let moving=tweens.length>0||particles.length>0;
@@ -487,11 +601,11 @@ function loop(now){
 
 /* ---------- input ---------- */
 const gl=$('#gl');
-gl.addEventListener('pointerdown',e=>{ dragging=true; gl.setPointerCapture?.(e.pointerId); Sound.unlock(); aimAt(e); });
+gl.addEventListener('pointerdown',e=>{ dragging=true; gl.setPointerCapture?.(e.pointerId); aimAt(e); setTimeout(()=>Sound.unlock(),0); });   // audio starts after the touch has been drawn
 gl.addEventListener('pointermove',e=>{ if (dragging) aimAt(e); });
 for (const n of ['pointerup','pointercancel']) gl.addEventListener(n,()=>{ dragging=false; });
 
-export const debug={ get state(){ return S?{ key:S.hole.key, phase:S.phase, strokes:S.strokes, putts:S.putts, lie:S.lieNow, ball:S.ball, unveiled:!!S.unveiled, mode:S.mode, busy, wind:S.wind, club:bag()[S.club][0], aim:S.aim, putt:S.putt&&{d:putDist(),ideal:putDist()/putMax(),off:S.putt.off}, result:S.result||null, rendered, pr, tris:renderer.info.render.triangles, geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures }:{ rendered, pr }; },
+export const debug={ get state(){ return S?{ key:S.hole.key, phase:S.phase, strokes:S.strokes, putts:S.putts, lie:S.lieNow, ball:S.ball, unveiled:!!S.unveiled, mode:S.mode, busy, wind:S.wind, club:bag()[S.club]?.[0], aim:S.aim, putt:S.putt&&{d:putDist(),ideal:putDist()/putMax(),off:S.putt.off}, result:S.result||null, rendered, pr, tris:renderer.info.render.triangles, geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures }:{ rendered, pr }; },
   /** test helper: find the aim/pace that holes the current putt */
   solvePutt(){ const d=putDist(); for (let o=0;o<=0.45;o+=0.004) for (const off of [o,-o]) for (let p=d*0.8;p<=Math.min(putMax(),d*1.6);p+=0.04){ S.putt.off=off; if (simulate(p,puttAngle()).holed){ puttAim(); return p/putMax(); } } return d/putMax(); },
   place(x,z){ S.ball=[x,z]; S.lieNow=lieAt(S.ball); ball.position.copy(world(S.ball,0.17)); updateAim(); hud(); },

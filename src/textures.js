@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 export function rng(seed){ let h=2166136261; for (const c of String(seed)) { h^=c.charCodeAt(0); h=Math.imul(h,16777619); }
   let a=h>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+// v6: keep procedural 2D canvases on the CPU raster path. GPU-accelerated 2D canvases made the
+// software-GL startup stall ~1.8 s in a deferred readback (CanvasRenderingContext2D::FinalizeFrame).
+try{ for (const P of [typeof HTMLCanvasElement!=='undefined'&&HTMLCanvasElement.prototype, typeof OffscreenCanvas!=='undefined'&&OffscreenCanvas.prototype]) { if(!P) continue; const o=P.getContext; P.getContext=function(type,attrs){ return type==='2d'&&!(attrs&&'willReadFrequently' in attrs) ? o.call(this,type,{...attrs,willReadFrequently:true}) : o.call(this,type,attrs); }; } }catch{} // __wrf
 export function canvas(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
 /** sharpness budget, set once by the stage from the GPU limits */
 export const QUALITY={ aniso:8, maxTex:2048, low:false, soft:false };

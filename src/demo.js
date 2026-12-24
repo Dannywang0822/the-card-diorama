@@ -18,14 +18,14 @@ export async function runDemo(openHole){
   // Stage.wait runs on the render clock: it freezes while the host pauses the game.
   const next=()=>{ if (!live()) return; index++; runDemo(openHole); };
   Stage.wait(21000).then(next);                       // hard limit, below demo.maxMs
-  await Stage.wait(500); if (!live()) return;
-  await Stage.sway(1500); if (!live()) return;
-  await Stage.meterTo(0.5,700); if (!live()) return;
+  await Stage.wait(150); if (!live()) return;
+  await Stage.sway(600); if (!live()) return;
+  await Stage.meterTo(0.5,400); if (!live()) return;
   touch('#swingb'); await Stage.strike(0.5); if (!live()) return;
-  await Stage.wait(500); if (!live()) return;
+  await Stage.wait(150); if (!live()) return;
   if (Stage.debug.state.phase==='swing') Stage.demoGreen(5.5);   // cut to the green
   if (Stage.debug.state.phase==='putt'){
-    await Stage.wait(900); if (!live()) return;
+    await Stage.wait(500); if (!live()) return;
     const u=Stage.debug.solvePutt();
     await Stage.meterTo(u,600); if (!live()) return;
     touch('#swingb'); await Stage.strike(u); if (!live()) return;

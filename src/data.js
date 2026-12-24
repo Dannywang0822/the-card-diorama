@@ -1,18 +1,24 @@
-// Course index is inlined; hole geometry is lazy-loaded per course (flagships inlined so the game opens offline).
-import INDEX from '../data/courses_index.json';
-import SAW from '../data/courses/tpc-sawgrass.json';
-import PEB from '../data/courses/pebble-beach.json';
-import HIR from '../data/courses/hirono-golf-club.json';
-import STA from '../data/courses/st-andrews-old-course.json';
+// Course index is inlined; hole geometry is lazy-loaded per course from gzip-packed ./data/courses/<slug>.bin (v6).
+import INDEX from '@courses/courses_index.json';
 export const COURSES=INDEX.courses;
 export const BY=Object.fromEntries(COURSES.map(c=>[c.slug,c]));
 export const META=INDEX.meta;
-const cache=new Map([[SAW.slug,SAW],[PEB.slug,PEB],[HIR.slug,HIR],[STA.slug,STA]]);
+const cache=new Map(), pending=new Map();
+async function unpack(res){
+  if (typeof DecompressionStream==='function'){ try{ return JSON.parse(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).text()); }catch{} }
+  // very old webviews: inflate with the platform's gzip decoder on a Blob stream is unavailable -> fall back to plain JSON text
+  return JSON.parse(await res.text());
+}
 export async function loadCourse(slug){
   if (cache.has(slug)) return cache.get(slug);
-  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),15000);
-  try{ const r=await fetch('./data/courses/'+slug+'.json',{signal:ctl.signal}); if (!r.ok) throw new Error('HTTP '+r.status); const j=await r.json(); cache.set(slug,j); if (cache.size>12) for (const k of cache.keys()){ if (![SAW,PEB,HIR,STA].some(f=>f.slug===k)&&k!==slug){ cache.delete(k); break; } } return j; }
-  finally{ clearTimeout(timer); }
+  if (pending.has(slug)) return pending.get(slug);
+  const p=(async()=>{
+    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),15000);
+    try{ const r=await fetch('./data/courses/'+slug+'.bin',{signal:ctl.signal}); if (!r.ok) throw new Error('HTTP '+r.status); const j=await unpack(r); cache.set(slug,j);
+      if (cache.size>12) for (const k of cache.keys()){ if (k!==slug){ cache.delete(k); break; } } return j; }
+    finally{ clearTimeout(timer); pending.delete(slug); }
+  })();
+  pending.set(slug,p); return p;
 }
 export const peek=slug=>cache.get(slug);
 // coordinates are delta-coded decimetres

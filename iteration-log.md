@@ -91,3 +91,18 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - Snapshot `b53ff297cee100c7bf49` (67 files, 4,061,966 bytes, initial transfer ~344 KB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
   - Public community URL: `https://play.taptap.com/p/t2drry-unveil-18`; update review #2780 queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v4 `8466f6a86fa84c2861af` remains live on `/g/` until approved).
   - Archive saved at `versions/v5-20261225-0045/`.
+
+## v6 — 2026-12-25 05:07 UTC+8
+- **Why**: TapTap Play update review #2780 for v5 (`b53ff297cee100c7bf49`) returned `changes_requested` with one GPU blocker (`trial.startup.gapMs`: 526 ms / 506 ms vs 250 ms limit, plus `initTasks` 572–590 ms) and three optimization notes (`catalog.dir_size` > 3 MiB, `trial.demo_state` static during demo, `trial.framing`).
+- **What changed**:
+  - **Main-thread startup & frame-gap elimination (`src/stage.js`, `scripts/build.mjs`, `src/textures.js`)**: Pre-warmed the WebGL2 canvas context prior to bundle load, removed the throwaway WebGL2 probe context, split `buildScene` / `open` / `uploadTextures` (`initTexture`) / `warmPrograms` (`compileAsync`) / `prebuildPutt` across macrotask yields, enabled `willReadFrequently` on 2D procedural texture canvases, and deferred `Sound.unlock()` off the touch/takeover paint path.
+  - **Package compression & preload (`scripts/build.mjs`, `src/data.js`, `data/src/`)**: Moved readable JSON sources to `data/src/` and gzip-packed all 58 course files to `data/courses/<slug>.bin` (browser `DecompressionStream('gzip')`), plus added `<link rel="preload">` for `tpc-sawgrass.bin`. Total package shrunk from **3.9 MiB → 1.8 MiB**; initial transfer **344 KB → 275 KB**.
+  - **Live demo state & 500 ms heartbeat (`src/app.js`, `src/demo.js`)**: Auto-demo now computes and reports live `score`, `round`, `level`, and `state` on every phase/stroke/unveil/hole transition (120 ms watcher + 500 ms heartbeat) and starts its first swing faster.
+  - **East Asia locales (`taptap-play/locales/{zh-TW,ja,ko}.json`)**: Added Traditional Chinese, Japanese, and Korean metadata + achievement translations.
+- **QA & Verification**:
+  - `taptap-play quality` (local SwiftShader rehearsal): `review.startup.gapMs` **144–207 ms** (pass; down from 321/276 ms baseline), `heartbeat.gap` **pass** (down from 4.0 s), `warmMs` 96–150 ms, `inputMs` 198–410 ms, `takeoverMs` pass, `demo.scoreChanged: true`, 0 console/page/request errors.
+  - `qa/audit.mjs` across 320×568 / 375×667 / 390×844 / 412×915 / 1280×720 / 844×390 (zh + en + safe-area) + visual screenshot review (`screenshots/v6/`): `clipped: 0`, `overlaps: 0`, `textOverlaps: 0`, `occluded: 0`, `small: 0`, `smallFont: 0`, `hOverflow: 0`, `truncated: 0`, `cjk: 0`, `external: 0`, `topBar: 0`.
+- **TapTap Play Publish & Re-submission**:
+  - Snapshot `d10767420cb0dc15be99` (71 files, 1,860,845 bytes, initial transfer ~275 KB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
+  - Public community URL: `https://play.taptap.com/p/t2drry-unveil-18`; update review #2780 replaced and **queued (position 1)** for `https://play.taptap.com/g/t2drry-unveil-18`.
+  - Archive saved at `versions/v6-20261225-0507/`.
