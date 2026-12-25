@@ -21,6 +21,7 @@ const STRAT={ safe:{d:0.95,spread:0.7}, layup:{d:0.74,spread:0.65}, attack:{d:1.
 /* championship: faster tempo, narrower sweet spot, bigger misses, stronger gusts, no landing marker */
 export const MODES={ champ:{ sweep:0.72, pure:0.035, angle:0.62, loss:0.45, gust:1.15, rough:0.82, cup:0.10, cupSpeed:1.5 },
   club:{ sweep:1.1, pure:0.08, angle:0.36, loss:0.22, gust:0.7, rough:0.9, cup:0.17, cupSpeed:1.9 } };
+const LIE_COL={ green:0xFFE484, fairway:0xF7E8BC, tee:0xF7E8BC, bunker:0xF2BA63, water:0xEE5D4B, ob:0xEE5D4B, building:0xEE5D4B, rough:0xB8D4A8, wood:0xB8D4A8, path:0xD8CCB0 };
 
 let hooks, renderer, scene, camera, sun, plinth, flag, sealDisc, ball, ballShadow, ring, aimLine, dust, fx, table, probe;
 let calloutTimer=null;
@@ -145,7 +146,7 @@ async function buildScene(){
     aimLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xFFE9B5,dashSize:0.32,gapSize:0.24,transparent:true,opacity:0.9,depthTest:false})); aimLine.renderOrder=19; scene.add(aimLine); aimLine.material.visible=false;
     aimDots=new THREE.InstancedMesh(new THREE.SphereGeometry(0.075,10,8),new THREE.MeshBasicMaterial({color:0xFFE29A,depthTest:false,transparent:true}),40); aimDots.renderOrder=19; aimDots.frustumCulled=false; aimDots.count=0; scene.add(aimDots);
     const dg=new THREE.BufferGeometry(), dp=new Float32Array(90*3), r=rng('dust'); for (let i=0;i<90;i++) dp.set([(r()-0.5)*2*HALF_W, 0.8+r()*2.6, (r()-0.5)*2*HALF_L],i*3);
-    dg.setAttribute('position',new THREE.BufferAttribute(dp,3)); dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf4e3b0,size:2.4,sizeAttenuation:false,transparent:true,opacity:0.6,depthTest:false})); scene.add(dust); });
+    dg.setAttribute('position',new THREE.BufferAttribute(dp,3)); dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf6e6b8,size:2.0,sizeAttenuation:false,transparent:true,opacity:0.34,depthTest:false})); scene.add(dust); });
   sceneReady=true;
 }
 /** upload every texture of a scene graph one per frame (otherwise the first draw uploads them all in one task) */
@@ -186,7 +187,7 @@ export async function open(hole, opts={}){
   flag.rotation.y=Math.atan2(S.wind.tail,S.wind.cross); flag.rotation.z=0;
   plinth.visible=table.visible=true; sealDisc.visible=false; ball.visible=true; ball.scale.setScalar(1); ball.position.copy(world(S.ball,0.17));
   sun.position.set(-14,30,12);
-  $('#seal').hidden=true; dust.visible=false; stats.steps.push(['setup',0,Math.round(performance.now())]);
+  $('#seal').hidden=true; dust.visible=!QUALITY.soft; stats.steps.push(['setup',0,Math.round(performance.now())]);
   await nextFrame(); stats.steps.push(['afterSetupYield',0,Math.round(performance.now())]);
   labels(); stats.steps.push(['labels',0,Math.round(performance.now())]); await nextFrame();
   hud(); shadowDirty=true; resize(); stats.steps.push(['resize',0,Math.round(performance.now())]); updateAim(); stats.steps.push(['aim',0,Math.round(performance.now())]);
@@ -269,22 +270,35 @@ export function hud(){
   const head=S.phase==='swing'?t('stroke',{n:S.strokes+1})+' · '+t('toPin',{d:Math.round(dYd(S.ball,pin()))})+' · '+t('lie_'+S.lieNow)+' · ':'';
   $('#status').textContent=head+S.msg;
 }
-function updateAim(){
+function updateAim(announce=false){
   if (!S) return;
-  ring.visible=aimLine.visible=aimDots.visible=false; if (S.phase!=='swing'){ invalidate(); return; }
+  ring.visible=aimLine.visible=aimDots.visible=false; S.aimLie=null; S.aimApex=0; if (S.phase!=='swing'){ invalidate(); return; }
   const c=bag()[S.club], p=predict(S.aim,c,S.strat), champ=S.mode==='champ';
   const len=champ?Math.min(60,p.carry)/YD:p.carry/YD;
-  const pts=[]; for (let i=0;i<=24;i++) pts.push(world(move(S.ball,S.aim,len*i/24),0.3));
+  const pts=[];
+  if (champ){
+    for (let i=0;i<=24;i++) pts.push(world(move(S.ball,S.aim,len*i/24),0.3));
+    aimDots.material.color.setHex(0xFFE29A);
+  } else {
+    const straight=move(S.ball,S.aim,len), bend=[p.end[0]-straight[0],p.end[1]-straight[1]];
+    const hArc=clamp(p.carry*S.s/YD*0.11,0.35,2.35); S.aimApex=hArc;
+    for (let i=0;i<=24;i++){ const k=i/24, q=move(S.ball,S.aim,len*k); const v=world([q[0]+bend[0]*k*k,q[1]+bend[1]*k*k],0.24); v.y+=4*hArc*k*(1-k); pts.push(v); }
+    S.aimLie=lieAt(p.end);
+    const col=LIE_COL[S.aimLie]??0xFFE3A1;
+    ring.children[0].material.color.setHex(col);
+    aimDots.material.color.setHex(col);
+    ring.position.copy(world(p.end,0.32)); ring.visible=true;
+    if (announce&&!S.demo){ const warn=S.aimLie==='water'||S.aimLie==='ob'||S.aimLie==='building'; S.msg=t(warn?'aimWarn':'aimTo',{lie:t('lie_'+S.aimLie)}); const head=t('stroke',{n:S.strokes+1})+' · '+t('toPin',{d:Math.round(dYd(S.ball,pin()))})+' · '+t('lie_'+S.lieNow)+' · '; $('#status').textContent=head+S.msg; }
+  }
   aimLine.geometry.setFromPoints(pts); aimLine.computeLineDistances(); aimLine.visible=true;
   { const curve=new THREE.CatmullRomCurve3(pts), n=Math.max(2,Math.min(40,Math.round(curve.getLength()/0.34))); for (let i=0;i<n;i++){ const q=curve.getPoint((i+1)/n); m4.makeTranslation(q.x,q.y,q.z); aimDots.setMatrixAt(i,m4); } aimDots.count=n; aimDots.instanceMatrix.needsUpdate=true; aimDots.visible=true; }
-  if (!champ){ ring.position.copy(world(p.end,0.34)); ring.visible=true; }
   invalidate();
 }
 const can=()=>S&&!busy&&!S.opening&&(S.phase==='swing'||S.phase==='putt');
-export function setStrategy(s){ if (!can()||S.phase!=='swing') return; Sound.unlock(); Sound.play('tick'); S.strat=s; S.aim=autoAim(); hud(); updateAim(); }
-export function stepClub(d){ if (!can()||S.phase!=='swing') return; const list=bag(), lo=minClubIndex(list,S.lieNow), next=clamp(S.club+d,lo,list.length-1); if (next===S.club) return; Sound.play('tick'); S.club=next; hud(); updateAim(); }
-export function switchBag(){ if (!can()||S.phase!=='swing') return; save.bag=save.bag==='classic'?'standard':'classic'; persist(); S.club=autoClub(); S.aim=autoAim(); hud(); updateAim(); }
-export function nudge(dir){ if (!can()) return; if (S.phase==='swing'){ S.aim+=dir*2*RAD; updateAim(); } else { S.putt.off=clamp(S.putt.off+dir*0.6*RAD,-0.5,0.5); puttAim(); hud(); } }
+export function setStrategy(s){ if (!can()||S.phase!=='swing') return; Sound.unlock(); Sound.play('tick'); S.strat=s; S.aim=autoAim(); hud(); updateAim(true); }
+export function stepClub(d){ if (!can()||S.phase!=='swing') return; const list=bag(), lo=minClubIndex(list,S.lieNow), next=clamp(S.club+d,lo,list.length-1); if (next===S.club) return; Sound.play('tick'); S.club=next; hud(); updateAim(true); }
+export function switchBag(){ if (!can()||S.phase!=='swing') return; save.bag=save.bag==='classic'?'standard':'classic'; persist(); S.club=autoClub(); S.aim=autoAim(); hud(); updateAim(true); }
+export function nudge(dir){ if (!can()) return; if (S.phase==='swing'){ S.aim+=dir*2*RAD; updateAim(true); } else { S.putt.off=clamp(S.putt.off+dir*0.6*RAD,-0.5,0.5); puttAim(); hud(); } }
 
 /* ---------- tap / drag on the model to aim ---------- */
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(), hit=new THREE.Vector3();
@@ -292,7 +306,7 @@ let dragging=false;
 function aimAt(e){
   if (!can()) return; ndc.set(e.clientX/vw*2-1, -(e.clientY/vh)*2+1); ray.setFromCamera(ndc,camera);
   const y=S.phase==='swing'?ball.position.y:0; if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-y),hit)) return;
-  if (S.phase==='swing'){ const p=[hit.x/S.s,hit.z/S.s]; if (dist(p,S.ball)<3) return; S.aim=angTo(S.ball,p); updateAim(); }
+  if (S.phase==='swing'){ const p=[hit.x/S.s,hit.z/S.s]; if (dist(p,S.ball)<3) return; S.aim=angTo(S.ball,p); updateAim(true); }
   else { const b=S.putt.b, a=Math.atan2(hit.x-b[0],-(hit.z-b[1])); let off=a-Math.atan2(-b[0],b[1]); off=Math.atan2(Math.sin(off),Math.cos(off)); if (Math.abs(off)<0.5){ S.putt.off=off; puttAim(); puttLabels(); } }
 }
 
@@ -695,7 +709,7 @@ function loop(now){
     if (moving||dirty>0||shadowDirty||idle){
       place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh);
       const sec=now/1000, step=Math.min(0.1,(now-lastRender)/1000);
-      if (S.putt){ const P=S.putt; P.flag.userData.wave(sec,S.wind.mph); syncShadow(); fitPuttTray();
+      if (S.putt){ const P=S.putt; P.flag.userData.wave(sec,S.wind.mph); syncShadow(); if (ring.visible){ const rs=1+Math.sin(sec*3.4)*0.065; ring.scale.setScalar(rs); } fitPuttTray();
         P.seeds.forEach((s,i)=>{ const [gx,gz]=P.grad(s[0],s[1]); s[0]-=gx*30*step; s[1]-=gz*30*step; s[2]+=step*0.35; if (s[2]>1){ s[2]=0; const a=Math.random()*6.283, q=Math.sqrt(Math.random())*Math.min(9,putDist()+3); s[0]=Math.cos(a)*q+P.b[0]*Math.random()*0.5; s[1]=Math.sin(a)*q+P.b[1]*Math.random()*0.5; }
           const sc=Math.sin(s[2]*Math.PI); m4.makeScale(sc,sc,sc); m4.setPosition(s[0],P.y(s[0],s[1])+0.06,s[1]); P.beads.setMatrixAt(i,m4); }); P.beads.instanceMatrix.needsUpdate=true;
         renderer.render(P.scene,camera);
@@ -722,7 +736,7 @@ gl.addEventListener('pointerdown',e=>{ dragging=true; gl.setPointerCapture?.(e.p
 gl.addEventListener('pointermove',e=>{ if (dragging) aimAt(e); });
 for (const n of ['pointerup','pointercancel']) gl.addEventListener(n,()=>{ dragging=false; });
 
-export const debug={ get state(){ return S?{ opening:!!S.opening, programs:renderer.info.programs?.length, calls:renderer.info.render.calls, key:S.hole.key, phase:S.phase, strokes:S.strokes, putts:S.putts, lie:S.lieNow, ball:S.ball, unveiled:!!S.unveiled, mode:S.mode, busy, wind:S.wind, club:bag()[S.club]?.[0], aim:S.aim, putt:S.putt&&{d:putDist(),ideal:putDist()/putMax(),off:S.putt.off}, result:S.result||null, rendered, pr, tris:renderer.info.render.triangles, geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures }:{ rendered, pr }; },
+export const debug={ get state(){ return S?{ opening:!!S.opening, programs:renderer.info.programs?.length, calls:renderer.info.render.calls, key:S.hole.key, phase:S.phase, strokes:S.strokes, putts:S.putts, lie:S.lieNow, ball:S.ball, unveiled:!!S.unveiled, mode:S.mode, busy, wind:S.wind, club:bag()[S.club]?.[0], aim:S.aim, aimLie:S.aimLie||null, aimApex:S.aimApex||0, putt:S.putt&&{d:putDist(),ideal:putDist()/putMax(),off:S.putt.off}, result:S.result||null, rendered, pr, tris:renderer.info.render.triangles, geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures }:{ rendered, pr }; },
   /** test helper: find the aim/pace that holes the current putt */
   solvePutt(){ const d=putDist(); for (let o=0;o<=0.45;o+=0.004) for (const off of [o,-o]) for (let p=d*0.8;p<=Math.min(putMax(),d*1.6);p+=0.04){ S.putt.off=off; if (simulate(p,puttAngle()).holed){ puttAim(); return p/putMax(); } } return d/putMax(); },
   place(x,z){ S.ball=[x,z]; S.lieNow=lieAt(S.ball); S.club=autoClub(); ball.position.copy(world(S.ball,0.17)); updateAim(); hud(); },

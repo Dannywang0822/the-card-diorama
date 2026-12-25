@@ -1,15 +1,10 @@
 {
  "tag": "taptap",
  "states": 462,
- "controls": 5349,
+ "controls": 5412,
  "clipped": [],
  "overlaps": [],
- "textOverlaps": [
-  "390x844 zh course-after: #cname x small",
-  "390x844 zh course-after: #cname x b",
-  "390x844 zh course-after: #cloc x b",
-  "390x844 zh course-after: #cbadge x span"
- ],
+ "textOverlaps": [],
  "occluded": [],
  "small": [],
  "smallFont": [],

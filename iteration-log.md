@@ -233,3 +233,20 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - `taptap-play check` & `publish --no-wish`: snapshot `68891c9ba22af093b1a8` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
   - Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot 68891c9ba22af093b1a8` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v13 `36356955e06d1f6b78c8` remains live on `/g/` until approved).
   - Archive saved at `versions/v14-20261226-0035/`.
+
+## v15 (2026-12-26 02:35 UTC+8) — 3D wind-curved trajectory preview, landing-lie ring color & single-line elevation chip
+- **Why**: Overnight polish pass (>90 min after v14 live on `/g/`; 7-day stats: 106 views, 16 plays, 12 min total = 45s/play, 0 likes). Visual inspection of v14 screenshots showed two high-leverage UX gaps: (1) the pre-shot aim dots were a flat straight line ignoring wind drift while the landing ring sat offset to the side; (2) the `#c-elev` chip wrapped `"yd"` onto a second line on shot 2 (`Downhill 2 m · plays like 179\nyd`), crowding the top edge of the walnut diorama.
+- **What changed**:
+  - **3D Parabolic Wind-Curved Aim Arc & Color-Coded Landing Ring (`src/stage.js`)**: In Club mode, `updateAim()` now plots an elevated 3D parabolic trajectory that launches along `S.aim` and curves smoothly with predicted wind drift into the landing ring (same `k*k` wind-bend curve as `swing()`). Both the landing ring and aim dots color-code dynamically by predicted landing lie (`green` gold `#FFE484`, `fairway/tee` ivory `#F7E8BC`, `bunker` sand-amber `#F2BA63`, `water/ob/building` vermilion `#EE5D4B`, `rough/wood` sage `#B8D4A8`), with a gentle breathing pulse on the ring. Championship mode retains the short 60 yd direction-only pointer with no landing ring.
+  - **Live Landing-Zone Status Readout (`src/stage.js`, `src/i18n.js`)**: Nudging aim, tapping/dragging the diorama, stepping clubs, switching strategies, or toggling bags in Club mode now updates `#status` with the live predicted landing lie (`落点：果岭` / `Landing: Green`, `落点：水障碍!` / `Landing: Water!`), plus added `lie_ob` (`界外` / `OB`).
+  - **Subtle Live Sunlit Wind Motes (`src/stage.js`)**: Enabled the existing wind-driven particle motes (`dust.visible = !QUALITY.soft`, subtle 0.34 opacity, 2px) so players feel real-time wind direction and speed across the unobstructed diorama (zero glass/acrylic hood).
+  - **Single-Line Elevation Chip (`src/i18n.js`)**: Tightened `elevUp` / `elevDown` / `playsLike` (`↓2m · plays 187 yd` / `下坡2m · 约187码`) so `#c-elev` stays strictly single-line (44px) at 320 / 375 / 390 in both `zh` and `en`.
+  - **TapTap Play `game.json` schema**: Added required `"devModel": "undisclosed"` field newly enforced by the TapTap Play publish API.
+- **QA & Visual Verification (headless Chrome + SwiftShader WebGL)**:
+  - `qa/v15-verify.mjs`: Passed all 4 viewport/locale cases (`320 en` Sawgrass #17, `375 zh` Sawgrass #17, `375 en` St Andrews #17 shots 1 & 2, `390 zh` Augusta #13) — verified 3D parabolic `aimApex` 0.87–1.60, live `aimLie` & `#status` landing readout, single-line `#c-elev` (44px) across all viewports, 0 CJK leaks in `en`, 0 horizontal overflow, 0 console/page errors. Visually verified all 4 screenshots in `qa/v15/`.
+  - `qa/v14-verify.mjs`: Re-verified tee-only `1W` rule across 3 cases — `ok: true, errors: []`.
+  - `qa/audit.mjs taptap-play`: 462 states, 5,412 controls — `clipped: 0, overlaps: 0, textOverlaps: 0, occluded: 0, small: 0, smallFont: 0, hOverflow: 0, truncated: 0, cjk: 0, errors: 0, external: 0, topBar: 0, chrome: 0`.
+- **TapTap Play Publish**:
+  - `taptap-play publish --no-wish`: snapshot `cc22659f3195c16ab4f8` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
+  - Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot cc22659f3195c16ab4f8` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v14 `68891c9ba22af093b1a8` remains live on `/g/` until approved).
+  - Archive saved at `versions/v15-20261226-0233/`.

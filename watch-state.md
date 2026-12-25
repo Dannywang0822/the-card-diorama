@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-26 00:42 UTC+8
+Last updated: 2026-12-26 02:35 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,8 +11,8 @@ Last updated: 2026-12-26 00:42 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current preview/submitted version: **v14** — snapshot `68891c9ba22af093b1a8` (check passed, live on `/p/`, update review queued pos 1 for `/g/`, no wish). Published 2026-12-26 00:41 UTC+8. Fixed Danny's 2026-12-25 22:11 `1W` off-tee bug.
-- Current `/g/` live version (until v14 review approves): **v13** — snapshot `36356955e06d1f6b78c8` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 21:54 UTC+8 on `/p/`; update review #3152 approved 2026-12-25 21:59:58 UTC+8 (评审建议通过，自动放行). Previous live: **v12** — snapshot `d3041f05de9d71af3ed1` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 18:55 UTC+8 on `/p/`; update review #3059 approved 2026-12-25 19:01:41 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v11 `0eb8ec02feed70ca120e`, approved 16:53 UTC+8.
+- Current preview/submitted version: **v15** — snapshot `cc22659f3195c16ab4f8` (check passed, live on `/p/`, update review queued pos 1 for `/g/`, no wish). Published 2026-12-26 02:34 UTC+8. Added 3D wind-curved trajectory preview arc, lie color-coded landing ring + live status readout, subtle wind motes, single-line `#c-elev` chip, and TapTap Play's newly required `devModel` (`"undisclosed"`).
+- Current `/g/` live version (until v15 review approves): **v14** — snapshot `68891c9ba22af093b1a8` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-26 00:41 UTC+8; update review #3200 approved 2026-12-26 00:46:03 UTC+8 (评审建议通过，自动放行). Danny's 2026-12-25 22:11 `1W` off-tee bug is **FIXED & LIVE**.
 - Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
