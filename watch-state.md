@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 14:42 UTC+8
+Last updated: 2026-12-25 14:50 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,9 +11,9 @@ Last updated: 2026-12-25 14:42 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v9** — snapshot `fc02a55b1497fb68f5d2` (check passed, live, 23 files, 1.3 MiB, no wish); published 2026-12-25 12:36 UTC+8 on `/p/`, update review queued (position 1) for `/g/` (v8 `c089623cd88098f7b185`, approved 10:45 UTC+8, remains live on `/g/` until approved).
+- Current live version: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
-- Previous live snapshots: `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
+- Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
 - Recommendation status: **approved** on v3 snapshot `2867a74993c7fdcf3499` (2026-12-24 19:01 UTC+8): "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推"; `recommended: true`. (v2 was rejected: `"ai": false`.)
 - Archive: `versions/v9-20261225-1236/` (v9), `versions/v8-20261225-1040/` (v8), `versions/v7-20261225-0820/` (v7), `versions/v6-20261225-0507/` (v6), `versions/v5-20261225-0045/` (v5), `versions/v4-20261224-2240/` (v4), `versions/v3-20261224-1857/` (v3), `versions/v2-20261224-1659/` (v2), `versions/v1-20261224-1541/` (v1)
@@ -109,15 +109,15 @@ Last updated: 2026-12-25 14:42 UTC+8
 - **7-day TapTap stats (as of 2026-12-25 10:20 UTC+8)**: views 67 · plays 9 · players 9 · play time 5 min (~33 s avg/play) · likes 0 · comments 0.
 - Archive: `versions/v8-20261225-1040/`.
 
-## v10 (2026-12-25 14:42 UTC+8) — published on /p/, not queued for /g/
+## v10 (2026-12-25 14:42 UTC+8) — approved & live on /g/ (2026-12-25 14:48 UTC+8)
 - Snapshot `893d3fbe1ef24cf7ade9` (23 files, 1,380,053 bytes, check passed, render 3d, rules [], **NO wish linked**). Published with `--no-wish`.
-- `/p/t2drry-unveil-18` serves v10 `893d3fbe1ef24cf7ade9`. `/g/t2drry-unveil-18` still serves **v9** `fc02a55b1497fb68f5d2`.
+- `/p/` and `/g/t2drry-unveil-18` both serve v10 `893d3fbe1ef24cf7ade9` after approval.
 - v9 review application **#2924 approved** 2026-12-25 12:40 UTC+8: 评审建议通过，自动放行. v9 is live on `/g/`.
-- v10 update review: **not queued** (`pending: null`). Status says recommendation can be requested with `recommend apply --snapshot 893d3fbe1ef24cf7ade9`. Not applied, because review did not request changes.
+- v10 update review **#2960**: submitted with `recommend apply --snapshot 893d3fbe1ef24cf7ade9` at 14:44 UTC+8 so the new version could reach `/g/`, matching earlier releases. **Approved** 2026-12-25 14:48:59 UTC+8: 评审建议通过，自动放行. `status --json` live `893d3fbe1ef24cf7ade9`, channel `g`, no wish field.
 - Change: feed takeover starts the Daily 3-Hole World Tour on the watched hole; daily tour streak and tomorrow hook on the completion seal and Home; 320×568 tray no longer double-counts the bottom safe area.
 - QA: audit 462 states / 5,379 controls, all counters 0; putt-audit 180 holes, 0 errors; v5-verify ok; v9-verify ok; v10-tour takeover shows 巡回 1/3 and streak persists.
 - 7-day stats (rechecked 2026-12-25 14:42 UTC+8): impressions 67 · takeovers 9 · players 9 · viewers 25 · back 0 · playSec 291 (~32.3 s/play) · likes 0 · comments 0.
 - 1-day stats: impressions 2 · plays 1 · players 1 · playSec 8 · likes 0 · comments 0. No player comments.
-- Decision: iterated to v10 because retention is weak. Next check: whether v10 reaches `/g/`, and whether avg play time and returning players move.
+- Decision: iterated to v10 because retention is weak. v10 is now live on `/g/`. Next check: whether avg play time, likes, and returning players move.
 - Archive: `versions/v10-20261225-1441/`.
 - GitHub: commit `76950df` on `main`, tag `v10`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v10.
