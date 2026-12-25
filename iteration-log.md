@@ -219,3 +219,17 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - v13 removes `makeHood` and hood animation/callout, updates howto copy and the first-achievement display name, and replaces the cover with the open Sawgrass #17 diorama. Title unchanged. 10 courses / 180 holes and 10 achievements kept.
 - Published snapshot `36356955e06d1f6b78c8`, `--no-wish`. Update review #3152 approved 21:59:58 UTC+8. Live on `/g/`.
 - GitHub: commit `f59a345` on `main`, tag `v13`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v13.
+
+## v14 (2026-12-26 00:42 UTC+8) — Disallow Driver (1W) off the tee + effective lie/strategy yardage display
+- **Why**: Fixed Danny's bug report (2026-12-25 22:11 UTC+8): "第二杆是不可以用一号木的" (No driver / `1W` on shot 2 or any non-tee lie). Also improved club yardage feedback so players see actual effective carry for the current lie & strategy.
+- **What changed**:
+  - **Tee-Only Driver Rule (`src/rules.js`, `src/stage.js`, `style.css`)**: Added pure helpers `clubAllowed(club, lie)` and `minClubIndex(list, lie)` in `src/rules.js`, strictly restricting `1W` to `S.lieNow === 'tee'` (shot 1 tee shot or OB re-tee). Enforced across `autoClub()`, `stepClub()`, `switchBag()`, `hud()`, `swing()`, and `debug.place()`.
+  - **Clear Edge Feedback & Effective Yardage (`src/stage.js`, `style.css`)**: Dimmed `#club-prev` / `#club-next` via `.sq.at-edge` when at the allowed bag boundary (e.g. `3W` off-tee), and updated `#club-yd` to display `Math.round(swingYd(c, S.strat))` so players immediately see real carry distance across Safe / Layup / Attack / Recovery and rough / bunker / woods lies.
+  - **Hard-rule check**: Confirmed zero glass/acrylic hood geometry or hood copy anywhere in `src/` or `taptap-play/locales/`.
+- **QA & Visual Verification (headless Chrome + SwiftShader WebGL)**:
+  - `qa/v14-verify.mjs`: Passed all unit assertions on `clubAllowed` / `minClubIndex` and 3 end-to-end Playwright cases (`375x667 zh` Augusta #13 Par 5, `390x844 en` Augusta #13 Par 5, `375x667 en` St Andrews #17 Par 4): verified `1W` on tee, shot 2 defaults to `3W` (Par 5) / `5i` (Par 4), stepping `#club-prev` 5× stops at `3W` with `.at-edge`, switching Classic↔Standard bag stops at `3W`, swinging shot 2 never uses `1W`, 0 console/page errors, 0 CJK leaks in `en`, 0 horizontal overflow. Visual inspection of `qa/v14/` screenshots confirmed clean unobstructed diorama and tray UI.
+  - `qa/audit.mjs taptap-play`: 462 states, 5,349 controls — `clipped: 0, overlaps: 0, occluded: 0, small: 0, smallFont: 0, hOverflow: 0, truncated: 0, cjk: 0, errors: 0, external: 0, topBar: 0, chrome: 0`.
+- **TapTap Play Publish**:
+  - `taptap-play check` & `publish --no-wish`: snapshot `68891c9ba22af093b1a8` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
+  - Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot 68891c9ba22af093b1a8` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v13 `36356955e06d1f6b78c8` remains live on `/g/` until approved).
+  - Archive saved at `versions/v14-20261226-0035/`.

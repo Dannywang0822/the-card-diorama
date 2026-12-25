@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 22:05 UTC+8
+Last updated: 2026-12-26 00:42 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,7 +11,8 @@ Last updated: 2026-12-25 22:05 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v13** — snapshot `36356955e06d1f6b78c8` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 21:54 UTC+8 on `/p/`; update review #3152 approved 2026-12-25 21:59:58 UTC+8 (评审建议通过，自动放行). Previous live: **v12** — snapshot `d3041f05de9d71af3ed1` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 18:55 UTC+8 on `/p/`; update review #3059 approved 2026-12-25 19:01:41 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v11 `0eb8ec02feed70ca120e`, approved 16:53 UTC+8.
+- Current preview/submitted version: **v14** — snapshot `68891c9ba22af093b1a8` (check passed, live on `/p/`, update review queued pos 1 for `/g/`, no wish). Published 2026-12-26 00:41 UTC+8. Fixed Danny's 2026-12-25 22:11 `1W` off-tee bug.
+- Current `/g/` live version (until v14 review approves): **v13** — snapshot `36356955e06d1f6b78c8` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 21:54 UTC+8 on `/p/`; update review #3152 approved 2026-12-25 21:59:58 UTC+8 (评审建议通过，自动放行). Previous live: **v12** — snapshot `d3041f05de9d71af3ed1` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 18:55 UTC+8 on `/p/`; update review #3059 approved 2026-12-25 19:01:41 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v11 `0eb8ec02feed70ca120e`, approved 16:53 UTC+8.
 - Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
@@ -168,3 +169,20 @@ Last updated: 2026-12-25 22:05 UTC+8
 - Publish: `publish --no-wish`. Snapshot `36356955e06d1f6b78c8` check passed. `recommend apply --snapshot 36356955e06d1f6b78c8` queued update review **#3152**, approved 2026-12-25 21:59:58 UTC+8: 评审建议通过，自动放行. `status --json`: live `36356955e06d1f6b78c8`, channel `g`, recommended true, no wish field. `/g/` and `/p/` both reference `u-wybuez4vmr/36356955e06d1f6b78c8`.
 - Archive: `versions/v13-20261225-2155/`.
 - GitHub: commit `f59a345` on `main`, tag `v13`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v13.
+
+## Pending Bug Backlog — v14 (reported by Danny 2026-12-25 22:11 UTC+8)
+- **No driver (`1W` / 一号木) on shot 2 / non-tee lies:** Danny said "有个bug，第二杆是不可以用一号木的，下个版本再改".
+  - Root cause verified in `src/stage.js`: `autoClub()` (line ~110) initializes `best=0` (`1W`) without checking `S.lieNow==='tee'`, `stepClub()` (line ~283) clamps from `0` (`1W`) on any lie, and `swing()` has no off-tee `1W` guard.
+  - Required fix for v14: disallow `1W` whenever `S.lieNow !== 'tee'` (fairway/rough/bunker/wood/path; shot 2 onward), keeping `1W` only when `S.lieNow === 'tee'` (tee shot / OB re-tee). Enforce in `autoClub()`, `stepClub()`, `switchBag()`, club selector boundary/UI, and `swing()`. Verify in Playwright QA on a Par 4/5 hole after shot 1 in both `zh-CN` and `en`.
+
+## Monitoring Check — 2026-12-25 22:23 UTC+8 (Skipped — Freshness Window)
+- Live version: **v13** (`36356955e06d1f6b78c8`), channel `g` (`https://play.taptap.com/g/t2drry-unveil-18`), review #3152 approved 2026-12-25 21:59:58 UTC+8, `recommended: true`, **NO wish linked**.
+- 7-day TapTap stats: views 68 · plays 9 · players 9 · 5 min played · likes 0 · comments 0. No new player comments.
+- Decision: **Skipped iteration** — v13 was published 28 minutes ago (21:54 UTC+8, < 75-minute freshness window) with no review rejection. Danny's pending v14 `1W` off-tee bug report ("下个版本再改") remains queued for the next scheduled run (~00:22 UTC+8, once >= 75 minutes have elapsed since v13).
+
+## v14 (2026-12-26 00:42 UTC+8) — Driver (1W) tee-only fix + effective carry display
+- **Danny bug report (2026-12-25 22:11 UTC+8)**: FIXED — `1W` is now strictly disallowed whenever `S.lieNow !== 'tee'` (shot 2+, fairway/rough/bunker/wood/path), while remaining available on tee shots and OB re-tees. Enforced in `src/rules.js` (`clubAllowed`, `minClubIndex`) and `src/stage.js` (`autoClub`, `stepClub`, `switchBag`, `hud`, `swing`, `debug.place`).
+- **Snapshot**: `68891c9ba22af093b1a8` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
+- **Publish & Review**: Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot 68891c9ba22af093b1a8` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18`.
+- **TapTap stats (as of 2026-12-26 00:20 UTC+8)**: 7-day views 96 · plays 15 · players 15 · play time 12 min (~48 s avg/play) · likes 0 · comments 0.
+- **Archive**: `versions/v14-20261226-0035/`.

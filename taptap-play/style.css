@@ -68,6 +68,7 @@ body[data-mode=stage] #home,body[data-mode=stage] #course,body[data-mode=course]
 .strat{flex:1;min-width:0;min-height:44px;border:1px solid rgba(23,56,42,.3);border-radius:4px;font:700 12px var(--serif)}
 .strat.on{background:var(--pine);color:var(--cream)}
 .sq{width:44px;height:44px;flex:none;border:1px solid rgba(23,56,42,.3);border-radius:4px;font:400 20px var(--serif)}
+.sq.at-edge{opacity:.32}
 .club{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:6px;align-self:center;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
 .club b{font:700 20px var(--serif)}.club span{font-size:11px}
 #slope{font:400 11px/1.4 var(--serif);text-align:center;margin-bottom:5px;min-height:32px;display:flex;align-items:center;justify-content:center}

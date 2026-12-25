@@ -8,7 +8,7 @@ import { makePlinth, makeFlag, makeSealDisc, walnutMat, brassMat } from './diora
 import { scoreLabel } from './scorecard.js';
 import { save, persist } from './store.js';
 import { BY } from './data.js';
-import { PUTT_MAX, puttable } from './rules.js';
+import { PUTT_MAX, puttable, clubAllowed, minClubIndex } from './rules.js';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
@@ -107,9 +107,9 @@ function predict(ang,club,strat){
   end=move(move(S.ball,ang,carry/YD),ang+Math.PI/2,drift/YD);
   return { end, carry, drift, tail, base };
 }
-function autoClub(){ const d=dYd(S.ball,pin()), list=bag(); if (S.strokes===0&&S.hole.par>3) return 0;
-  const reach=c=>c[1]*STRAT[S.strat].d*lieFactor(S.lieNow,c[0],S.strat); let best=0, gap=1e9;
-  list.forEach((c,i)=>{ const g=WEDGE.includes(c[0])&&reach(c)>=d?(reach(c)-d)*0.2:Math.abs(reach(c)-d); if (g<gap){ gap=g; best=i; } });
+function autoClub(){ const d=dYd(S.ball,pin()), list=bag(), lo=minClubIndex(list,S.lieNow); if (S.strokes===0&&S.lieNow==='tee'&&S.hole.par>3) return 0;
+  const reach=c=>c[1]*STRAT[S.strat].d*lieFactor(S.lieNow,c[0],S.strat); let best=lo, gap=1e9;
+  for (let i=lo;i<list.length;i++){ const c=list[i], g=WEDGE.includes(c[0])&&reach(c)>=d?(reach(c)-d)*0.2:Math.abs(reach(c)-d); if (g<gap){ gap=g; best=i; } }
   return best; }
 function autoAim(){ const c=bag()[S.club], reach=swingYd(c,S.strat); if (dYd(S.ball,pin())<=reach*1.12) return angTo(S.ball,pin()); return angTo(S.ball,linePoint(S.ball,reach/YD)); }
 const canPutt=p=>puttable(S.hole.features,pin(),p,lieAt(p));
@@ -257,7 +257,9 @@ export function hud(){
   $('#swingui').hidden=putting; $('#puttui').hidden=!putting; $('#bagb').hidden=putting;
   const canRec=['rough','bunker','wood'].includes(S.lieNow);
   $$('.strat').forEach(b=>{ b.classList.toggle('on',b.dataset.s===S.strat); b.hidden=b.dataset.s==='recovery'?!canRec:(b.dataset.s==='layup'&&canRec); });
-  const c=bag()[S.club]; $('#club-name').textContent=c[0]; $('#club-yd').textContent=Math.round(WEDGE.includes(c[0])?Math.min(c[1],Math.max(6,dYd(S.ball,pin()))):c[1])+' '+t('yd');
+  const list=bag(), lo=minClubIndex(list,S.lieNow); S.club=clamp(S.club,lo,list.length-1);
+  const c=list[S.club]; $('#club-name').textContent=c[0]; $('#club-yd').textContent=Math.round(swingYd(c,S.strat))+' '+t('yd');
+  $('#club-prev').classList.toggle('at-edge',S.club<=lo); $('#club-next').classList.toggle('at-edge',S.club>=list.length-1);
   $('#bagb').textContent=t(save.bag);
   $('#sweet').hidden=putting; $('#target').hidden=!putting;
   $('#sweet').style.left=(50-MODES[S.mode].pure*100)+'%'; $('#sweet').style.width=(MODES[S.mode].pure*200)+'%';
@@ -280,7 +282,7 @@ function updateAim(){
 }
 const can=()=>S&&!busy&&!S.opening&&(S.phase==='swing'||S.phase==='putt');
 export function setStrategy(s){ if (!can()||S.phase!=='swing') return; Sound.unlock(); Sound.play('tick'); S.strat=s; S.aim=autoAim(); hud(); updateAim(); }
-export function stepClub(d){ if (!can()||S.phase!=='swing') return; Sound.play('tick'); S.club=clamp(S.club+d,0,bag().length-1); hud(); updateAim(); }
+export function stepClub(d){ if (!can()||S.phase!=='swing') return; const list=bag(), lo=minClubIndex(list,S.lieNow), next=clamp(S.club+d,lo,list.length-1); if (next===S.club) return; Sound.play('tick'); S.club=next; hud(); updateAim(); }
 export function switchBag(){ if (!can()||S.phase!=='swing') return; save.bag=save.bag==='classic'?'standard':'classic'; persist(); S.club=autoClub(); S.aim=autoAim(); hud(); updateAim(); }
 export function nudge(dir){ if (!can()) return; if (S.phase==='swing'){ S.aim+=dir*2*RAD; updateAim(); } else { S.putt.off=clamp(S.putt.off+dir*0.6*RAD,-0.5,0.5); puttAim(); hud(); } }
 
@@ -307,7 +309,8 @@ function unveil(){ if (S.unveiled) return; S.unveiled=true; Sound.play('unveil')
 
 async function swing(u){
   const mine=S; busy=true; setTimeout(()=>Sound.unlock(),0);
-  const m=MODES[S.mode], h=S.hole, c=bag()[S.club], strat=STRAT[S.strat], startLie=S.lieNow, start=[...S.ball];
+  const list=bag(), lo=minClubIndex(list,S.lieNow); if (!clubAllowed(list[S.club],S.lieNow)) S.club=Math.max(lo,S.club);
+  const m=MODES[S.mode], h=S.hole, c=list[S.club], strat=STRAT[S.strat], startLie=S.lieNow, start=[...S.ball];
   const e=u-0.5, miss=Math.max(0,Math.abs(e)-m.pure), sign=Math.sign(e);
   const kind=miss===0?'pure':e<0?(Math.abs(e)>0.22?'hook':'pull'):(Math.abs(e)>0.22?'slice':'push');
   S.acc.push(Math.max(0,1-Math.abs(e)*2));
@@ -722,6 +725,6 @@ for (const n of ['pointerup','pointercancel']) gl.addEventListener(n,()=>{ dragg
 export const debug={ get state(){ return S?{ opening:!!S.opening, programs:renderer.info.programs?.length, calls:renderer.info.render.calls, key:S.hole.key, phase:S.phase, strokes:S.strokes, putts:S.putts, lie:S.lieNow, ball:S.ball, unveiled:!!S.unveiled, mode:S.mode, busy, wind:S.wind, club:bag()[S.club]?.[0], aim:S.aim, putt:S.putt&&{d:putDist(),ideal:putDist()/putMax(),off:S.putt.off}, result:S.result||null, rendered, pr, tris:renderer.info.render.triangles, geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures }:{ rendered, pr }; },
   /** test helper: find the aim/pace that holes the current putt */
   solvePutt(){ const d=putDist(); for (let o=0;o<=0.45;o+=0.004) for (const off of [o,-o]) for (let p=d*0.8;p<=Math.min(putMax(),d*1.6);p+=0.04){ S.putt.off=off; if (simulate(p,puttAngle()).holed){ puttAim(); return p/putMax(); } } return d/putMax(); },
-  place(x,z){ S.ball=[x,z]; S.lieNow=lieAt(S.ball); ball.position.copy(world(S.ball,0.17)); updateAim(); hud(); },
+  place(x,z){ S.ball=[x,z]; S.lieNow=lieAt(S.ball); S.club=autoClub(); ball.position.copy(world(S.ball,0.17)); updateAim(); hud(); },
   toGreen(m=6){ const p=pin(); S.ball=[p[0]+m*0.35,p[1]+m*0.94]; S.lieNow='green'; S.strokes=Math.max(1,S.hole.par-2); S.unveiled=true; startPutting(); },
   pin:()=>pin(), lie:(x,z)=>lieAt([x,z]), puttable:(x,z)=>canPutt([x,z]), hole:()=>S&&S.hole };
