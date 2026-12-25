@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-26 02:35 UTC+8
+Last updated: 2026-12-26 04:41 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,8 +11,8 @@ Last updated: 2026-12-26 02:35 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current preview/submitted version: **v15** — snapshot `cc22659f3195c16ab4f8` (check passed, live on `/p/`, update review queued pos 1 for `/g/`, no wish). Published 2026-12-26 02:34 UTC+8. Added 3D wind-curved trajectory preview arc, lie color-coded landing ring + live status readout, subtle wind motes, single-line `#c-elev` chip, and TapTap Play's newly required `devModel` (`"undisclosed"`).
-- Current `/g/` live version (until v15 review approves): **v14** — snapshot `68891c9ba22af093b1a8` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-26 00:41 UTC+8; update review #3200 approved 2026-12-26 00:46:03 UTC+8 (评审建议通过，自动放行). Danny's 2026-12-25 22:11 `1W` off-tee bug is **FIXED & LIVE**.
+- Current preview/submitted version: **v16** — snapshot `bf909c521fb5c96cccf9` (check passed, live on `/p/`, update review queued pos 1 for `/g/`, no wish). Published 2026-12-26 04:40 UTC+8. Added slope-adjusted putting pace target & gold cup-line preview, cup-drop golden burst + drained callout, physical 2-bounce turf hop, persistent multi-shot tracer history on the diorama, landing-ring pulse fix, and TapTap Play `[behavior.redirect]` external-URL strip.
+- Current `/g/` live version (until v16 review approves): **v15** — snapshot `cc22659f3195c16ab4f8` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-26 02:34 UTC+8; update review #3232 approved 2026-12-26 02:41:09 UTC+8 (评审建议通过，自动放行).
 - Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
@@ -186,3 +186,9 @@ Last updated: 2026-12-26 02:35 UTC+8
 - **Publish & Review**: Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot 68891c9ba22af093b1a8` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18`.
 - **TapTap stats (as of 2026-12-26 00:20 UTC+8)**: 7-day views 96 · plays 15 · players 15 · play time 12 min (~48 s avg/play) · likes 0 · comments 0.
 - **Archive**: `versions/v14-20261226-0035/`.
+## v16 (2026-12-26 04:40 UTC+8) — Slope-adjusted putting pace & gold cup-line, cup-drop celebration, 2-bounce turf hop & multi-shot tracers
+- **Why**: Overnight polish pass (~100 min after v15 live on `/g/`; 7-day stats: views 108 · plays 16 · players 16 · play time 12 min [~45 s/play] · likes 0 · comments 0). Focused on turning putting into a genuinely readable, rewarding skill check and making every full shot feel physically alive on the unobstructed walnut diorama.
+- **Snapshot**: `bf909c521fb5c96cccf9` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
+- **Publish & Review**: Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot bf909c521fb5c96cccf9` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v15 `cc22659f3195c16ab4f8` remains live on `/g/` until approved).
+- **TapTap Play Policy Fix**: Stripped external `golfcore.app` URLs from the `__TAPTAP__` build (`taptap-play/data/courses_index.json` & `#c-aerial`/`#caerial`/`#seal-aerial` links) to satisfy TapTap Play's `[behavior.redirect]` check while preserving full standalone web links and plain-text GolfCore/OSM credits in About.
+- **Archive**: `versions/v16-20261226-0434/`.

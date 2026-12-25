@@ -61,7 +61,7 @@ export function makeHole(slug,data,n){
   let elev={mid:0,green:0,gx:0,gz:0,has:false};
   if (rec.elev){ const e=rec.elev; const g=rot([(e[3]-e[2])/90,(e[4]-e[2])/90]); elev={mid:e[1]-e[0],green:e[2]-e[0],gx:g[0],gz:-g[1],has:true,abs:e[0]}; }
   markGreen(features,loc(b));
-  const url=c.url+(c.url.includes('?')?'&':'?')+'hole='+n;
+  const url=c.url?(c.url+(c.url.includes('?')?'&':'?')+'hole='+n):'';
   return { key:slug+':'+n, slug, n, par:rec.par, yards:rec.yards, si:rec.si, q:rec.q, lat:c.lat, lng:c.lng, tz:c.tz, url, theme:c.theme,
     osm:{ yards:Math.round(lenOf(line0)/0.9144) }, bearing, halfW:W, halfL:H, line:line0.map(loc), features, sea:rec.sea||null, elev };
 }

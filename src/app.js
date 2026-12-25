@@ -73,8 +73,9 @@ async function copy(url){
   catch{ const a=el('textarea'); a.value=url; document.body.append(a); a.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch{} a.remove(); toast(t(ok?'copied':'copyFail',{u:url})); }
 }
 function aerial(host,url,cls,short){ host.textContent='';
-  if (__TAPTAP__){ const b=el('button',cls,t(short?'aerialShort':'aerialCopy')); if (short) b.setAttribute('aria-label',t('aerialCopy')); b.addEventListener('click',()=>copy(url)); host.append(b); }
-  else { const a=el('a',cls,t(short?'aerialShort':'aerial')); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; host.append(a); }
+  if (__TAPTAP__||!url){ host.hidden=true; return; }
+  host.hidden=false;
+  const a=el('a',cls,t(short?'aerialShort':'aerial')); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; host.append(a);
 }
 
 /* ---------- collection ---------- */
