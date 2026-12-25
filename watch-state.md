@@ -147,4 +147,4 @@ Last updated: 2026-12-25 16:55 UTC+8
 - 1-day stats: views 2 · plays 1 · players 1 · likes 0 · comments 0.
 - Decision: iterated to v12 because retention is still weak (~32 s/play, 0 likes). v12 is live on `/g/`. Next check: whether avg play time and likes move.
 - Archive: `versions/v12-20261225-1852/`.
-- GitHub: pending commit/tag/release at the time of this note.
+- GitHub: commit `dcf0f90` on `main`, tag `v12`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v12.

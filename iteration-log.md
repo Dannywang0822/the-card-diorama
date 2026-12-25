@@ -211,3 +211,4 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - `taptap-play quality`: same local rehearsal flags as v11 — `review.startup.coldMs` 2063/2068 ms (limit 1000) and `review.startup.takeoverMs` 306/265 ms (limit 200). Does not block publishing. Review #3059 later approved.
 - **Publish**: `publish --no-wish`. Snapshot `d3041f05de9d71af3ed1` check passed, initially on `/p/` while `/g/` still served v11 `0eb8ec02feed70ca120e`. `recommend apply --snapshot d3041f05de9d71af3ed1` queued update review **#3059** at 18:55 UTC+8. **Approved** 2026-12-25 19:01:41 UTC+8: 评审建议通过，自动放行. `status --json`: live `d3041f05de9d71af3ed1`, channel `g`, application #3059 approved, recommended true, no wish field.
 - Archive: `versions/v12-20261225-1852/`.
+- GitHub: commit `dcf0f90` on `main`, tag `v12`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v12.
