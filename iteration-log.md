@@ -191,3 +191,23 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - **Publish**: `publish --no-wish`. Snapshot `0eb8ec02feed70ca120e` check passed, initially on `/p/` while `/g/` still served v10 `893d3fbe1ef24cf7ade9`. `recommend apply --snapshot 0eb8ec02feed70ca120e` queued update review **#2999** at 16:49 UTC+8. **Approved** 2026-12-25 16:53:52 UTC+8: 评审建议通过，自动放行. `status --json`: live `0eb8ec02feed70ca120e`, channel `g`, application #2999 approved, no wish field.
 - Archive: `versions/v11-20261225-1647/`.
 - GitHub: commit `90efd42` on `main`, tag `v11`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v11.
+
+
+## v12 (2026-12-25 18:55 UTC+8) — larger Fog-Hood diorama on short phones after feed takeover
+- **Why**: 7-day stats still impressions 67, takeovers 9, players 9, viewers 25, back 0, playSec 291 (~32.3 s/play), likes 0, comments 0. More than 90 minutes after v11 went live (review #2999 approved 16:53 UTC+8). Headless Chrome inspection of the v11 local build showed the first-hole problem after takeover: on 320×568 the player tray expands (demo tray ~69 px → player tray ~165 px) and the Fog-Hood diorama shrinks into a small stamp. The brass plaque and the BLIND hood label became hard to read, so the first shot's setup and result were weak on short phones. 375 and 390 stayed readable.
+- **What changed**:
+  - **Short-phone framing (`src/stage.js`)**: After takeover, portrait viewports shorter than 640 px fit the model into the chip band and use the full gap height, while keeping the BLIND label below the wind chips and the brass plaque above the status pill. Demo framing and putting close-ups are unchanged. 375×667 and 390×844 are outside this branch.
+  - **Compact short-phone chrome (`style.css`)**: On portrait screens up to 620 px tall, header padding and title size are reduced and the player tray padding/row gaps are tightened. Tap targets stay at least 44 px and the swing button stays 48 px.
+  - **Measured**: 320×568 takeover gap 170 → 187 px, tray 165 → 156 px. Brass-plaque width on the takeover frame ~113.5 → 144 CSS px (demo plaque ~190–203). BLIND / 雾罩盲打 remains visible. Tour 1/3 stays in the subtitle.
+  - **Unchanged**: World Model Box collector drawer, OSM/GolfCore Fog-Hood Blind Shot, Vermilion Wax Seal card, Daily 3-Hole World Tour, achievements, leaderboards, bilingual names.
+- **QA**:
+  - `qa/audit.mjs taptap-play`: 462 states, 5,408 controls — clipped 0, overlaps 0, textOverlaps 0, occluded 0, small 0, smallFont 0, hOverflow 0, truncated 0, cjk 0, errors 0, external 0, topBar 0, chrome 0.
+  - `qa/v5-verify.mjs`: ok, issues []. `qa/v9-verify.mjs`: cjkEn [], 0 errors, tour medal intact. `qa/v10-tour.mjs`: takeover `巡回 1/3`, three stops, streak persists, English home has no CJK, 0 errors.
+  - `qa/v11-verify.mjs`: demo swing 177 / 378 / 430 ms; unveil flag 598 / 744 / 862 ms; putting cut ~3.6 s. Takeover stays on `tpc-sawgrass:17`, `巡回 1/3`. 0 errors.
+  - `qa/v12-verify.mjs`: ok. 320 en/zh takeover plaque 144 CSS px; gap 187. 375 takeover plaque 199.5; 390 takeover plaque 273. No horizontal overflow, tap targets and fonts ok, 0 console errors.
+  - Visual review at 320/375/390, zh and en: short-phone takeover diorama is clearly larger than v11 and the hood label stays readable; 375/390 unchanged and clean. Putting close-up unchanged.
+  - `qa/perf.mjs` 4x CPU, SwiftShader, 375×667@2x: ready 1296 ms, FCP 748 ms, hole idle raf 48.8 / renders 4.3, flight raf 14.8, putting idle raf 60 / renders 6, pixelRatio 1.
+  - `taptap-play check`: passed, 23 files, 1.3 MiB, snapshot `d3041f05de9d71af3ed1`. 10 achievements, 2 leaderboards.
+  - `taptap-play quality`: same local rehearsal flags as v11 — `review.startup.coldMs` 2063/2068 ms (limit 1000) and `review.startup.takeoverMs` 306/265 ms (limit 200). Does not block publishing. Review #3059 later approved.
+- **Publish**: `publish --no-wish`. Snapshot `d3041f05de9d71af3ed1` check passed, initially on `/p/` while `/g/` still served v11 `0eb8ec02feed70ca120e`. `recommend apply --snapshot d3041f05de9d71af3ed1` queued update review **#3059** at 18:55 UTC+8. **Approved** 2026-12-25 19:01:41 UTC+8: 评审建议通过，自动放行. `status --json`: live `d3041f05de9d71af3ed1`, channel `g`, application #3059 approved, recommended true, no wish field.
+- Archive: `versions/v12-20261225-1852/`.

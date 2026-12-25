@@ -217,3 +217,13 @@ body.demo #achtoast{display:none}
 body.demo #callout{display:none}
 #seal-tour{margin:0 0 8px;padding:6px 10px;border-radius:8px;border:1px solid rgba(197,162,93,.55);background:rgba(23,56,42,.08);color:#17382A;font:700 12px/1.4 var(--serif);letter-spacing:.01em}
 #seal-tour.done{border-color:#C5A25D;background:linear-gradient(135deg,rgba(197,162,93,.22),rgba(23,56,42,.08));color:#17382A}
+
+/* v12: short portrait phones — keep the header from eating the diorama, and tighten the player tray
+   without shrinking tap targets below 44 px. */
+@media (max-height:620px) and (orientation:portrait){
+  #stage>header{padding-top:calc(2px + var(--st));padding-bottom:2px}
+  #stage .brand h1{font-size:13px;line-height:1.15;-webkit-line-clamp:2}
+  #tray{padding-top:4px;padding-bottom:4px}
+  #tray .row{margin-bottom:3px}
+  #swingb{height:48px;gap:4px}
+}

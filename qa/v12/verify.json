@@ -1,0 +1,456 @@
+{
+  "shots": {
+    "320-en": {
+      "demoPlaque": 203,
+      "takePlaque": 144,
+      "demo": false,
+      "sub": "Hole 17 · Par 3 · 128 yd · Club · Tour 1/3",
+      "title": "TPC Sawgrass",
+      "header": {
+        "top": 0,
+        "bottom": 101,
+        "h": 101,
+        "w": 320,
+        "left": 0,
+        "right": 320
+      },
+      "chips": {
+        "top": 105,
+        "bottom": 149,
+        "h": 44,
+        "w": 320,
+        "left": 0,
+        "right": 320
+      },
+      "gap": {
+        "top": 149,
+        "bottom": 336,
+        "h": 187,
+        "w": 320,
+        "left": 0,
+        "right": 320
+      },
+      "tray": {
+        "top": 336,
+        "bottom": 492,
+        "h": 156,
+        "w": 308,
+        "left": 6,
+        "right": 314
+      },
+      "status": {
+        "top": 313,
+        "bottom": 334,
+        "h": 21,
+        "w": 219,
+        "left": 51,
+        "right": 269
+      },
+      "scrollW": 320,
+      "innerW": 320,
+      "small": [],
+      "fonts": [],
+      "phase": "swing"
+    },
+    "320-zh": {
+      "demoPlaque": 200.5,
+      "takePlaque": 144,
+      "demo": false,
+      "sub": "第 17 洞 · Par 3 · 128 码 · 俱乐部 · 巡回 1/3",
+      "title": "TPC 索格拉斯 · 体育场球场",
+      "header": {
+        "top": 0,
+        "bottom": 101,
+        "h": 101,
+        "w": 320,
+        "left": 0,
+        "right": 320
+      },
+      "chips": {
+        "top": 105,
+        "bottom": 149,
+        "h": 44,
+        "w": 320,
+        "left": 0,
+        "right": 320
+      },
+      "gap": {
+        "top": 149,
+        "bottom": 336,
+        "h": 187,
+        "w": 320,
+        "left": 0,
+        "right": 320
+      },
+      "tray": {
+        "top": 336,
+        "bottom": 492,
+        "h": 156,
+        "w": 308,
+        "left": 6,
+        "right": 314
+      },
+      "status": {
+        "top": 313,
+        "bottom": 334,
+        "h": 21,
+        "w": 214,
+        "left": 53,
+        "right": 267
+      },
+      "scrollW": 320,
+      "innerW": 320,
+      "small": [],
+      "fonts": [],
+      "phase": "swing"
+    },
+    "375-zh": {
+      "demoPlaque": 243.5,
+      "takePlaque": 199.5,
+      "demo": false,
+      "sub": "第 17 洞 · Par 3 · 128 码 · 俱乐部 · 巡回 1/3",
+      "title": "TPC 索格拉斯 · 体育场球场",
+      "header": {
+        "top": 0,
+        "bottom": 133,
+        "h": 133,
+        "w": 375,
+        "left": 0,
+        "right": 375
+      },
+      "chips": {
+        "top": 137,
+        "bottom": 181,
+        "h": 44,
+        "w": 375,
+        "left": 0,
+        "right": 375
+      },
+      "gap": {
+        "top": 181,
+        "bottom": 420,
+        "h": 239,
+        "w": 375,
+        "left": 0,
+        "right": 375
+      },
+      "tray": {
+        "top": 420,
+        "bottom": 587,
+        "h": 167,
+        "w": 363,
+        "left": 6,
+        "right": 369
+      },
+      "status": {
+        "top": 397,
+        "bottom": 418,
+        "h": 21,
+        "w": 214,
+        "left": 81,
+        "right": 294
+      },
+      "scrollW": 375,
+      "innerW": 375,
+      "small": [],
+      "fonts": [],
+      "phase": "swing"
+    },
+    "375-en": {
+      "demoPlaque": 243,
+      "takePlaque": 199.5,
+      "demo": false,
+      "sub": "Hole 17 · Par 3 · 128 yd · Club · Tour 1/3",
+      "title": "TPC Sawgrass",
+      "header": {
+        "top": 0,
+        "bottom": 133,
+        "h": 133,
+        "w": 375,
+        "left": 0,
+        "right": 375
+      },
+      "chips": {
+        "top": 137,
+        "bottom": 181,
+        "h": 44,
+        "w": 375,
+        "left": 0,
+        "right": 375
+      },
+      "gap": {
+        "top": 181,
+        "bottom": 420,
+        "h": 239,
+        "w": 375,
+        "left": 0,
+        "right": 375
+      },
+      "tray": {
+        "top": 420,
+        "bottom": 587,
+        "h": 167,
+        "w": 363,
+        "left": 6,
+        "right": 369
+      },
+      "status": {
+        "top": 397,
+        "bottom": 418,
+        "h": 21,
+        "w": 219,
+        "left": 78,
+        "right": 297
+      },
+      "scrollW": 375,
+      "innerW": 375,
+      "small": [],
+      "fonts": [],
+      "phase": "swing"
+    },
+    "390-en": {
+      "demoPlaque": 273,
+      "takePlaque": 273,
+      "demo": false,
+      "sub": "Hole 17 · Par 3 · 128 yd · Club · Tour 1/3",
+      "title": "TPC Sawgrass",
+      "header": {
+        "top": 0,
+        "bottom": 153,
+        "h": 153,
+        "w": 390,
+        "left": 0,
+        "right": 390
+      },
+      "chips": {
+        "top": 157,
+        "bottom": 201,
+        "h": 44,
+        "w": 390,
+        "left": 0,
+        "right": 390
+      },
+      "gap": {
+        "top": 201,
+        "bottom": 581,
+        "h": 380,
+        "w": 390,
+        "left": 0,
+        "right": 390
+      },
+      "tray": {
+        "top": 581,
+        "bottom": 748,
+        "h": 167,
+        "w": 378,
+        "left": 6,
+        "right": 384
+      },
+      "status": {
+        "top": 556,
+        "bottom": 577,
+        "h": 21,
+        "w": 219,
+        "left": 86,
+        "right": 304
+      },
+      "scrollW": 390,
+      "innerW": 390,
+      "small": [],
+      "fonts": [],
+      "phase": "swing"
+    },
+    "390-zh": {
+      "demoPlaque": 273,
+      "takePlaque": 273,
+      "demo": false,
+      "sub": "第 17 洞 · Par 3 · 128 码 · 俱乐部 · 巡回 1/3",
+      "title": "TPC 索格拉斯 · 体育场球场",
+      "header": {
+        "top": 0,
+        "bottom": 153,
+        "h": 153,
+        "w": 390,
+        "left": 0,
+        "right": 390
+      },
+      "chips": {
+        "top": 157,
+        "bottom": 201,
+        "h": 44,
+        "w": 390,
+        "left": 0,
+        "right": 390
+      },
+      "gap": {
+        "top": 201,
+        "bottom": 581,
+        "h": 380,
+        "w": 390,
+        "left": 0,
+        "right": 390
+      },
+      "tray": {
+        "top": 581,
+        "bottom": 748,
+        "h": 167,
+        "w": 378,
+        "left": 6,
+        "right": 384
+      },
+      "status": {
+        "top": 556,
+        "bottom": 577,
+        "h": 21,
+        "w": 214,
+        "left": 88,
+        "right": 302
+      },
+      "scrollW": 390,
+      "innerW": 390,
+      "small": [],
+      "fonts": [],
+      "phase": "swing"
+    }
+  },
+  "checks": [
+    {
+      "name": "320 en takeover plaque wider than v11 ~113",
+      "ok": true,
+      "value": 144
+    },
+    {
+      "name": "320 zh takeover plaque wider than v11 ~113",
+      "ok": true,
+      "value": 144
+    },
+    {
+      "name": "320 takeover gap recovered vs v11 170",
+      "ok": true,
+      "value": 187
+    },
+    {
+      "name": "tour label present",
+      "ok": true,
+      "value": [
+        "Hole 17 · Par 3 · 128 yd · Club · Tour 1/3",
+        "第 17 洞 · Par 3 · 128 码 · 俱乐部 · 巡回 1/3"
+      ]
+    },
+    {
+      "name": "320-en no horizontal overflow",
+      "ok": true,
+      "value": [
+        320,
+        320
+      ]
+    },
+    {
+      "name": "320-en tap targets",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "320-en fonts",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "320-zh no horizontal overflow",
+      "ok": true,
+      "value": [
+        320,
+        320
+      ]
+    },
+    {
+      "name": "320-zh tap targets",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "320-zh fonts",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "375-zh no horizontal overflow",
+      "ok": true,
+      "value": [
+        375,
+        375
+      ]
+    },
+    {
+      "name": "375-zh tap targets",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "375-zh fonts",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "375-en no horizontal overflow",
+      "ok": true,
+      "value": [
+        375,
+        375
+      ]
+    },
+    {
+      "name": "375-en tap targets",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "375-en fonts",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "390-en no horizontal overflow",
+      "ok": true,
+      "value": [
+        390,
+        390
+      ]
+    },
+    {
+      "name": "390-en tap targets",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "390-en fonts",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "390-zh no horizontal overflow",
+      "ok": true,
+      "value": [
+        390,
+        390
+      ]
+    },
+    {
+      "name": "390-zh tap targets",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "390-zh fonts",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "value": []
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

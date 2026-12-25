@@ -566,7 +566,16 @@ function fit(points,target,az,el,rect){
   let lo=2, hi=700; for (let i=0;i<30;i++){ const m=(lo+hi)/2, [a,b,c,e]=measure(m); (c-a>rect.w||e-b>rect.h)?lo=m:hi=m; }
   const [a,b,c,e]=measure(hi); return { dist:hi, ox:(a+c)/2-(rect.x+rect.w/2), oy:(b+e)/2-(rect.y+rect.h/2) };
 }
-function safeRect(){ const g=$('#gap').getBoundingClientRect(); const tall=vh>vw&&vw<600; const lift=tall&&vh>=640?32:0; const s=S?.demo?52:vh<600?20:lift?10:22; return { x:g.left+(tall?-6:5), y:g.top+2-lift, w:g.width+(tall?12:-10), h:Math.max(90,g.height-s-2+lift) }; }
+function safeRect(){ const g=$('#gap').getBoundingClientRect(); const tall=vh>vw&&vw<600; const lift=tall&&vh>=640?32:0; const s=S?.demo?52:vh<600?20:lift?10:22;
+  // v12: on short phones the player tray shrinks the gap, so the Fog-Hood model is fitted into the chip band as well
+  // and uses the full gap height. The feed demo already fills this space; takeover should not shrink the diorama.
+  if (tall && vh<640 && S && !S.demo && !S.putt) {
+    const chips=$('#chips').getBoundingClientRect();
+    const top=Math.min(g.top+1, chips.top+28);
+    const bottom=g.bottom-16;
+    return { x:2, y:top, w:vw-4, h:Math.max(90, bottom-top) };
+  }
+  return { x:g.left+(tall?-6:5), y:g.top+2-lift, w:g.width+(tall?12:-10), h:Math.max(90,g.height-s-2+lift) }; }
 function frame(snap){
   if (!S) return; invalidate(); const rect=safeRect();
   let pts, tg, az, el;

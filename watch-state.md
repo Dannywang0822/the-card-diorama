@@ -134,3 +134,17 @@ Last updated: 2026-12-25 16:55 UTC+8
 - Decision: iterated to v11 for a faster feed hook. v11 is live on `/g/`. Next check: whether avg play time and likes move.
 - Archive: `versions/v11-20261225-1647/`.
 - GitHub: commit `90efd42` on `main`, tag `v11`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v11.
+
+
+## v12 (2026-12-25 18:55 UTC+8) — approved & live on /g/ (2026-12-25 19:01 UTC+8)
+- Game: u-wybuez4vmr · code t2drry · https://play.taptap.com/g/t2drry-unveil-18
+- Snapshot `d3041f05de9d71af3ed1` (23 files, 1.3 MiB, check passed, **NO wish linked**). Published with `--no-wish`.
+- `/p/` received v12 first; `/g/` still served v11 until review. `recommend apply --snapshot d3041f05de9d71af3ed1` queued update review **#3059**. **Approved** 2026-12-25 19:01:41 UTC+8: 评审建议通过，自动放行.
+- `status --json`: live `d3041f05de9d71af3ed1`, channel `g`, application #3059 approved, recommended true, no wish field. `/g/` serves v12.
+- Change: after feed takeover on short portrait phones, the Fog-Hood diorama stays larger and readable. v11 shrank it under the expanded player tray on 320×568, so the BLIND label and brass plaque were hard to read on the first hole.
+- QA: audit 462 states / 5,408 controls, all counters 0; v5-verify ok; v9-verify ok; v10-tour ok; v11-verify ok; v12-verify ok, 320 takeover plaque ~113.5 → 144 CSS px.
+- 7-day stats (rechecked 2026-12-25 18:56 UTC+8): views 67 · plays 9 · players 9 · 5 min played · likes 0 · comments 0. No player comments.
+- 1-day stats: views 2 · plays 1 · players 1 · likes 0 · comments 0.
+- Decision: iterated to v12 because retention is still weak (~32 s/play, 0 likes). v12 is live on `/g/`. Next check: whether avg play time and likes move.
+- Archive: `versions/v12-20261225-1852/`.
+- GitHub: pending commit/tag/release at the time of this note.
