@@ -47,5 +47,6 @@ export const Sound = {
     else if (k==='pure'){ this.tone('triangle',880,1320,0.14,0.16,0.01); this.tone('sine',1760,1760,0.22,0.09,0.03); }
     else if (k==='unveil'){ this.noise(0.85,'bandpass',260,1800,0.16,0,1.8); this.tone('sine',528,660,0.38,0.07,0.12); }
     else if (k==='birdie'){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>this.tone('triangle',f,f*1.005,0.28,0.14,i*0.07)); }
+    else if (k==='lock'){ this.tone('sine',987.77,1174.66,0.09,0.1); this.tone('triangle',1479.98,1479.98,0.14,0.06,0.02); }
   }
 };

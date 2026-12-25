@@ -60,11 +60,11 @@ export function drawSeal(g,cx,cy,R,top,main,seed='seal'){
   for (let i=0;i<N;i++){ const a=i/N*6.2832, k=R*(1.02+Math.sin(a*3+r()*2)*0.035+(r()-.5)*0.09); pts.push([cx+Math.cos(a)*k, cy+Math.sin(a)*k]); }
   const path=()=>{ g.beginPath(); g.moveTo((pts[0][0]+pts[N-1][0])/2,(pts[0][1]+pts[N-1][1])/2); for (let i=0;i<N;i++){ const p=pts[i], q=pts[(i+1)%N]; g.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2);} g.closePath(); };
   g.save(); g.shadowColor='rgba(30,4,2,.45)'; g.shadowBlur=R*0.14; g.shadowOffsetY=R*0.07;
-  const gr=g.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R*1.15); gr.addColorStop(0,'#C24A38'); gr.addColorStop(.45,'#962820'); gr.addColorStop(1,'#651610');
+  const gr=g.createRadialGradient(cx-R*.35,cy-R*.4,R*.05,cx,cy,R*1.15); gr.addColorStop(0,'#CC4E3A'); gr.addColorStop(.46,'#98271F'); gr.addColorStop(1,'#5A120D');
   path(); g.fillStyle=gr; g.fill(); g.restore();
   const ring=(rr,col,w,dy)=>{ g.strokeStyle=col; g.lineWidth=w; g.beginPath(); g.arc(cx,cy+dy,rr,0,6.2832); g.stroke(); };
-  ring(R*.74,'rgba(60,8,4,.6)',R*.06,R*.02); ring(R*.74,'rgba(255,170,140,.35)',R*.025,-R*.01); ring(R*.64,'rgba(60,8,4,.35)',R*.02,0);
+  ring(R*.74,'rgba(60,8,4,.6)',R*.06,R*.02); ring(R*.74,'rgba(255,190,160,.42)',R*.028,-R*.012); g.save(); g.strokeStyle='rgba(255,212,188,.26)'; g.lineWidth=R*.05; g.lineCap='round'; g.beginPath(); g.arc(cx,cy,R*.88,Math.PI*1.08,Math.PI*1.58); g.stroke(); g.restore(); ring(R*.64,'rgba(60,8,4,.35)',R*.02,0);
   g.textAlign='center'; g.textBaseline='middle';
-  const emboss=(s,y,size)=>{ g.font='700 '+size+'px Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", serif'; g.fillStyle='rgba(50,5,2,.7)'; g.fillText(s,cx,y+R*.028,R*1.15); g.fillStyle='#E9A28C'; g.fillText(s,cx,y,R*1.15); };
+  const emboss=(s,y,size)=>{ g.font='700 '+size+'px Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", serif'; g.fillStyle='rgba(50,5,2,.7)'; g.fillText(s,cx,y+R*.028,R*1.15); g.fillStyle='#F2B49E'; g.fillText(s,cx,y,R*1.15); };
   emboss(main,cy+R*.1,R*(main.length>2?.48:.66)); emboss(top,cy-R*.4,R*.15); emboss('· UNVEIL 18 ·',cy+R*.52,R*.11);
 }

@@ -267,3 +267,20 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - `taptap-play check` & `publish --no-wish`: snapshot `bf909c521fb5c96cccf9` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
   - Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot bf909c521fb5c96cccf9` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v15 `cc22659f3195c16ab4f8` remains live on `/g/` until approved).
   - Archive saved at `versions/v16-20261226-0434/`.
+
+## v17 (2026-12-26 06:39 UTC+8) — Putting curve Z-kink fix, cup-line lock-in feedback, chip clearance & museum-grade wax seal
+- **Why**: Overnight polish pass (>90 min after v16 approved on `/g/`; 7-day stats: 109 views, 16 plays, 12 min total = 45s/play, 0 likes, 0 comments). Visual inspection of v16 screenshots caught a glaring Three.js r180 `BufferGeometry.setFromPoints` bug causing a jagged Z-shaped zigzag kink on the putting preview curve whenever aim changed, plus the putting walnut frame lifting 32px behind the Wind/Elevation chips on tall phones and the wax seal clipping during its 2.1x scale-in stamp on 320px phones.
+- **What changed**:
+  - **Fix Three.js r180 `setFromPoints` Buffer Reuse Kink (`src/stage.js`)**: Added `setLinePts(line, pts)` to dispose and recreate `BufferGeometry` cleanly for `P.path`, `P.line`, and `aimLine`, eliminating all stale-vertex Z-kinks and buffer-size warnings.
+  - **Full Gold Cup-Line & Tactile Lock-In Feedback (`src/stage.js`, `src/audio.js`, `style.css`)**: In Club mode, when a putt is dialed onto the cup (`P.onLine`), the smooth molten-gold curve (`0xFFE88A`) now runs all the way into the hole (78% ice-cyan preview when off-line), `P.cupRim` illuminates gold and scales `1.12x`, a delicate brass-harmonic `lock` chime plays on transition, and `#swingb.on-line #target` + `#aimoff.on-line` glow warm gold.
+  - **Putting Diorama Chip Clearance (`src/stage.js`)**: Disabled the 32px tall-phone `lift` inside `safeRect()` while `S.putt` is active so the walnut putting display frame sits cleanly below the Wind & Elevation chips.
+  - **Museum-Grade Vermilion Wax Seal & Unclipped Stamp (`src/textures.js`, `style.css`)**: Added a warm upper-left specular wax crescent highlight and richer vermilion depth/emboss contrast in `drawSeal()`; refined `@keyframes stamp` (`scale(1.32) -> 0.96 -> 1`, `0.42s`) so the seal stamps decisively without clipping above `.card` on 320×568, and added a subtle brass sheen to `#seal #nextb`.
+  - **Hard-rule check**: Confirmed zero glass/acrylic hood geometry or hood copy anywhere; `1W` tee-only rule preserved; GolfCore + OpenStreetMap credits & stylized non-LiDAR note intact.
+- **QA & Visual Verification (headless Chrome + SwiftShader WebGL)**:
+  - `qa/v17-verify.mjs`: Passed across `375x667 zh` (Sawgrass #17), `390x844 en` (Pebble Beach #7), and `320x568 en` (Sawgrass #17) — verified zero Z-kink after multi-direction aim nudges + `solvePutt()`, `#swingb.on-line` & `#aimoff.on-line` active then cleared on finish, 1-putt hole-out, unclipped wax seal (`sealTopInsideCard: true`), 0 CJK leaks in `en`, 0 overflow, 0 console/page errors. Visually inspected all 6 `qa/v17/` screenshots.
+  - `qa/v14-verify.mjs` & `qa/v16-verify.mjs`: Both re-verified and passed (`errors: []`).
+  - `qa/audit.mjs taptap-play`: 462 states, 5,184 controls — `clipped: 0, overlaps: 0, textOverlaps: 0, occluded: 0, small: 0, smallFont: 0, hOverflow: 0, truncated: 0, cjk: 0, errors: 0, external: 0, topBar: 0, chrome: 0`.
+- **TapTap Play Publish**:
+  - `taptap-play check` & `publish --no-wish`: snapshot `6942b6fb7b12c6e60cdc` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
+  - Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot 6942b6fb7b12c6e60cdc` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v16 `bf909c521fb5c96cccf9` remains live on `/g/` until approved).
+  - Archive saved at `versions/v17-20261226-0638/`.

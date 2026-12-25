@@ -267,10 +267,11 @@ export function hud(){
   $('#sweet').style.left=(50-MODES[S.mode].pure*100)+'%'; $('#sweet').style.width=(MODES[S.mode].pure*200)+'%';
   $('#swinglabel').textContent= S.phase==='swing'?t('swing'):S.phase==='putt'?t('puttBtn'):S.phase==='flight'?t('flying'):S.phase==='rolling'?t('rolling'):t('sealTitle');
   $('#tray').classList.toggle('locked',!['swing','putt'].includes(S.phase));
-  if (putting) puttLabels();
+  if (putting) puttLabels(); else { $('#swingb').classList.remove('on-line'); $('#aimoff').classList.remove('on-line'); }
   const head=S.phase==='swing'?t('stroke',{n:S.strokes+1})+' · '+t('toPin',{d:Math.round(dYd(S.ball,pin()))})+' · '+t('lie_'+S.lieNow)+' · ':'';
   $('#status').textContent=head+S.msg;
 }
+function setLinePts(line,pts){ line.geometry.dispose(); line.geometry=new THREE.BufferGeometry().setFromPoints(pts); }
 function updateAim(announce=false){
   if (!S) return;
   ring.visible=aimLine.visible=aimDots.visible=false; S.aimLie=null; S.aimApex=0; if (S.phase!=='swing'){ invalidate(); return; }
@@ -291,7 +292,7 @@ function updateAim(announce=false){
     ring.position.copy(world(p.end,0.32)); ring.visible=true;
     if (announce&&!S.demo){ const warn=S.aimLie==='water'||S.aimLie==='ob'||S.aimLie==='building'; S.msg=t(warn?'aimWarn':'aimTo',{lie:t('lie_'+S.aimLie)}); const head=t('stroke',{n:S.strokes+1})+' · '+t('toPin',{d:Math.round(dYd(S.ball,pin()))})+' · '+t('lie_'+S.lieNow)+' · '; $('#status').textContent=head+S.msg; }
   }
-  aimLine.geometry.setFromPoints(pts); aimLine.computeLineDistances(); aimLine.visible=true;
+  setLinePts(aimLine,pts); aimLine.computeLineDistances(); aimLine.visible=true;
   { const curve=new THREE.CatmullRomCurve3(pts), n=Math.max(2,Math.min(40,Math.round(curve.getLength()/0.34))); for (let i=0;i<n;i++){ const q=curve.getPoint((i+1)/n); m4.makeTranslation(q.x,q.y,q.z); aimDots.setMatrixAt(i,m4); } aimDots.count=n; aimDots.instanceMatrix.needsUpdate=true; aimDots.visible=true; }
   invalidate();
 }
@@ -507,7 +508,7 @@ function makePutt(at=S.ball){
   const cr=MODES[S.mode].cup*1.35;
   const cup=new THREE.Mesh(new THREE.CircleGeometry(cr,24),new THREE.MeshBasicMaterial({color:0x07100b,polygonOffset:true,polygonOffsetFactor:-4})); cup.rotation.x=-Math.PI/2; cup.position.y=0.012; sc.add(cup);
   const cupLip=new THREE.Mesh(new THREE.RingGeometry(cr*0.86,cr*1.04,28),new THREE.MeshBasicMaterial({color:0xEFE7D4,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5})); cupLip.rotation.x=-Math.PI/2; cupLip.position.y=0.015; sc.add(cupLip);
-  const cupRim=new THREE.Mesh(new THREE.RingGeometry(cr*1.04,cr*1.26,28),new THREE.MeshBasicMaterial({color:0xC5A25D,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5})); cupRim.rotation.x=-Math.PI/2; cupRim.position.y=0.016; sc.add(cupRim);
+  const cupRim=new THREE.Mesh(new THREE.RingGeometry(cr*1.04,cr*1.26,28),new THREE.MeshBasicMaterial({color:0xC5A25D,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5})); cupRim.rotation.x=-Math.PI/2; cupRim.position.y=0.016; sc.add(cupRim); P.cupRim=cupRim;
   const pf=makeFlag(); pf.position.y=0; pf.rotation.y=Math.atan2(S.wind.tail,S.wind.cross); sc.add(pf); P.flag=pf;
   // v13: the far walnut rail can cover the flag when the cup sits near it. Keep the flag readable on top of the rail.
   // v13: the close-up ball was a speck (~6 CSS px). Draw it larger, with a dark rim and a contact shadow,
@@ -569,16 +570,21 @@ function puttBurst(color,n){
   const pts=new THREE.Points(geo,new THREE.PointsMaterial({color,size:0.14,transparent:true}));
   P.scene.add(pts); P.particles.push({pts,v,t:0});
 }
-function puttAim(){
+function puttAim(quiet=false){
   const P=S.putt, a=puttAngle(), d=putDist(), lift=(q,h)=>new THREE.Vector3(q[0],P.y(q[0],q[1])+h,q[1]);
   const pts=[]; for (let i=0;i<=20;i++){ const k=d*i/20; pts.push(lift([P.b[0]+Math.sin(a)*k,P.b[1]-Math.cos(a)*k],0.06)); }
-  P.line.geometry.setFromPoints(pts); P.line.computeLineDistances();
-  P.onLine=false;
+  setLinePts(P.line,pts); P.line.computeLineDistances();
+  const prevOn=!!P.onLine; P.onLine=false;
   if (S.mode==='club'){
     const sim=simulate(puttIdealU()*putMax(),a); P.onLine=!!sim.holed;
-    P.path.material.color.setHex(P.onLine?0xFFE484:0x8fe3ff);
-    P.path.geometry.setFromPoints(sim.path.slice(0,Math.ceil(sim.path.length*0.62)).map(q=>lift(q,0.07)));
+    P.path.material.color.setHex(P.onLine?0xFFE88A:0x8fe3ff);
+    const keep=P.onLine?sim.path:sim.path.slice(0,Math.max(2,Math.ceil(sim.path.length*0.78)));
+    setLinePts(P.path,keep.map(q=>lift(q,0.07)));
+    if (!quiet&&!prevOn&&P.onLine&&!S.demo&&S.phase==='putt') Sound.play('lock');
   }
+  if (P.cupRim){ P.cupRim.material.color.setHex(P.onLine?0xFFE88A:0xC5A25D); P.cupRim.scale.setScalar(P.onLine?1.12:1); }
+  $('#swingb').classList.toggle('on-line',P.onLine);
+  $('#aimoff').classList.toggle('on-line',P.onLine);
   P.path.visible=S.mode==='club'; invalidate();
 }
 function puttLabels(){
@@ -611,7 +617,7 @@ function startPutting(){
   if (ready){ S.putt=puttCache.P; S.putt.b=rel; S.putt.off=0; } else { S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); }
   puttCache=null; if (!S.unveiled) S.unveiled=true;
   S.msg=t('onGreen',{d:(putDist()*YD).toFixed(1)}); const P=S.putt;
-  P.ball.position.set(P.b[0],P.y(...P.b)+PUTT_BALL_R,P.b[1]); if (P.rim){ P.rim.position.set(P.b[0],P.y(...P.b)+0.02,P.b[1]); P.rim.visible=true; } if (P.shadow){ P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]); P.shadow.visible=true; } puttAim(); hud(); resize(); Sound.play('slide');
+  P.ball.position.set(P.b[0],P.y(...P.b)+PUTT_BALL_R,P.b[1]); if (P.rim){ P.rim.position.set(P.b[0],P.y(...P.b)+0.02,P.b[1]); P.rim.visible=true; } if (P.shadow){ P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]); P.shadow.visible=true; } puttAim(true); hud(); resize(); Sound.play('slide');
   const k0=cam.dist*1.7; tween(700,k=>{ cam.dist=lerp(k0,goal.dist,ease(k)); });
 }
 async function putt(u){
@@ -685,7 +691,7 @@ function fit(points,target,az,el,rect){
   let lo=2, hi=700; for (let i=0;i<30;i++){ const m=(lo+hi)/2, [a,b,c,e]=measure(m); (c-a>rect.w||e-b>rect.h)?lo=m:hi=m; }
   const [a,b,c,e]=measure(hi); return { dist:hi, ox:(a+c)/2-(rect.x+rect.w/2), oy:(b+e)/2-(rect.y+rect.h/2) };
 }
-function safeRect(){ const g=$('#gap').getBoundingClientRect(); const tall=vh>vw&&vw<600; const lift=tall&&vh>=640?32:0; const s=S?.demo?52:vh<600?20:lift?10:22;
+function safeRect(){ const g=$('#gap').getBoundingClientRect(); const tall=vh>vw&&vw<600; const lift=tall&&vh>=640&&!S?.putt?32:0; const s=S?.demo?52:vh<600?20:lift?10:22;
   // v12: on short phones the player tray shrinks the gap, so the open diorama is fitted into the chip band as well
   // and uses the full gap height. The feed demo already fills this space; takeover should not shrink the diorama.
   if (tall && vh<640 && S && !S.demo && !S.putt) {
