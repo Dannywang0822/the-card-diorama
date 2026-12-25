@@ -167,4 +167,4 @@ Last updated: 2026-12-25 22:05 UTC+8
 - `taptap-play quality`: local software-render rehearsal still flags startup timings (`coldMs`, `warmMs`, `gapMs`, `inputMs`, heartbeat) as review-send-back items; does not block publishing. Review #3152 approved.
 - Publish: `publish --no-wish`. Snapshot `36356955e06d1f6b78c8` check passed. `recommend apply --snapshot 36356955e06d1f6b78c8` queued update review **#3152**, approved 2026-12-25 21:59:58 UTC+8: 评审建议通过，自动放行. `status --json`: live `36356955e06d1f6b78c8`, channel `g`, recommended true, no wish field. `/g/` and `/p/` both reference `u-wybuez4vmr/36356955e06d1f6b78c8`.
 - Archive: `versions/v13-20261225-2155/`.
-- GitHub: recorded in the follow-up docs commit after tag `v13`.
+- GitHub: commit `f59a345` on `main`, tag `v13`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v13.

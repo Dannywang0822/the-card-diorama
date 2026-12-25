@@ -218,3 +218,4 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - The 20:21 `the-card-2` run was interrupted. It left WIP putting-tray changes uncommitted and did not remove the hood. `qa/v13/inspect.log` shows the Playwright page/browser closed at 21:11 UTC+8.
 - v13 removes `makeHood` and hood animation/callout, updates howto copy and the first-achievement display name, and replaces the cover with the open Sawgrass #17 diorama. Title unchanged. 10 courses / 180 holes and 10 achievements kept.
 - Published snapshot `36356955e06d1f6b78c8`, `--no-wish`. Update review #3152 approved 21:59:58 UTC+8. Live on `/g/`.
+- GitHub: commit `f59a345` on `main`, tag `v13`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v13.
