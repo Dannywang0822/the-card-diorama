@@ -18,9 +18,9 @@ export async function runDemo(openHole){
   // Stage.wait runs on the render clock: it freezes while the host pauses the game.
   const next=()=>{ if (!live()) return; index++; runDemo(openHole); };
   Stage.wait(21000).then(next);                       // hard limit, below demo.maxMs
-  await Stage.wait(150); if (!live()) return;
-  await Stage.sway(600); if (!live()) return;
-  await Stage.meterTo(0.5,400); if (!live()) return;
+  // v11: no idle beat. Aim sway and the tempo needle start on the first frames, and the swing follows within ~0.4 s,
+  // so a feed scroller sees the model move inside the first second and the Fog-Hood unveil inside about three.
+  await Promise.all([Stage.sway(380), Stage.meterTo(0.5,340)]); if (!live()) return;
   touch('#swingb'); await Stage.strike(0.5); if (!live()) return;
   await Stage.wait(150); if (!live()) return;
   if (Stage.debug.state.phase==='swing') Stage.demoGreen(5.5);   // cut to the green

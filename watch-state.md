@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 14:50 UTC+8
+Last updated: 2026-12-25 16:55 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,7 +11,8 @@ Last updated: 2026-12-25 14:50 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
+- Current live version: **v11** — snapshot `0eb8ec02feed70ca120e` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 ~16:49 UTC+8 on `/p/`; update review #2999 approved 2026-12-25 16:53:52 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v10 `893d3fbe1ef24cf7ade9`, approved 14:48 UTC+8.
+- Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
@@ -121,3 +122,15 @@ Last updated: 2026-12-25 14:50 UTC+8
 - Decision: iterated to v10 because retention is weak. v10 is now live on `/g/`. Next check: whether avg play time, likes, and returning players move.
 - Archive: `versions/v10-20261225-1441/`.
 - GitHub: commit `76950df` on `main`, tag `v10`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v10.
+
+## v11 (2026-12-25 16:49 UTC+8) — approved & live on /g/ (2026-12-25 16:53 UTC+8)
+- Snapshot `0eb8ec02feed70ca120e` (23 files, 1.3 MiB, check passed, **NO wish linked**). Published with `--no-wish`.
+- `/p/` received v11 first; `/g/` still served v10 until review. `recommend apply --snapshot 0eb8ec02feed70ca120e` queued update review **#2999**. **Approved** 2026-12-25 16:53:52 UTC+8: 评审建议通过，自动放行.
+- `status --json`: live `0eb8ec02feed70ca120e`, channel `g`, application #2999 approved, recommended true, no wish field.
+- Change: feed demo starts aim sway and meter motion immediately, swings within ~0.4 s, and lifts the Fog-Hood earlier in the demo flight. Takeover still starts a fresh Daily 3-Hole World Tour on the watched hole.
+- QA: audit 462 states / 5,432 controls, all counters 0; v5-verify ok; v9-verify ok; v10-tour takeover 巡回 1/3. v11-verify: unveil flag 0.57–0.86 s after ready, putting cut ~3.5–3.7 s, play area already changed at 250 ms. Visual frames: hood open by 0.7 s.
+- 7-day stats (monitoring 2026-12-25 16:15 UTC+8, before v11): impressions 67 · takeovers 9 · players 9 · viewers 25 · back 0 · playSec 291 (~32.3 s/play) · likes 0 · comments 0.
+- 1-day stats: impressions 2 · plays 1 · players 1 · playSec 8 · likes 0 · comments 0. No player comments.
+- Decision: iterated to v11 for a faster feed hook. v11 is live on `/g/`. Next check: whether avg play time and likes move.
+- Archive: `versions/v11-20261225-1647/`.
+

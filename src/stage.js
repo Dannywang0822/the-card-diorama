@@ -235,7 +235,7 @@ export function close(){ clearSession(); running=false; }
 /** host pause: draw the current frame, then stop the clock */
 export function setPaused(v){ paused=v; if (v){ drawNow(); running=false; } else if (S){ invalidate(2); start(); } }
 /* demo hands: move the aim like a player weighing the shot, then walk the tempo bar onto a mark */
-export function sway(ms){ const a0=S.aim; return tween(ms,k=>{ S.aim=a0+Math.sin(k*Math.PI*2)*7*RAD*(1-k*0.3); updateAim(); }); }
+export function sway(ms){ const a0=S.aim; return tween(ms,k=>{ S.aim=a0+Math.sin(k*Math.PI*2)*12*RAD*(1-k*0.25); updateAim(); }); }
 export function meterTo(u,ms){ S.hold=true; const from=needle; return tween(ms,k=>{ needle=lerp(from,u,ease(k)); $('#needle').style.left=(needle*100).toFixed(1)+'%'; }); }
 export function demoGreen(m){ const p=pin(); S.ball=[p[0]+m*0.35,p[1]+m*0.94]; S.lieNow='green'; S.strokes=Math.max(1,S.hole.par-2); S.unveiled=true; if (S.tracer) S.tracer.visible=false; ball.visible=true; busy=false; startPutting(); }
 export function labels(){
@@ -337,7 +337,7 @@ async function swing(u){
   S.tracer=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),96,0.06,6),new THREE.MeshBasicMaterial({color:0xFFE7A3})); S.tracer.geometry.setDrawRange(0,0); scene.add(S.tracer);
   const total=S.tracer.geometry.index.count;
   const g0={t:goal.t.clone(),dist:goal.dist};
-  await tween(lipped?500:S.demo?2600:1900,k=>{ const f=Math.sin(Math.PI*Math.min(1,k*0.92))*(S.demo?1:0.6); goal.t.copy(g0.t).lerp(ball.position,0.34*f); goal.dist=g0.dist*(1-0.14*f);  const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); S.tracer.geometry.setDrawRange(0,Math.floor(total*k/30)*30); if (k>0.34) unveil(); });
+  await tween(lipped?500:S.demo?2600:1900,k=>{ const f=Math.sin(Math.PI*Math.min(1,k*0.92))*(S.demo?1:0.6); goal.t.copy(g0.t).lerp(ball.position,0.34*f); goal.dist=g0.dist*(1-0.14*f);  const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); S.tracer.geometry.setDrawRange(0,Math.floor(total*k/30)*30); if (k>(S.demo?0.16:0.34)) unveil(); });
   if (S!==mine) return;
   goal.t.copy(g0.t); goal.dist=g0.dist;
   // ground game
@@ -602,7 +602,7 @@ function loop(now){
     let moving=tweens.length>0||particles.length>0;
     for (let i=tweens.length-1;i>=0;i--){ const w=tweens[i]; w.t+=raw*1000; const k=Math.min(1,w.t/w.dur); w.fn(k); if (k>=1){ tweens.splice(i,1); w.res(); } }
     for (let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.t+=dt; const a=p.pts.geometry.attributes.position; for (let j=0;j<p.v.length;j++){ const v=p.v[j]; v[1]-=6*dt; a.setXYZ(j,a.getX(j)+v[0]*dt,Math.max(p.floor,a.getY(j)+v[1]*dt),a.getZ(j)+v[2]*dt); } a.needsUpdate=true; p.pts.material.opacity=Math.max(0,1-p.t/1.1); if (p.t>1.1){ disposeTree(p.pts); particles.splice(i,1); } }
-    if (S.demo&&!S.putt&&S.phase!=='done'){ if (S.az0===undefined) S.az0=goal.az; goal.az=S.az0+Math.sin(now/1000*1.5)*0.065; } else if (S.az0!==undefined){ goal.az=S.az0; S.az0=undefined; }
+    if (S.demo&&!S.putt&&S.phase!=='done'){ if (S.az0===undefined) S.az0=goal.az; goal.az=S.az0+Math.sin(now/1000*2.1+0.9)*0.15; } else if (S.az0!==undefined){ goal.az=S.az0; S.az0=undefined; }
     const k=1-Math.exp(-dt*7); for (const key of ['az','el','dist','ox','oy']){ const d=goal[key]-cam[key]; if (Math.abs(d)>0.002){ cam[key]+=d*k; moving=true; } else cam[key]=goal[key]; }
     if (cam.t.distanceToSquared(goal.t)>1e-5){ cam.t.lerp(goal.t,k); moving=true; }
     // idle animation (flag, wind dust, slope beads) runs at a modest rate

@@ -1,0 +1,151 @@
+{
+  "viewports": {
+    "320x568-zh": {
+      "swingMs": 274,
+      "unveilFlagMs": 569,
+      "puttMs": 3519,
+      "aimAtReady": 0.174,
+      "needleAtReady": "1.3%",
+      "aimEarly": [
+        0.174,
+        -0.141,
+        -0.162,
+        0
+      ],
+      "needleEarly": [
+        "1.3%",
+        "45.9%",
+        "47.7%",
+        "50%"
+      ],
+      "playAreaChangePct": {
+        "250": 1.01,
+        "500": 1.37,
+        "800": 2.14,
+        "1000": 2.38,
+        "1600": 2.61,
+        "2200": 2.54,
+        "3000": 1.88,
+        "4200": 8.72
+      },
+      "holesSeen": [
+        "tpc-sawgrass:17"
+      ],
+      "demoStill": true
+    },
+    "375x667-en": {
+      "swingMs": 345,
+      "unveilFlagMs": 767,
+      "puttMs": 3692,
+      "aimAtReady": 0.017,
+      "needleAtReady": "30.8%",
+      "aimEarly": [
+        0.017,
+        -0.033,
+        -0.162,
+        -0.142,
+        0
+      ],
+      "needleEarly": [
+        "30.8%",
+        "36.4%",
+        "49.7%",
+        "49.9%",
+        "50%"
+      ],
+      "playAreaChangePct": {
+        "250": 2.98,
+        "500": 4.69,
+        "800": 5.42,
+        "1000": 5.95,
+        "1600": 6.12,
+        "2200": 6.19,
+        "3000": 5.02,
+        "4200": 13.82
+      },
+      "holesSeen": [
+        "tpc-sawgrass:17"
+      ],
+      "demoStill": true
+    },
+    "390x844-zh": {
+      "swingMs": 452,
+      "unveilFlagMs": 855,
+      "puttMs": 3721,
+      "aimAtReady": 0.017,
+      "needleAtReady": "30.8%",
+      "aimEarly": [
+        0.017,
+        -0.079,
+        -0.142,
+        -0.075,
+        0
+      ],
+      "needleEarly": [
+        "30.8%",
+        "40.7%",
+        "49.9%",
+        "50%"
+      ],
+      "playAreaChangePct": {
+        "250": 4.28,
+        "500": 5.77,
+        "800": 8.23,
+        "1000": 9.39,
+        "1600": 9.85,
+        "2200": 9.75,
+        "3000": 8.57,
+        "4200": 15.91
+      },
+      "holesSeen": [
+        "tpc-sawgrass:17"
+      ],
+      "demoStill": true
+    }
+  },
+  "takeover": {
+    "before": {
+      "demo": true,
+      "key": "tpc-sawgrass:17"
+    },
+    "after": {
+      "demo": false,
+      "key": "tpc-sawgrass:17",
+      "phase": "swing",
+      "strokes": 0,
+      "sub": "第 17 洞 · Par 3 · 128 码 · 俱乐部 · 巡回 1/3",
+      "status": "第 1 杆 · 距洞 138 码 · 发球台 · 轮到你了"
+    }
+  },
+  "laterHoles": [
+    {
+      "key": "tpc-sawgrass:17",
+      "start": 0,
+      "unveil": 838,
+      "putt": 3649,
+      "flight": 445
+    },
+    {
+      "key": "pebble-beach:7",
+      "start": 11170,
+      "unveil": 12322,
+      "putt": 15881,
+      "flight": 11875
+    },
+    {
+      "key": "st-andrews-old-course:17",
+      "start": 23682,
+      "unveil": 24809,
+      "putt": 28496,
+      "flight": 24387
+    },
+    {
+      "key": "hirono-golf-club:15",
+      "start": 36311,
+      "unveil": 37408,
+      "putt": 41045,
+      "flight": 36972
+    }
+  ],
+  "errors": []
+}
