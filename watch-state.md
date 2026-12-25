@@ -11,8 +11,8 @@ Last updated: 2026-12-25 08:30 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current version: **v7** — snapshot `038b348e865c3b448ac9` published 2026-12-25 08:20 UTC+8 to community `/p/` (check passed, rules [], 3d, 23 files, 1,371,286 bytes, no wish). Recommendation update review #2819 submitted 08:21 (reviewing as of 08:26).
-- Recommended `/g/` version until #2819 is approved: v6 `d10767420cb0dc15be99`.
+- Current live version: **v7** — snapshot `038b348e865c3b448ac9` (check passed, rules [], 3d, 23 files, 1,371,286 bytes, no wish); published 2026-12-25 08:20, recommendation update review #2819 approved 08:26 UTC+8 (评审建议通过，自动放行).
+- v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `b53ff297cee100c7bf49` (v5, review #2780 changes_requested on `trial.startup.gapMs`), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
 - Recommendation status: **approved** on v3 snapshot `2867a74993c7fdcf3499` (2026-12-24 19:01 UTC+8): "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推"; `recommended: true`. (v2 was rejected: `"ai": false`.)

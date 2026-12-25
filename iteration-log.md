@@ -119,3 +119,4 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - perf.mjs (4x CPU, SwiftShader, 2 runs, v6 -> v7): hole idle raf 28.8/32.8 -> 49/47.7 fps (idle renders 12.5/14 -> 4.2 fps); flight 14.4/17.2 -> 16.4/14; putting renders 15 -> 6 fps; ready 679/1346 -> 766/734 ms; initial bytes 810,161 -> 872,522.
 - quality rehearsal (v7 runs): coldMs 1926-2152 (limit 1000), inputMs 368-386 (limit 200) still flagged, same as v6 (2003-2041, 368-402); warmMs 93-94 in run 2 (392/206 in run 1); gapMs 154-213. Server check passed.
 - stats before publish (7d): 66 impressions, 8 players, 283 s play, 0 comments.
+- 08:26 UTC+8: review #2819 approved; /g/ now serves v7. GitHub release v7 (commit 7008f99).
