@@ -120,4 +120,4 @@ Last updated: 2026-12-25 14:42 UTC+8
 - 1-day stats: impressions 2 · plays 1 · players 1 · playSec 8 · likes 0 · comments 0. No player comments.
 - Decision: iterated to v10 because retention is weak. Next check: whether v10 reaches `/g/`, and whether avg play time and returning players move.
 - Archive: `versions/v10-20261225-1441/`.
-- GitHub: pending commit/tag/release at the time of this note.
+- GitHub: commit `76950df` on `main`, tag `v10`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v10.
