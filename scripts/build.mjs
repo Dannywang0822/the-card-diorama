@@ -1,9 +1,7 @@
 // One template, two targets: the standalone page at the repo root and the sandboxed TapTap Play bundle.
-// v6: course files ship gzip-packed as data/courses/<slug>.bin (DecompressionStream 'gzip' in the browser) to keep the
-// package small; the readable JSON sources live in data/src/ and both targets are generated from them here.
+// v7: course files ship as plain JSON data/courses/<slug>.json, generated for both targets from the sources in data/src/.
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
-import { gzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
@@ -12,11 +10,11 @@ const only=process.argv.includes('--taptap')?'taptap':process.argv.includes('--w
 const fill=(t,map)=>Object.entries(map).reduce((s,[k,v])=>s.replace('<!--'+k+'-->',()=>v),t);
 const SRC=join(root,'data/src');
 
-// packed course files (deterministic gzip) + the index, written identically to root data/ and taptap-play/data/
+// course files (minified plain JSON: no DecompressionStream, no inflate on the phone) + the index, for both targets
 function packData(out){
   rmSync(join(out,'data/courses'),{recursive:true,force:true}); mkdirSync(join(out,'data/courses'),{recursive:true});
   for (const f of readdirSync(join(SRC,'courses')).filter(f=>f.endsWith('.json')))
-    writeFileSync(join(out,'data/courses',f.replace(/\.json$/,'.bin')), gzipSync(readFileSync(join(SRC,'courses',f)),{level:9}));
+    writeFileSync(join(out,'data/courses',f), JSON.stringify(JSON.parse(readFileSync(join(SRC,'courses',f),'utf8'))));
   cpSync(join(SRC,'courses_index.json'),join(out,'data/courses_index.json'));
 }
 
@@ -26,7 +24,7 @@ async function target(taptap){
     define:{ __TAPTAP__:String(taptap) }, loader:{'.json':'json'}, outfile:join(out,'app.bundle.js'), legalComments:'none',
     alias:{ '@courses':SRC } });
   const html=fill(tpl,{
-    SDK: (taptap?'<link rel="preload" href="data/courses/tpc-sawgrass.bin" as="fetch" crossorigin>\n<script>window.__taptap=1</script>\n':'')+'<script>\n'+readFileSync(join(root,'src/bridge.js'),'utf8')+'</script>'+(taptap?'\n<script src="xd-play.js"></script>':''),
+    SDK: (taptap?'<link rel="preload" href="data/courses/tpc-sawgrass.json" as="fetch" crossorigin>\n<script>window.__taptap=1</script>\n':'')+'<script>\n'+readFileSync(join(root,'src/bridge.js'),'utf8')+'</script>'+(taptap?'\n<script src="xd-play.js"></script>':''),
     // the sandbox blocks navigation and downloads, so the bundle carries credits as plain text only
     SAVEPNG: taptap?'<p class="muted" data-t="png_hint"></p>':'<a class="btn wide" id="png-save" download="unveil-18-scorecard.png" data-t="png_save"></a>',
     SOURCES: taptap?'':'<p><a href="https://www.golfcore.org/" target="_blank" rel="noopener noreferrer">GolfCore</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></p>',

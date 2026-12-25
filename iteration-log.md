@@ -106,3 +106,16 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - Snapshot `d10767420cb0dc15be99` (71 files, 1,860,845 bytes, initial transfer ~275 KB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
   - Public community URL: `https://play.taptap.com/p/t2drry-unveil-18`; update review #2780 replaced and **queued (position 1)** for `https://play.taptap.com/g/t2drry-unveil-18`.
   - Archive saved at `versions/v6-20261225-0507/`.
+
+
+## v7 (2026-12-25 08:20 UTC+8) — 10 courses / 180 holes, long-putt fix, health check
+- Snapshot `038b348e865c3b448ac9` (check passed, render 3d, rules [], no wish). `/p/t2drry-unveil-18` = v7; `/g/` stays v6 until review #2819 (queued 08:21, reviewing 08:26) is approved.
+- Request: system errors, lag, keep 10 courses / 180 holes, 200-yard putts.
+- Kept: augusta-national-gc, cape-kidnappers-golf-course, cypress-point, hirono-golf-club, pebble-beach, royal-county-down-golf-course, royal-melbourne-golf-club, st-andrews-old-course, the-clearwater-bay-golf-country-club, tpc-sawgrass. All 18/18 OSM. Other courses remain in git history and versions/v6-20261225-0507/.
+- Long putts, cause 1: neighbouring holes' OSM greens counted as this hole's green (168/180 holes; v6 up to 690 yd). Cause 2: putting scene pre-built at the tee was reused, ball stayed at tee. v6 repro Augusta #15: 506.3 m. Fix in src/rules.js, stage.js, terrain.js. qa/v7/putt-audit: max 43.7 yd (grid), 21 yd over 469 played shots, 0 off-green, 0 errors.
+- Load error: v6 shows "沙盘载入失败" on WebViews without DecompressionStream (qa/v7/repro-v6-nodecompress.mjs); v7 ships plain JSON.
+- Package: 71 files / 1,860,845 B -> 23 files / 1,371,286 B; course data 58 files / 969,834 B -> 10 files / 555,487 B.
+- QA: audit 462 states / 5,371 controls, all counters 0; smoke3 errors [] external []; platform.mjs errors []; v5-verify ok; edge.mjs passed.
+- perf.mjs (4x CPU, SwiftShader, 2 runs, v6 -> v7): hole idle raf 28.8/32.8 -> 49/47.7 fps (idle renders 12.5/14 -> 4.2 fps); flight 14.4/17.2 -> 16.4/14; putting renders 15 -> 6 fps; ready 679/1346 -> 766/734 ms; initial bytes 810,161 -> 872,522.
+- quality rehearsal (v7 runs): coldMs 1926-2152 (limit 1000), inputMs 368-386 (limit 200) still flagged, same as v6 (2003-2041, 368-402); warmMs 93-94 in run 2 (392/206 in run 1); gapMs 154-213. Server check passed.
+- stats before publish (7d): 66 impressions, 8 players, 283 s play, 0 comments.

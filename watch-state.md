@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 05:08 UTC+8
+Last updated: 2026-12-25 08:30 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,8 +11,8 @@ Last updated: 2026-12-25 05:08 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v6** (`d10767420cb0dc15be99` on `/p/`, update review #2780 re-submitted & queued pos 1 for `/g/`, v4 `8466f6a86fa84c2861af` serving `/g/` until approved)
-- Current live snapshot: `d10767420cb0dc15be99` (v6, `check: "passed"`, `render: "3d"`, `rules: []`, 1.8 MiB / 71 files, initial transfer ~275 KB, published 2026-12-25 05:06 UTC+8)
+- Current version: **v7** — snapshot `038b348e865c3b448ac9` published 2026-12-25 08:20 UTC+8 to community `/p/` (check passed, rules [], 3d, 23 files, 1,371,286 bytes, no wish). Recommendation update review #2819 submitted 08:21 (reviewing as of 08:26).
+- Recommended `/g/` version until #2819 is approved: v6 `d10767420cb0dc15be99`.
 - Previous live snapshots: `b53ff297cee100c7bf49` (v5, review #2780 changes_requested on `trial.startup.gapMs`), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
 - Recommendation status: **approved** on v3 snapshot `2867a74993c7fdcf3499` (2026-12-24 19:01 UTC+8): "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推"; `recommended: true`. (v2 was rejected: `"ai": false`.)
@@ -84,7 +84,7 @@ Last updated: 2026-12-25 05:08 UTC+8
 - **TapTap stats (as of 2026-12-25 00:20 UTC+8)**: impressions 65 · viewers 24 · players 8 · playSec 283 (~35.4s avg/play) · rounds 0 · likes 0 · comments 0.
 - **v6 Backlog**: (1) Add optional locales (`zh-TW`, `ja`, `ko`) to clear the `i18n.suggested` warning and widen TapTap Play reach; (2) Monitor v5 retention & leaderboard entries once #2780 goes live on `/g/`; (3) Further optimize cold-start / first-paint & 3D diorama lighting/shadow contrast on mobile.
 
-## v6 (2026-12-25 05:07 UTC+8) — published on /p/, update review #2780 re-submitted & queued (pos 1) for /g/
+## v6 (2026-12-25 05:07 UTC+8) — approved & live on /g/ (2026-12-25 05:18 UTC+8)
 - Snapshot `d10767420cb0dc15be99` (71 files, 1.8 MiB / 1,860,845 bytes, initial transfer ~275 KB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
 - **Fixes for review #2780 `changes_requested`**:
   1. **`trial.startup.gapMs` (blocker, was 526/506 ms on Seoul GPU; limit 250 ms)**: Pre-warmed WebGL2 context before bundle load, removed throwaway probe context, split `Stage.open` / `buildScene` / texture uploads (`initTexture`) / shader compilation (`compileAsync`) / putting scene pre-build across macrotasks, and deferred `Sound.unlock()` off the first-touch / takeover critical path. Local SwiftShader rehearsal `gapMs` dropped from 321/276 ms to **144–207 ms** (pass) and `heartbeat.gap` dropped from 4.0 s to **pass** (500 ms heartbeat timer).
@@ -93,3 +93,9 @@ Last updated: 2026-12-25 05:08 UTC+8
 - **Localization**: Added optional TapTap Play locales `zh-TW`, `ja`, and `ko` alongside `zh-CN` and `en`.
 - **TapTap stats (as of 2026-12-25 04:20 UTC+8)**: 7-day views 66 · plays 8 · players 8 · play time 5 min (~37.5 s avg/play) · likes 0 · comments 0.
 - **v7 Backlog**: (1) Verify review #2780 approval of v6 on `/g/`; (2) Monitor retention, avg play time, and leaderboard entries once v6 is live on `/g/`; (3) Further polish diorama shadow/lighting contrast and add remaining optional locales if helpful.
+
+## Monitoring Check (2026-12-25 06:15 UTC+8)
+- TapTap Play `status --json`: live on `https://play.taptap.com/g/t2drry-unveil-18`, snapshot `d10767420cb0dc15be99` (v6), `recommended: true`, **NO wish linked**.
+- Update review #2780: **approved** at 2026-12-25 05:18:16 UTC+8 (`评审建议通过，自动放行`).
+- 7-day stats: 66 views · 8 plays · 8 players · 5 min played · 0 likes · 0 comments.
+- Decision: **Skipped iteration** — v6 was published 69 min ago (< 75 min threshold) and went live on `/g/` 57 min ago with no review rejection and no bug reports. Next run (~08:15 UTC+8) will evaluate fresh `/g/` v6 metrics and proceed with v7 polish if needed.

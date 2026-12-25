@@ -17,3 +17,12 @@ screenshots/v4/
 qa/v4/
 screenshots/v6/
 qa/v6/
+qa/v7/audit-shots/
+qa/v7/*.png
+qa/v7/.*.mjs
+qa/v7/quality/report.html
+qa/v7/quality/shots/
+qa/v7/quality*/report.html
+qa/v7/quality*/shots/
+!qa/v7/audit.log
+!qa/v7/putt-audit.log

@@ -1,22 +1,20 @@
-// Course index is inlined; hole geometry is lazy-loaded per course from gzip-packed ./data/courses/<slug>.bin (v6).
+// Course index is inlined; hole geometry is lazy-loaded per course from ./data/courses/<slug>.json (v7: plain JSON, no DecompressionStream needed).
 import INDEX from '@courses/courses_index.json';
 export const COURSES=INDEX.courses;
 export const BY=Object.fromEntries(COURSES.map(c=>[c.slug,c]));
 export const META=INDEX.meta;
 const cache=new Map(), pending=new Map();
-async function unpack(res){
-  if (typeof DecompressionStream==='function'){ try{ return JSON.parse(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).text()); }catch{} }
-  // very old webviews: inflate with the platform's gzip decoder on a Blob stream is unavailable -> fall back to plain JSON text
-  return JSON.parse(await res.text());
+async function fetchJson(slug){
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),15000);
+  try{ const r=await fetch('./data/courses/'+slug+'.json',{signal:ctl.signal}); if (!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+  finally{ clearTimeout(timer); }
 }
 export async function loadCourse(slug){
   if (cache.has(slug)) return cache.get(slug);
   if (pending.has(slug)) return pending.get(slug);
   const p=(async()=>{
-    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),15000);
-    try{ const r=await fetch('./data/courses/'+slug+'.bin',{signal:ctl.signal}); if (!r.ok) throw new Error('HTTP '+r.status); const j=await unpack(r); cache.set(slug,j);
-      if (cache.size>12) for (const k of cache.keys()){ if (k!==slug){ cache.delete(k); break; } } return j; }
-    finally{ clearTimeout(timer); pending.delete(slug); }
+    try{ const j=await fetchJson(slug).catch(()=>fetchJson(slug)); cache.set(slug,j); return j; }   // one quiet retry on a flaky phone network
+    finally{ pending.delete(slug); }
   })();
   pending.set(slug,p); return p;
 }
@@ -62,8 +60,19 @@ export function makeHole(slug,data,n){
   // DEM profile (metres relative to the tee) and green-area gradient rotated into the hole frame (+x right, +z toward tee)
   let elev={mid:0,green:0,gx:0,gz:0,has:false};
   if (rec.elev){ const e=rec.elev; const g=rot([(e[3]-e[2])/90,(e[4]-e[2])/90]); elev={mid:e[1]-e[0],green:e[2]-e[0],gx:g[0],gz:-g[1],has:true,abs:e[0]}; }
+  markGreen(features,loc(b));
   const url=c.url+(c.url.includes('?')?'&':'?')+'hole='+n;
   return { key:slug+':'+n, slug, n, par:rec.par, yards:rec.yards, si:rec.si, q:rec.q, lat:c.lat, lng:c.lng, tz:c.tz, url, theme:c.theme,
     osm:{ yards:Math.round(lenOf(line0)/0.9144) }, bearing, halfW:W, halfL:H, line:line0.map(loc), features, sea:rec.sea||null, elev };
+}
+/** v7: tag the green that belongs to this hole (contains the pin, else the closest within 20 m; else add one at the pin) */
+function markGreen(features,pin){
+  const greens=features.filter(f=>f.k==='green'&&!f.open);
+  const inside=f=>{ let on=false; for (const r of f.r) for (let i=0,j=r.length-1;i<r.length;j=i++){ const [xi,zi]=r[i],[xj,zj]=r[j]; if ((zi>pin[1])!==(zj>pin[1])&&pin[0]<(xj-xi)*(pin[1]-zi)/(zj-zi)+xi) on=!on; } return on; };
+  const edge=f=>Math.min(...f.r.flatMap(r=>r.map((p,i)=>segd(pin,p,r[(i+1)%r.length]))));
+  let own=greens.filter(inside);
+  if (!own.length){ const near=greens.map(f=>[edge(f),f]).sort((a,b)=>a[0]-b[0])[0]; if (near&&near[0]<20) own=[near[1]]; }
+  if (own.length) for (const f of own) f.main=1;
+  else features.push({k:'green',main:1,r:[Array.from({length:20},(_,i)=>[pin[0]+Math.cos(i/20*6.283)*11,pin[1]+Math.sin(i/20*6.283)*11])]});
 }
 export function haversineKm(a,b){ const R=6371.0088,rad=Math.PI/180,dLat=(b.lat-a.lat)*rad,dLng=(b.lng-a.lng)*rad; const x=Math.sin(dLat/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dLng/2)**2; return 2*R*Math.asin(Math.min(1,Math.sqrt(x))); }

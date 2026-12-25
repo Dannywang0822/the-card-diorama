@@ -1,597 +1,670 @@
 {
- "generated_at": "2026-12-24T16:29:24+08:00",
- "pruned_at": "2026-12-24T17:55:00+08:00",
- "total": {
-  "courses": 58,
-  "holes": 1044,
-  "osm_full": 985,
-  "osm_partial": 59,
-  "metadata_guided": 0
+ "v7": {
+  "generated": "2026-12-25 UTC+8",
+  "courses": 10,
+  "holes": 180,
+  "osm_full": 180,
+  "osm_partial": 0,
+  "metadata_guided": 0,
+  "kept": [
+   "tpc-sawgrass",
+   "pebble-beach",
+   "augusta-national-gc",
+   "cypress-point",
+   "st-andrews-old-course",
+   "royal-county-down-golf-course",
+   "hirono-golf-club",
+   "the-clearwater-bay-golf-country-club",
+   "royal-melbourne-golf-club",
+   "cape-kidnappers-golf-course"
+  ],
+  "removed": [
+   "mission-hills-golf-club-haikou-blackstone",
+   "hainan-west-coast-golf-club",
+   "pinehurst-no-2",
+   "bethpage-black",
+   "the-carnoustie-championship-course",
+   "woojeong-hills-country-club",
+   "club-de-golf-valderrama",
+   "kawana-hotel-fuji-course",
+   "royal-troon-old",
+   "shinnecock-hills-golf-club",
+   "the-royal-st-georges-golf-club",
+   "royal-dornoch-championship",
+   "royal-lytham-and-st-annes-golf-club",
+   "royal-liverpool-gc",
+   "lahinch-gc-old-course",
+   "kingsbarns",
+   "oakmont-cc",
+   "merion-golf-club-east",
+   "pine-valley-golf-club-us",
+   "winged-foot-gc",
+   "whistling-straits-irish",
+   "pacific-dunes",
+   "bandon-dunes",
+   "tpc-scottsdale-stadium-course",
+   "torrey-pines-south-course",
+   "riviera-cc",
+   "harbour-town-gl",
+   "bay-hill-golf-club",
+   "quail-hollow-club",
+   "east-lake-gc",
+   "chambers-bay-gc",
+   "erin-hills",
+   "cabot-cliffs",
+   "barnbougle-dunes-golf-links",
+   "kingston-heath-golf-club",
+   "le-golf-national",
+   "marco-simone-golf-and-country-club",
+   "yas-links",
+   "jack-nicklaus-golf-club",
+   "naruo-golf-club",
+   "taiheiyou-kurabu-gotenba-koosu",
+   "inverness-club",
+   "sand-hills-golf-club",
+   "dunluce-links",
+   "turnberry",
+   "olympic-club",
+   "leopard-creek-club-golf",
+   "the-serapong"
+  ],
+  "removed_data_archive": "versions/v6-20261225-0507/"
  },
- "china_incl_hong_kong": {
-  "courses": 3,
-  "holes": 54,
-  "osm_full": 26,
-  "osm_partial": 28,
-  "metadata_guided": 0
- },
- "rest_of_world": {
-  "courses": 55,
-  "holes": 990,
-  "osm_full": 959,
-  "osm_partial": 31,
-  "metadata_guided": 0
- },
- "removed_for_missing_osm": {
-  "reason": "courses with any schematic (no OpenStreetMap) hole were removed from the shipped game; their data is kept in versions/v2-20261224-1659/",
-  "slugs": [
-   "ballybunion-golf-club",
-   "black-mountain-golf-course-th",
-   "cabo-del-sol",
-   "chongqing-poly-golf-club-phoenix",
-   "emirates-golf-club",
-   "genzon-golf-club",
-   "hong-kong-golf-club-new-course",
-   "jinsha-lake-golf-club",
-   "kasumigaseki-country-club",
-   "kiawah-island-golf-resort-the-ocean-course",
-   "lake-malaren-golf-club",
-   "lu-hui-tou-golf-course",
-   "mission-hills-golf-club-shenzhen-world-cup",
-   "muirfield",
-   "nine-bridges-cc",
-   "north-berwick",
-   "royal-birkdale-gc",
-   "shanqin-bay-golf-course",
-   "tomson-shanghai-pudong-golf-club",
-   "tpc-blue-monster",
-   "yalong-bay-golf-club"
+ "previous": {
+  "generated_at": "2026-12-24T16:29:24+08:00",
+  "pruned_at": "2026-12-24T17:55:00+08:00",
+  "total": {
+   "courses": 58,
+   "holes": 1044,
+   "osm_full": 985,
+   "osm_partial": 59,
+   "metadata_guided": 0
+  },
+  "china_incl_hong_kong": {
+   "courses": 3,
+   "holes": 54,
+   "osm_full": 26,
+   "osm_partial": 28,
+   "metadata_guided": 0
+  },
+  "rest_of_world": {
+   "courses": 55,
+   "holes": 990,
+   "osm_full": 959,
+   "osm_partial": 31,
+   "metadata_guided": 0
+  },
+  "removed_for_missing_osm": {
+   "reason": "courses with any schematic (no OpenStreetMap) hole were removed from the shipped game; their data is kept in versions/v2-20261224-1659/",
+   "slugs": [
+    "ballybunion-golf-club",
+    "black-mountain-golf-course-th",
+    "cabo-del-sol",
+    "chongqing-poly-golf-club-phoenix",
+    "emirates-golf-club",
+    "genzon-golf-club",
+    "hong-kong-golf-club-new-course",
+    "jinsha-lake-golf-club",
+    "kasumigaseki-country-club",
+    "kiawah-island-golf-resort-the-ocean-course",
+    "lake-malaren-golf-club",
+    "lu-hui-tou-golf-course",
+    "mission-hills-golf-club-shenzhen-world-cup",
+    "muirfield",
+    "nine-bridges-cc",
+    "north-berwick",
+    "royal-birkdale-gc",
+    "shanqin-bay-golf-course",
+    "tomson-shanghai-pudong-golf-club",
+    "tpc-blue-monster",
+    "yalong-bay-golf-club"
+   ]
+  },
+  "v2_fetch_courses_with_any_osm_hole": 70,
+  "v2_fetch_courses_fully_18_mapped": 58,
+  "v2_fetch_elevation_samples": 7990,
+  "v2_fetch_elevation_courses": 79,
+  "v2_fetch_elevation_sources": [
+   "open-meteo (Copernicus GLO-90)"
+  ],
+  "v2_fetch_holes_with_elevation": 1203,
+  "v2_fetch_wind_courses": 79,
+  "v2_fetch_wind_source": "Open-Meteo archive, daily values 2025-12-01..2026-11-30",
+  "v2_fetch_wiki_blurb_courses": 38,
+  "v2_fetch_architect_courses": 53,
+  "v2_fetch_opening_year_courses": 56,
+  "v2_fetch_skipped": [
+   [
+    "Royal Portrush",
+    "no confident match: Dunluce Links, Royal Porthcawl Golf Club, Royal Cinque Ports Golf Club"
+   ],
+   [
+    "Turnberry Ailsa",
+    "no confident match: Turnberry, Turnberry Isle Country Club, Turnberry Golf Course"
+   ],
+   [
+    "Olympic Club Lake Course",
+    "no confident match: The Olympic Club, Olympic Golf Club, Olympic Country Club"
+   ],
+   [
+    "New South Wales Golf Club La Perouse",
+    "no confident match: "
+   ],
+   [
+    "Leopard Creek",
+    "no confident match: Leopard Creek Club Golf, Leopard Rock, Leopardstown Golf Course"
+   ],
+   [
+    "Sentosa Golf Club Serapong",
+    "no confident match: The Serapong, Selesa Golf Course, The Tanjong"
+   ],
+   [
+    "Sheshan International Golf Club",
+    "no confident match: Meiyuan International Golf Club, Lushan International Golf Club, Sichuan International Golf Club"
+   ],
+   [
+    "Dunes at Shenzhou Peninsula",
+    "no confident match: Peninsula Golf Course, Peninsula Golf Club, Monterey Peninsula Country Club"
+   ],
+   [
+    "majlis-course",
+    "no complete 18-hole card"
+   ],
+   [
+    "the-fairmont-banff-springs-golf-course",
+    "no complete 18-hole card"
+   ],
+   [
+    "nan-shan-guo-ji-golf-club",
+    "no complete 18-hole card"
+   ]
+  ],
+  "v2_fetch_not_accessed": [
+   "GolfCore REST api.golfcore.org/v1 (key required)",
+   "golfdata / any paid or private API key",
+   "no key file was read"
+  ],
+  "v2_fetch_sources": [
+   "GolfCore public keyless MCP (mcp.golfcore.org) + verified course list",
+   "OpenStreetMap Overpass API",
+   "Open-Meteo elevation & archive",
+   "Wikidata / Wikipedia"
+  ],
+  "v2_fetch_per_course": [
+   {
+    "slug": "tpc-sawgrass",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "pebble-beach",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "hirono-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "st-andrews-old-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "chongqing-poly-golf-club-phoenix",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "jinsha-lake-golf-club",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "yalong-bay-golf-club",
+    "full": 0,
+    "partial": 1,
+    "guided": 17
+   },
+   {
+    "slug": "shanqin-bay-golf-course",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "lu-hui-tou-golf-course",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "mission-hills-golf-club-haikou-blackstone",
+    "full": 4,
+    "partial": 14,
+    "guided": 0
+   },
+   {
+    "slug": "hainan-west-coast-golf-club",
+    "full": 4,
+    "partial": 14,
+    "guided": 0
+   },
+   {
+    "slug": "pinehurst-no-2",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "augusta-national-gc",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "bethpage-black",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "cypress-point",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "the-carnoustie-championship-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "muirfield",
+    "full": 17,
+    "partial": 0,
+    "guided": 1
+   },
+   {
+    "slug": "royal-melbourne-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "kasumigaseki-country-club",
+    "full": 16,
+    "partial": 0,
+    "guided": 2
+   },
+   {
+    "slug": "woojeong-hills-country-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "nine-bridges-cc",
+    "full": 2,
+    "partial": 7,
+    "guided": 9
+   },
+   {
+    "slug": "club-de-golf-valderrama",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "mission-hills-golf-club-shenzhen-world-cup",
+    "full": 0,
+    "partial": 11,
+    "guided": 7
+   },
+   {
+    "slug": "tomson-shanghai-pudong-golf-club",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "hong-kong-golf-club-new-course",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "the-clearwater-bay-golf-country-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "genzon-golf-club",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "lake-malaren-golf-club",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "cabo-del-sol",
+    "full": 5,
+    "partial": 2,
+    "guided": 11
+   },
+   {
+    "slug": "emirates-golf-club",
+    "full": 14,
+    "partial": 3,
+    "guided": 1
+   },
+   {
+    "slug": "kawana-hotel-fuji-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "royal-troon-old",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "shinnecock-hills-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "the-royal-st-georges-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "royal-county-down-golf-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "royal-birkdale-gc",
+    "full": 16,
+    "partial": 0,
+    "guided": 2
+   },
+   {
+    "slug": "royal-dornoch-championship",
+    "full": 17,
+    "partial": 1,
+    "guided": 0
+   },
+   {
+    "slug": "north-berwick",
+    "full": 13,
+    "partial": 1,
+    "guided": 4
+   },
+   {
+    "slug": "royal-lytham-and-st-annes-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "royal-liverpool-gc",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "ballybunion-golf-club",
+    "full": 17,
+    "partial": 0,
+    "guided": 1
+   },
+   {
+    "slug": "lahinch-gc-old-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "kingsbarns",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "oakmont-cc",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "merion-golf-club-east",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "pine-valley-golf-club-us",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "winged-foot-gc",
+    "full": 17,
+    "partial": 1,
+    "guided": 0
+   },
+   {
+    "slug": "whistling-straits-irish",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "kiawah-island-golf-resort-the-ocean-course",
+    "full": 16,
+    "partial": 1,
+    "guided": 1
+   },
+   {
+    "slug": "pacific-dunes",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "bandon-dunes",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "tpc-scottsdale-stadium-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "torrey-pines-south-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "riviera-cc",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "harbour-town-gl",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "bay-hill-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "quail-hollow-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "east-lake-gc",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "chambers-bay-gc",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "erin-hills",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "cabot-cliffs",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "barnbougle-dunes-golf-links",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "cape-kidnappers-golf-course",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "kingston-heath-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "le-golf-national",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "marco-simone-golf-and-country-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "yas-links",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "black-mountain-golf-course-th",
+    "full": 0,
+    "partial": 0,
+    "guided": 18
+   },
+   {
+    "slug": "jack-nicklaus-golf-club",
+    "full": 4,
+    "partial": 14,
+    "guided": 0
+   },
+   {
+    "slug": "naruo-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "taiheiyou-kurabu-gotenba-koosu",
+    "full": 16,
+    "partial": 2,
+    "guided": 0
+   },
+   {
+    "slug": "tpc-blue-monster",
+    "full": 17,
+    "partial": 0,
+    "guided": 1
+   },
+   {
+    "slug": "inverness-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "sand-hills-golf-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "dunluce-links",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "turnberry",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "olympic-club",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   },
+   {
+    "slug": "leopard-creek-club-golf",
+    "full": 5,
+    "partial": 13,
+    "guided": 0
+   },
+   {
+    "slug": "the-serapong",
+    "full": 18,
+    "partial": 0,
+    "guided": 0
+   }
   ]
- },
- "v2_fetch_courses_with_any_osm_hole": 70,
- "v2_fetch_courses_fully_18_mapped": 58,
- "v2_fetch_elevation_samples": 7990,
- "v2_fetch_elevation_courses": 79,
- "v2_fetch_elevation_sources": [
-  "open-meteo (Copernicus GLO-90)"
- ],
- "v2_fetch_holes_with_elevation": 1203,
- "v2_fetch_wind_courses": 79,
- "v2_fetch_wind_source": "Open-Meteo archive, daily values 2025-12-01..2026-11-30",
- "v2_fetch_wiki_blurb_courses": 38,
- "v2_fetch_architect_courses": 53,
- "v2_fetch_opening_year_courses": 56,
- "v2_fetch_skipped": [
-  [
-   "Royal Portrush",
-   "no confident match: Dunluce Links, Royal Porthcawl Golf Club, Royal Cinque Ports Golf Club"
-  ],
-  [
-   "Turnberry Ailsa",
-   "no confident match: Turnberry, Turnberry Isle Country Club, Turnberry Golf Course"
-  ],
-  [
-   "Olympic Club Lake Course",
-   "no confident match: The Olympic Club, Olympic Golf Club, Olympic Country Club"
-  ],
-  [
-   "New South Wales Golf Club La Perouse",
-   "no confident match: "
-  ],
-  [
-   "Leopard Creek",
-   "no confident match: Leopard Creek Club Golf, Leopard Rock, Leopardstown Golf Course"
-  ],
-  [
-   "Sentosa Golf Club Serapong",
-   "no confident match: The Serapong, Selesa Golf Course, The Tanjong"
-  ],
-  [
-   "Sheshan International Golf Club",
-   "no confident match: Meiyuan International Golf Club, Lushan International Golf Club, Sichuan International Golf Club"
-  ],
-  [
-   "Dunes at Shenzhou Peninsula",
-   "no confident match: Peninsula Golf Course, Peninsula Golf Club, Monterey Peninsula Country Club"
-  ],
-  [
-   "majlis-course",
-   "no complete 18-hole card"
-  ],
-  [
-   "the-fairmont-banff-springs-golf-course",
-   "no complete 18-hole card"
-  ],
-  [
-   "nan-shan-guo-ji-golf-club",
-   "no complete 18-hole card"
-  ]
- ],
- "v2_fetch_not_accessed": [
-  "GolfCore REST api.golfcore.org/v1 (key required)",
-  "golfdata / any paid or private API key",
-  "no key file was read"
- ],
- "v2_fetch_sources": [
-  "GolfCore public keyless MCP (mcp.golfcore.org) + verified course list",
-  "OpenStreetMap Overpass API",
-  "Open-Meteo elevation & archive",
-  "Wikidata / Wikipedia"
- ],
- "v2_fetch_per_course": [
-  {
-   "slug": "tpc-sawgrass",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "pebble-beach",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "hirono-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "st-andrews-old-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "chongqing-poly-golf-club-phoenix",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "jinsha-lake-golf-club",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "yalong-bay-golf-club",
-   "full": 0,
-   "partial": 1,
-   "guided": 17
-  },
-  {
-   "slug": "shanqin-bay-golf-course",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "lu-hui-tou-golf-course",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "mission-hills-golf-club-haikou-blackstone",
-   "full": 4,
-   "partial": 14,
-   "guided": 0
-  },
-  {
-   "slug": "hainan-west-coast-golf-club",
-   "full": 4,
-   "partial": 14,
-   "guided": 0
-  },
-  {
-   "slug": "pinehurst-no-2",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "augusta-national-gc",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "bethpage-black",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "cypress-point",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "the-carnoustie-championship-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "muirfield",
-   "full": 17,
-   "partial": 0,
-   "guided": 1
-  },
-  {
-   "slug": "royal-melbourne-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "kasumigaseki-country-club",
-   "full": 16,
-   "partial": 0,
-   "guided": 2
-  },
-  {
-   "slug": "woojeong-hills-country-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "nine-bridges-cc",
-   "full": 2,
-   "partial": 7,
-   "guided": 9
-  },
-  {
-   "slug": "club-de-golf-valderrama",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "mission-hills-golf-club-shenzhen-world-cup",
-   "full": 0,
-   "partial": 11,
-   "guided": 7
-  },
-  {
-   "slug": "tomson-shanghai-pudong-golf-club",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "hong-kong-golf-club-new-course",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "the-clearwater-bay-golf-country-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "genzon-golf-club",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "lake-malaren-golf-club",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "cabo-del-sol",
-   "full": 5,
-   "partial": 2,
-   "guided": 11
-  },
-  {
-   "slug": "emirates-golf-club",
-   "full": 14,
-   "partial": 3,
-   "guided": 1
-  },
-  {
-   "slug": "kawana-hotel-fuji-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "royal-troon-old",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "shinnecock-hills-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "the-royal-st-georges-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "royal-county-down-golf-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "royal-birkdale-gc",
-   "full": 16,
-   "partial": 0,
-   "guided": 2
-  },
-  {
-   "slug": "royal-dornoch-championship",
-   "full": 17,
-   "partial": 1,
-   "guided": 0
-  },
-  {
-   "slug": "north-berwick",
-   "full": 13,
-   "partial": 1,
-   "guided": 4
-  },
-  {
-   "slug": "royal-lytham-and-st-annes-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "royal-liverpool-gc",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "ballybunion-golf-club",
-   "full": 17,
-   "partial": 0,
-   "guided": 1
-  },
-  {
-   "slug": "lahinch-gc-old-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "kingsbarns",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "oakmont-cc",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "merion-golf-club-east",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "pine-valley-golf-club-us",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "winged-foot-gc",
-   "full": 17,
-   "partial": 1,
-   "guided": 0
-  },
-  {
-   "slug": "whistling-straits-irish",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "kiawah-island-golf-resort-the-ocean-course",
-   "full": 16,
-   "partial": 1,
-   "guided": 1
-  },
-  {
-   "slug": "pacific-dunes",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "bandon-dunes",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "tpc-scottsdale-stadium-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "torrey-pines-south-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "riviera-cc",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "harbour-town-gl",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "bay-hill-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "quail-hollow-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "east-lake-gc",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "chambers-bay-gc",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "erin-hills",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "cabot-cliffs",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "barnbougle-dunes-golf-links",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "cape-kidnappers-golf-course",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "kingston-heath-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "le-golf-national",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "marco-simone-golf-and-country-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "yas-links",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "black-mountain-golf-course-th",
-   "full": 0,
-   "partial": 0,
-   "guided": 18
-  },
-  {
-   "slug": "jack-nicklaus-golf-club",
-   "full": 4,
-   "partial": 14,
-   "guided": 0
-  },
-  {
-   "slug": "naruo-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "taiheiyou-kurabu-gotenba-koosu",
-   "full": 16,
-   "partial": 2,
-   "guided": 0
-  },
-  {
-   "slug": "tpc-blue-monster",
-   "full": 17,
-   "partial": 0,
-   "guided": 1
-  },
-  {
-   "slug": "inverness-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "sand-hills-golf-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "dunluce-links",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "turnberry",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "olympic-club",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  },
-  {
-   "slug": "leopard-creek-club-golf",
-   "full": 5,
-   "partial": 13,
-   "guided": 0
-  },
-  {
-   "slug": "the-serapong",
-   "full": 18,
-   "partial": 0,
-   "guided": 0
-  }
- ]
+ }
 }

@@ -1,18 +1,18 @@
 # 掀雾一杆 · UNVEIL 18
 
-A museum-style 3D golf diorama. v3 holds 58 famous courses (1,044 holes), every one with OpenStreetMap outlines on all 18 holes, in a walnut model box; each hole sits under a frosted hood. Lift one out, play the tee shot blind, watch the fog peel back, putt out and stamp a wax seal. Chinese (default) and English.
+A museum-style 3D golf diorama. It holds 10 famous courses (180 holes), every one with OpenStreetMap outlines on all 18 holes, in a walnut model box; each hole sits under a frosted hood. Lift one out, play the tee shot blind, watch the fog peel back, putt out and stamp a wax seal. Chinese (default) and English.
 (Working title before the rename: "THE CARD · World Diorama Blind Golf".)
 
-## v3
-- TapTap Play: https://play.taptap.com/p/t2drry-unveil-18 (no wish linked).
-- In the TapTap feed the game plays itself (aim, swing, hood slides open, putt, wax seal); a tap starts a fresh round on that hole.
-- Phone safe areas are reserved for the host's top bar and bottom action pill; sharper terrain, water and putting textures.
-- 21 courses that had any schematic (unmapped) hole were removed. Their slugs are listed in `data/api-coverage.json`.
+## v7
+- TapTap Play: https://play.taptap.com/g/t2drry-unveil-18 (no wish linked).
+- Trimmed to 10 courses / 180 holes: TPC Sawgrass, Pebble Beach, Augusta National, Cypress Point, St Andrews Old, Royal County Down, Hirono, Clearwater Bay, Royal Melbourne West, Cape Kidnappers. The 48 removed slugs are listed in `data/api-coverage.json`.
+- Fixed putts of hundreds of yards: only the hole's own green counts, a putt is at most 40 m (44 yd), and the close-up is placed where the ball really lies. Off the green you play a chip or approach.
+- Course files are plain JSON (no `DecompressionStream`), and the phone rendering budget is smaller.
 
 ## Play
-- Double-click `index.html` (works from `file://`), or run `python3 -m http.server 8790` in this folder and open http://127.0.0.1:8790/
+- Run `python3 -m http.server 8790` in this folder and open http://127.0.0.1:8790/ (course files are fetched, so `file://` does not work)
 - `?lang=en` opens in English. Needs WebGL. No network is used while playing; only the "Real Aerial" links leave the page.
-- Runtime files: `index.html`, `style.css`, `app.bundle.js` (three.js and hole data are inlined).
+- Runtime files: `index.html`, `style.css`, `app.bundle.js` `data/courses/*.json` (three.js and the course index are inlined).
 
 ## Develop
 `npm install && npm run build`, then `npm test` (screenshots, layout checks) and `node qa/stress.mjs` (bad-swing playthrough, FPS). Both need `/usr/bin/google-chrome`.

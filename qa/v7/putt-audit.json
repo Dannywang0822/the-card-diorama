@@ -1,0 +1,43 @@
+{
+ "grid": {
+  "holes": 180,
+  "maxPuttYd": 43.7,
+  "maxPuttAt": "st-andrews-old-course:15",
+  "nan": 0,
+  "holesWhereV6AllowedPuttsOver55yd": 168,
+  "v6MaxPuttYd": 690,
+  "pinNotGreen": 0,
+  "short200Putts": 0,
+  "bunkerWaterPutts": 0,
+  "foreignGreenCells": 168,
+  "par": {
+   "3": 41,
+   "4": 102,
+   "5": 37
+  }
+ },
+ "play": {
+  "holes": 180,
+  "shots": 469,
+  "approaches": 289,
+  "shortGameAfter200": 131,
+  "puttsOffered": 204,
+  "maxPuttYd": 21,
+  "maxPuttAt": "st-andrews-old-course:2",
+  "over55": 0,
+  "nan": 0,
+  "offGreenPutt": 0,
+  "puttNotAtBall": 0,
+  "returnedToChip": 0,
+  "multiShotPar45": 139,
+  "finished": 180,
+  "pickups": 1,
+  "stuck": [],
+  "errors": [],
+  "byPar": {
+   "3": 41,
+   "4": 102,
+   "5": 37
+  }
+ }
+}

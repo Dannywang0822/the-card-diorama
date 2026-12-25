@@ -15,7 +15,7 @@ const el=(tag,cls,txt)=>{ const e=document.createElement(tag); if (cls) e.classN
 const qs=new URLSearchParams(location.search);
 setLang(qs.get('lang')||save.lang||(/^zh/i.test(navigator.language||'zh')?'zh':'en')); Sound.muted=save.muted;
 const TABS=['sig','all','cn','asia','europe','americas','oceania'];
-const FEATURED=[['pebble-beach',7],['tpc-sawgrass',17],['st-andrews-old-course',17],['augusta-national-gc',12],['cypress-point',16],['mission-hills-golf-club-haikou-blackstone',1],['hirono-golf-club',15],['kawana-hotel-fuji-course',15],['the-carnoustie-championship-course',18],['merion-golf-club-east',11],['oakmont-cc',8],['riviera-cc',10]].filter(([s])=>BY[s]);
+const FEATURED=[['pebble-beach',7],['tpc-sawgrass',17],['st-andrews-old-course',17],['augusta-national-gc',12],['cypress-point',16],['the-clearwater-bay-golf-country-club',3],['hirono-golf-club',15],['royal-county-down-golf-course',9],['royal-melbourne-golf-club',5],['cape-kidnappers-golf-course',15]].filter(([s])=>BY[s]);
 let featIdx=Math.floor(Date.now()/86400000)%Math.max(1,FEATURED.length);
 function renderQuickPlay(){
   const box=$('#quickplay'); if (!box||!FEATURED.length) return;
@@ -67,7 +67,7 @@ const routeKm=r=>r.slice(1).reduce((s,c,i)=>s+haversineKm(r[i],c),0);
 let arcs=[];
 function paintRoute(){
   const cv=$('#routec'), box=cv.getBoundingClientRect(); if (box.width<2||box.height<2) return;
-  const dpr=Math.min(3,window.devicePixelRatio||1), W=Math.round(box.width*dpr), H=Math.round(box.height*dpr);
+  const dpr=Math.min(2,window.devicePixelRatio||1), W=Math.round(box.width*dpr), H=Math.round(box.height*dpr);
   if (cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }
   const g=cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); const w=box.width, h=box.height; g.clearRect(0,0,w,h);
   const X=l=>(l+180)/360*w, Y=a=>(75-a)/130*h;
@@ -156,7 +156,7 @@ function renderCourse(){
 
 /* ---------- playing ---------- */
 function play(slug,n){ Sound.unlock(); withCourse(slug,d=>{ course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
-  loading(true); setTimeout(async ()=>{ const ok=await Stage.open(hole); loading(false); if (!ok){ show('course'); toast(t('webglFail')); return; } aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); },30); }); }
+  loading(true); setTimeout(async ()=>{ const ok=await Stage.open(hole).catch(e=>{ console.warn('stage open failed',e); return false; }); loading(false); if (!ok){ show('course'); toast(t('webglFail')); return; } aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); },30); }); }
 Stage.setHooks({ onFinish(h,res){
   if (demoing) return { newBest:false };
   const b=save.best[h.key]||={}, prev=b[res.mode]; const newBest=!prev||res.strokes<prev.strokes||(res.strokes===prev.strokes&&res.iq>prev.iq);
@@ -305,7 +305,7 @@ const report=type=>send(type,snapshot());
 function markReady(){ if (ready) return; ready=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('#splash')?.remove(); report('ready'); })); }
 /** put a hole on stage without the loading veil (the demo and takeover must not stall) */
 async function stageHole(slug,n,opts){ const d=await loadCourse(slug); if (opts.stale?.()) return false; course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
-  if (!await Stage.open(hole,opts)){ show('home'); paintRoute(); renderGrid(); return false; }
+  if (!await Stage.open(hole,opts).catch(e=>{ console.warn('stage open failed',e); return false; })){ show('home'); paintRoute(); renderGrid(); return false; }
   if (opts.stale?.()) return false;
   aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); return true; }
 function startDemo(){
@@ -316,7 +316,7 @@ function startDemo(){
 function takeover(){
   if (!demoing) return; demoing=false; stopDemo(); document.body.classList.remove('demo'); feed.mode='human';
   const [slug,n]=demoHole(); const c=course; if (c&&c.slug===slug){ const hole=makeHole(slug,c.data,n); Stage.open(hole,{takeover:true}).then(()=>{ aerial($('#c-aerial'),hole.url,'chip link',true); Stage.resize(); report('state'); }); } else stageHole(slug,n,{takeover:true});
-  course=null; report('state'); setTimeout(()=>Sound.unlock(),0);   // "‹" from this round opens the 79-course drawer
+  course=null; report('state'); setTimeout(()=>Sound.unlock(),0);   // "‹" from this round opens the course drawer
 }
 $('#takeb').addEventListener('click',takeover);
 // outside the feed there is no host to switch modes: any touch or key takes over

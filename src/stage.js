@@ -8,6 +8,7 @@ import { makePlinth, makeHood, makeFlag, makeSealDisc } from './diorama.js';
 import { scoreLabel } from './scorecard.js';
 import { save, persist } from './store.js';
 import { BY } from './data.js';
+import { PUTT_MAX, puttable } from './rules.js';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k, ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
@@ -47,31 +48,12 @@ function initGL(){
   const caps=renderer.capabilities;
   QUALITY.low=QUALITY.soft||(navigator.deviceMemory||8)<=3||(navigator.hardwareConcurrency||8)<=4;
   QUALITY.aniso=Math.min(8,caps.getMaxAnisotropy()); QUALITY.maxTex=Math.min(QUALITY.soft?1024:2048,caps.maxTextureSize);
-  maxPr=pr=Math.min(window.devicePixelRatio||1,QUALITY.soft?1:QUALITY.low?2:2.5); renderer.setPixelRatio(pr);
+  QUALITY.desktop=!QUALITY.low&&window.innerWidth>=900&&!navigator.maxTouchPoints;
+  const strong=(navigator.deviceMemory||0)>=8&&(navigator.hardwareConcurrency||0)>=8;
+  maxPr=pr=Math.min(window.devicePixelRatio||1,QUALITY.soft?1:QUALITY.low?1.25:QUALITY.desktop?2:strong?1.75:1.5); renderer.setPixelRatio(pr);
   renderer.shadowMap.enabled=!QUALITY.soft; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
   return true;
 }
-function initScene(){
-  scene=new THREE.Scene(); scene.background=new THREE.Color('#0d241b');
-  camera=new THREE.PerspectiveCamera(28,1,0.5,900); probe=camera.clone();
-  scene.add(new THREE.HemisphereLight(0xdfe8f0,0x3a3020,1.5));
-  sun=new THREE.DirectionalLight(0xffe2b0,2.3); sun.castShadow=true; sun.shadow.mapSize.set(QUALITY.low?1024:2048,QUALITY.low?1024:2048); sun.shadow.bias=-0.0008; sun.shadow.normalBias=0.03;
-  const sc=sun.shadow.camera; sc.left=sc.bottom=-15.5; sc.right=sc.top=15.5; sc.near=1; sc.far=120; scene.add(sun,sun.target);
-  const fill=new THREE.DirectionalLight(0xbcd4ff,0.35); fill.position.set(20,15,10); scene.add(fill);
-  const rimL=new THREE.DirectionalLight(0xfff0d0,0.55); rimL.position.set(6,8,-26); scene.add(rimL);
-  table=new THREE.Mesh(new THREE.PlaneGeometry(190,190),new THREE.MeshLambertMaterial({map:tableTexture()})); table.rotation.x=-Math.PI/2; table.position.y=BASE_Y-1.2; table.receiveShadow=true; scene.add(table);
-  plinth=makePlinth(); hood=makeHood(); flag=makeFlag(); flag.scale.setScalar(1.35); sealDisc=makeSealDisc();
-  scene.add(plinth,hood,flag,sealDisc);
-  ball=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,10),new THREE.MeshStandardMaterial({color:0xfffdf4,roughness:0.25,emissive:0x777060})); scene.add(ball);
-  ring=new THREE.Group(); const rm=new THREE.MeshBasicMaterial({color:0xFFE3A1,transparent:true,opacity:0.95,depthTest:false,side:THREE.DoubleSide});
-  for (const [a,b] of [[0.52,0.66],[0.09,0.17]]){ const m=new THREE.Mesh(new THREE.RingGeometry(a,b,28),rm); m.rotation.x=-Math.PI/2; m.renderOrder=20; ring.add(m); } scene.add(ring);
-  aimLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xFFE9B5,dashSize:0.32,gapSize:0.24,transparent:true,opacity:0.9,depthTest:false})); aimLine.renderOrder=19; scene.add(aimLine); aimLine.material.visible=false;
-  aimDots=new THREE.InstancedMesh(new THREE.SphereGeometry(0.075,10,8),new THREE.MeshBasicMaterial({color:0xFFE29A,depthTest:false,transparent:true}),40); aimDots.renderOrder=19; aimDots.frustumCulled=false; aimDots.count=0; scene.add(aimDots);
-  const dg=new THREE.BufferGeometry(), dp=new Float32Array(90*3), r=rng('dust'); for (let i=0;i<90;i++) dp.set([(r()-0.5)*2*HALF_W, 0.8+r()*2.6, (r()-0.5)*2*HALF_L],i*3);
-  dg.setAttribute('position',new THREE.BufferAttribute(dp,3)); dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xf4e3b0,size:2.4,sizeAttenuation:false,transparent:true,opacity:0.6,depthTest:false})); scene.add(dust);
-  fx=new THREE.Group(); scene.add(fx);
-}
-
 function disposeTree(o){ o.traverse(m=>{ m.geometry?.dispose(); for (const x of [].concat(m.material||[])){ x.map?.dispose(); x.dispose(); } if (m.isInstancedMesh) m.dispose(); }); o.removeFromParent(); }
 function clearSession(){
   if (puttCache){ disposeTree(puttCache.P.scene); puttCache=null; }
@@ -124,7 +106,8 @@ function autoClub(){ const d=dYd(S.ball,pin()), list=bag(); if (S.strokes===0&&S
   const reach=c=>c[1]*STRAT[S.strat].d*lieFactor(S.lieNow,c[0],S.strat); let best=0, gap=1e9;
   list.forEach((c,i)=>{ const g=WEDGE.includes(c[0])&&reach(c)>=d?(reach(c)-d)*0.2:Math.abs(reach(c)-d); if (g<gap){ gap=g; best=i; } });
   return best; }
-function autoAim(){ const c=bag()[S.club]; return angTo(S.ball,linePoint(S.ball,swingYd(c,S.strat)/YD)); }
+function autoAim(){ const c=bag()[S.club], reach=swingYd(c,S.strat); if (dYd(S.ball,pin())<=reach*1.12) return angTo(S.ball,pin()); return angTo(S.ball,linePoint(S.ball,reach/YD)); }
+const canPutt=p=>puttable(S.hole.features,pin(),p,lieAt(p));
 
 /* ---------- opening a hole ---------- */
 /* ---------- opening a hole, spread over animation frames ----------
@@ -143,7 +126,7 @@ async function buildScene(){
   await step('lights',()=>{ scene=new THREE.Scene(); scene.background=new THREE.Color('#0d241b');
     camera=new THREE.PerspectiveCamera(28,1,0.5,900); probe=camera.clone();
     scene.add(new THREE.HemisphereLight(0xdfe8f0,0x3a3020,1.5));
-    sun=new THREE.DirectionalLight(0xffe2b0,2.3); sun.castShadow=true; sun.shadow.mapSize.set(QUALITY.low?1024:2048,QUALITY.low?1024:2048); sun.shadow.bias=-0.0008; sun.shadow.normalBias=0.03;
+    sun=new THREE.DirectionalLight(0xffe2b0,2.3); sun.castShadow=true; sun.shadow.mapSize.set(QUALITY.desktop?2048:1024,QUALITY.desktop?2048:1024); sun.shadow.bias=-0.0008; sun.shadow.normalBias=0.03;
     const sc=sun.shadow.camera; sc.left=sc.bottom=-15.5; sc.right=sc.top=15.5; sc.near=1; sc.far=120; scene.add(sun,sun.target);
     const fill=new THREE.DirectionalLight(0xbcd4ff,0.35); fill.position.set(20,15,10); scene.add(fill);
     const rimL=new THREE.DirectionalLight(0xfff0d0,0.55); rimL.position.set(6,8,-26); scene.add(rimL); fx=new THREE.Group(); scene.add(fx); });
@@ -375,24 +358,32 @@ async function swing(u){
   busy=false;
   if (holed){ Sound.play('cup'); S.msg=S.strokes===1?t('ace'):t('lie_holed'); return finish(); }
   if (S.strokes>=h.par+5){ S.msg=t('pickup'); S.strokes=h.par+5; return finish(); }
-  if (lie==='green' || (toPin<8 && !['water','bunker'].includes(lie))) return startPutting();
-  S.hold=false; S.phase='swing'; S.strat=['rough','bunker','wood'].includes(lie)?'recovery':'safe'; S.club=autoClub(); S.aim=autoAim(); hud(); updateAim();
+  if (canPutt(rest)) return startPutting();
+  nextShot();
+}
+/** set up the next full or short shot from wherever the ball now lies */
+function nextShot(){
+  S.hold=false; S.phase='swing'; S.strat=['rough','bunker','wood'].includes(S.lieNow)?'recovery':'safe'; S.club=autoClub(); S.aim=autoAim(); hud(); frame(); updateAim();
+}
+/** a putt that ran well off the green (or a long way past) goes back to the model for a chip */
+function leaveGreen(){
+  disposeTree(S.putt.scene); S.putt=null; S.lieNow=lieAt(S.ball); ball.visible=true; ball.position.copy(world(S.ball,0.17)); if (S.tracer) S.tracer.visible=false; shadowDirty=true; nextShot(); resize();
 }
 
 /* ---------- close-up putting ---------- */
 /* slope = DEM macro gradient at the green (about 90 m grid) + a small seeded, stylised micro-break */
-function makePutt(){
+function makePutt(at=S.ball){
   const h=S.hole, p=pin(), r=rng(h.key+'green'), el=h.elev;
   let gx=el.has?el.gx:0, gz=el.has?el.gz:0; const m=Math.hypot(gx,gz); if (m>0.022){ gx*=0.022/m; gz*=0.022/m; }
   const a=r()*6.283, mm=0.007+r()*0.011; gx+=Math.cos(a)*mm; gz+=Math.sin(a)*mm;
   const p1=r()*6.283, p2=r()*6.283;
   const height=(x,z)=>gx*x+gz*z-0.006/0.35*Math.cos(x*0.35+p1)+0.006/0.3*Math.sin(z*0.3+p2)+0.006/0.35*Math.cos(p1)-0.006/0.3*Math.sin(p2);
   const grad=(x,z)=>[gx+0.006*Math.sin(x*0.35+p1), gz+0.006*Math.cos(z*0.3+p2)];
-  const b=[S.ball[0]-p[0],S.ball[1]-p[1]];
+  const b=[at[0]-p[0],at[1]-p[1]];
   const lie=(x,z)=>lieAt([x+p[0],z+p[1]]);
   const P={ b, off:0, height, grad, lie, gx, gz, t:0 };
-  const d=Math.hypot(b[0],b[1]), R=Math.max(16,d+9), sc=new THREE.Scene(); sc.background=new THREE.Color('#0d241b');
-  const N=QUALITY.soft?768:QUALITY.low?1280:2048, c=canvas(N,N), g=c.getContext('2d'), k=N/(2*R);
+  const d=Math.hypot(b[0],b[1]), R=puttRadius(d), sc=new THREE.Scene(); sc.background=new THREE.Color('#0d241b');
+  const N=QUALITY.soft?768:QUALITY.desktop?1536:1024, c=canvas(N,N), g=c.getContext('2d'), k=N/(2*R);
   const COL={ green:'#48965C', fairway:'#608E54', rough:'#3A6238', bunker:'#E2D6B8', water:'#225E6C', path:'#B6A88A', wood:'#22462F', tee:'#70A464', building:'#8C6050' };
   const T=q=>[(q[0]-p[0]+R)*k,(q[1]-p[1]+R)*k];
   const shape=f=>{ g.beginPath(); for (const ring of f.r){ ring.forEach((q,i)=>{ const [x,y]=T(q); i?g.lineTo(x,y):g.moveTo(x,y); }); if (!f.open) g.closePath(); } };
@@ -430,8 +421,10 @@ function makePutt(){
   P.seeds=[...Array(110)].map(()=>{ const a2=r()*6.283, q=Math.sqrt(r())*Math.min(9,d+3); return [Math.cos(a2)*q-0+b[0]/2*r(), Math.sin(a2)*q+b[1]/2*r(), r()]; });
   P.line=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xfff2c8,dashSize:0.3,gapSize:0.2,depthTest:false,transparent:true})); sc.add(P.line);
   P.path=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0x8fe3ff,depthTest:false,transparent:true})); sc.add(P.path);
-  P.scene=sc; return P;
+  P.scene=sc; P.R=R; return P;
 }
+// the close-up covers the cup plus the ball: 24 m around the pin is enough for putts up to 15 m, longer ones build a wider one
+const puttRadius=d=>Math.max(24,d+9);
 const putDist=()=>Math.hypot(S.putt.b[0],S.putt.b[1]);
 const putMax=()=>Math.max(3,putDist()*1.7);
 function puttAngle(){ const b=S.putt.b; return Math.atan2(-b[0],b[1])+S.putt.off; }
@@ -462,7 +455,7 @@ function puttLabels(){
   $('#aimoff').textContent=t('aimOff',{s:cm<2?t('aimC'):t(P.off<0?'aimLft':'aimRgt',{d:cm})});
   const [gx,gz]=[P.gx,P.gz], fx_=-P.b[0]/(d||1), fz=-P.b[1]/(d||1), fwd=-gx*fx_-gz*fz, rgt=-gx*(-fz)-gz*fx_;
   const m=Math.hypot(gx,gz); let dir=''; if (Math.abs(fwd)>m*0.38) dir+=t(fwd>0?'up':'down'); if (Math.abs(rgt)>m*0.38) dir+=(dir&&lang==='en'?' + ':'')+t(rgt>0?'right':'left');
-  $('#slope').textContent=t('puttHead',{d:d.toFixed(1)})+' · '+t('slopeRead',{p:(m*100).toFixed(1),d:dir})+' · '+t('beadsHint');
+  $('#slope').textContent=t('puttHead',{d:(d*YD).toFixed(1)})+' · '+t('slopeRead',{p:(m*100).toFixed(1),d:dir})+' · '+t('beadsHint');
   $('#target').style.left=(d/putMax()*100)+'%';
 }
 // v6: build the close-up putting scene while the player is still on the tee and link its programs a few
@@ -471,7 +464,7 @@ let puttCache=null;
 async function prebuildPutt(mine, live){
   await nextFrame(); await nextFrame();
   if (!live()||S.putt||S.phase!=='swing'||puttCache) return;
-  let P; try{ P=makePutt(); }catch{ return; }
+  const g=pin(); let P; try{ P=makePutt([g[0],g[1]+10]); }catch{ return; }
   if (QUALITY.soft) lighten(P.scene);
   await nextFrame();
   if (!live()||S.putt){ disposeTree(P.scene); return; }
@@ -481,8 +474,12 @@ async function prebuildPutt(mine, live){
   puttCache={key:mine.hole.key,P};
 }
 function startPutting(){
-  S.phase='putt'; if (puttCache&&puttCache.key===S.hole.key){ S.putt=puttCache.P; puttCache=null; } else { S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); } hood.visible=false; if (!S.unveiled) S.unveiled=true;
-  S.msg=t('onGreen',{d:putDist().toFixed(1)}); const P=S.putt;
+  if (dist(S.ball,pin())>PUTT_MAX) return nextShot();   // safety net: never a putt from off the model's green
+  S.phase='putt'; const g=pin(), rel=[S.ball[0]-g[0],S.ball[1]-g[1]], ready=puttCache&&puttCache.key===S.hole.key&&puttCache.P.R>=puttRadius(Math.hypot(...rel));
+  if (puttCache&&!ready) disposeTree(puttCache.P.scene);
+  if (ready){ S.putt=puttCache.P; S.putt.b=rel; S.putt.off=0; } else { S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); }
+  puttCache=null; hood.visible=false; if (!S.unveiled) S.unveiled=true;
+  S.msg=t('onGreen',{d:(putDist()*YD).toFixed(1)}); const P=S.putt;
   P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); puttAim(); hud(); resize(); Sound.play('slide');
   const k0=cam.dist*1.7; tween(700,k=>{ cam.dist=lerp(k0,goal.dist,ease(k)); });
 }
@@ -493,15 +490,16 @@ async function putt(u){
   const path=res.path; await tween(clamp(path.length*33,500,3500),k=>{ const i=k*(path.length-1), a=path[Math.floor(i)], b=path[Math.min(path.length-1,Math.floor(i)+1)], x=lerp(a[0],b[0],i%1), z=lerp(a[1],b[1],i%1); P.ball.position.set(x,P.y(x,z)+0.11,z); });
   if (S!==mine) return;
   if (res.holed){ Sound.play('cup'); await tween(300,k=>{ P.ball.position.set(Math.cos(k*14)*0.07*(1-k),0.11-k*0.22,Math.sin(k*14)*0.07*(1-k)); }); P.ball.visible=false; S.msg=t('holed',{n:S.putts}); hud(); await wait(600); busy=false; return finish(); }
-  const l=P.lie(...res.end); P.b=[res.end[0],res.end[1]];
-  if (l==='water'||l==='ob'){ S.strokes++; S.pen++; P.b=[1.5,1.5]; }
+  const l=P.lie(...res.end);
+  if (l==='water'||l==='ob'){ S.strokes++; S.pen++; } else P.b=[res.end[0],res.end[1]];   // a penalty replays from the previous spot
   const left=putDist(); S.ball=[P.b[0]+pin()[0],P.b[1]+pin()[1]]; P.off=0;
   P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]);
   const long=(P.b[0]*-path[0][0]+P.b[1]*-path[0][1])>0;
-  S.msg=res.lip?t('lipOut'):t(long?'puttLong':'puttShort',{d:left.toFixed(1)});
+  S.msg=l==='water'?t('penalty'):l==='ob'?t('ob'):res.lip?t('lipOut'):t(long?'puttLong':'puttShort',{d:(left*YD).toFixed(1)});
   await wait(350); if (S!==mine) return; busy=false;
   if (left<0.35||S.putts>=4){ S.strokes++; S.putts++; S.msg=t('conceded'); Sound.play('cup'); hud(); await wait(600); return finish(); }
   if (S.strokes>=S.hole.par+5){ S.strokes=S.hole.par+5; S.msg=t('pickup'); return finish(); }
+  if (!canPutt(S.ball)) return leaveGreen();
   S.phase='putt'; P.line.visible=true; puttAim(); hud(); frame();
 }
 
@@ -553,7 +551,12 @@ function frame(snap){
     pts.push(new THREE.Vector3(-f[0]*-1.2,0,-f[1]*-1.2), new THREE.Vector3(b[0]-f[0]*1.2,P.y(...b),b[1]-f[1]*1.2));
   } else {
     const wide=vw>=900||(vw>vh&&vh<=500); az=wide?0.34:0.06; el=wide?0.72:0.86; tg=new THREE.Vector3(0,-0.6,0.8); pts=[];
-    for (const x of [-HALF_W-0.65,HALF_W+0.65]) for (const y of [BASE_Y-0.6,0.5]) for (const z of [-HALF_L-0.65,HALF_L+2.5]) pts.push(new THREE.Vector3(x,y,z));
+    // v7: around the green the camera moves in on ball and flag, so a chip is as readable as a drive
+    if (S.phase==='swing'&&!S.demo&&!S.opening&&S.strokes>0&&S.ball&&dYd(S.ball,pin())<90){
+      const a=world(S.ball), b=world(pin()), half=Math.max(5,Math.hypot(a.x-b.x,a.z-b.z)*0.75); tg.copy(a).add(b).multiplyScalar(0.5);
+      for (const x of [-half*0.8,half*0.8]) for (const z of [-half,half]) pts.push(new THREE.Vector3(tg.x+x,tg.y,tg.z+z));
+      pts.push(b.clone().setY(b.y+2.4));
+    } else for (const x of [-HALF_W-0.65,HALF_W+0.65]) for (const y of [BASE_Y-0.6,0.5]) for (const z of [-HALF_L-0.65,HALF_L+2.5]) pts.push(new THREE.Vector3(x,y,z));
   }
   const f=fit(pts,tg,az,el,rect); goal.t.copy(tg); goal.az=az; goal.el=el; goal.dist=f.dist; goal.ox=f.ox; goal.oy=f.oy;
   if (snap){ cam.t.copy(goal.t); for (const k of ['az','el','dist','ox','oy']) cam[k]=goal[k]; }
@@ -566,7 +569,7 @@ function loop(now){
   if (!running) return;
   const raw=(now-last)/1000, dt=Math.min(0.05,raw); last=now;
   // adaptive resolution: watch the gap between back-to-back rendered frames; step down only if the median is slow
-  if (didRender&&tweens.length){ frames.push(raw); if (frames.length>=24){ frames.sort((x,y)=>x-y); const med=frames[12]; frames=[]; const floor=Math.min(maxPr,1.5); if (med>0.045&&pr>floor){ pr=Math.max(floor,pr-0.35); renderer.setPixelRatio(pr); renderer.setSize(vw,vh,false); invalidate(); } } }
+  if (didRender&&tweens.length){ frames.push(raw); if (frames.length>=24){ frames.sort((x,y)=>x-y); const med=frames[12]; frames=[]; const floor=Math.min(maxPr,1); if (med>0.04&&pr>floor){ pr=Math.max(floor,pr-0.35); renderer.setPixelRatio(pr); renderer.setSize(vw,vh,false); invalidate(); } } }
   didRender=false;
   if (S&&S.opening){ raf=requestAnimationFrame(loop); return; }   // a hole still being built over several frames is not drawn yet
   if (S){
@@ -578,7 +581,7 @@ function loop(now){
     const k=1-Math.exp(-dt*7); for (const key of ['az','el','dist','ox','oy']){ const d=goal[key]-cam[key]; if (Math.abs(d)>0.002){ cam[key]+=d*k; moving=true; } else cam[key]=goal[key]; }
     if (cam.t.distanceToSquared(goal.t)>1e-5){ cam.t.lerp(goal.t,k); moving=true; }
     // idle animation (flag, wind dust, slope beads) runs at a modest rate
-    const idle=now-lastRender>(S.putt?55:66);
+    const resting=now-lastInput>10000, idle=now-lastRender>(S.putt?(resting?160:66):(resting?220:100));   // 4-15 fps when only the flag moves
     if (moving||dirty>0||shadowDirty||idle){
       place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh);
       const sec=now/1000, step=Math.min(0.1,(now-lastRender)/1000);
@@ -601,13 +604,17 @@ function loop(now){
 
 /* ---------- input ---------- */
 const gl=$('#gl');
+let lastInput=performance.now(); for (const n of ['pointerdown','keydown']) addEventListener(n,()=>{ lastInput=performance.now(); },{passive:true,capture:true});
+// a phone may drop the GPU context in the background: allow it to come back, then redraw everything
+gl.addEventListener('webglcontextlost',e=>e.preventDefault());
+gl.addEventListener('webglcontextrestored',()=>{ shadowDirty=true; invalidate(4); });
 gl.addEventListener('pointerdown',e=>{ dragging=true; gl.setPointerCapture?.(e.pointerId); aimAt(e); setTimeout(()=>Sound.unlock(),0); });   // audio starts after the touch has been drawn
 gl.addEventListener('pointermove',e=>{ if (dragging) aimAt(e); });
 for (const n of ['pointerup','pointercancel']) gl.addEventListener(n,()=>{ dragging=false; });
 
-export const debug={ get state(){ return S?{ key:S.hole.key, phase:S.phase, strokes:S.strokes, putts:S.putts, lie:S.lieNow, ball:S.ball, unveiled:!!S.unveiled, mode:S.mode, busy, wind:S.wind, club:bag()[S.club]?.[0], aim:S.aim, putt:S.putt&&{d:putDist(),ideal:putDist()/putMax(),off:S.putt.off}, result:S.result||null, rendered, pr, tris:renderer.info.render.triangles, geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures }:{ rendered, pr }; },
+export const debug={ get state(){ return S?{ opening:!!S.opening, programs:renderer.info.programs?.length, calls:renderer.info.render.calls, key:S.hole.key, phase:S.phase, strokes:S.strokes, putts:S.putts, lie:S.lieNow, ball:S.ball, unveiled:!!S.unveiled, mode:S.mode, busy, wind:S.wind, club:bag()[S.club]?.[0], aim:S.aim, putt:S.putt&&{d:putDist(),ideal:putDist()/putMax(),off:S.putt.off}, result:S.result||null, rendered, pr, tris:renderer.info.render.triangles, geometries:renderer.info.memory.geometries, textures:renderer.info.memory.textures }:{ rendered, pr }; },
   /** test helper: find the aim/pace that holes the current putt */
   solvePutt(){ const d=putDist(); for (let o=0;o<=0.45;o+=0.004) for (const off of [o,-o]) for (let p=d*0.8;p<=Math.min(putMax(),d*1.6);p+=0.04){ S.putt.off=off; if (simulate(p,puttAngle()).holed){ puttAim(); return p/putMax(); } } return d/putMax(); },
   place(x,z){ S.ball=[x,z]; S.lieNow=lieAt(S.ball); ball.position.copy(world(S.ball,0.17)); updateAim(); hud(); },
   toGreen(m=6){ const p=pin(); S.ball=[p[0]+m*0.35,p[1]+m*0.94]; S.lieNow='green'; S.strokes=Math.max(1,S.hole.par-2); S.unveiled=true; startPutting(); },
-  pin:()=>pin() };
+  pin:()=>pin(), lie:(x,z)=>lieAt([x,z]), puttable:(x,z)=>canPutt([x,z]), hole:()=>S&&S.hole };

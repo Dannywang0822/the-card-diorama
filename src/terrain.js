@@ -7,7 +7,9 @@ let STRATA;
 
 export function decodeSea(sea){ if (!sea) return null; const a=new Uint8Array(sea.w*sea.h); let i=0,v=0; for (const n of sea.rle){ a.fill(v,i,i+n); i+=n; v^=1; } return {w:sea.w,h:sea.h,a}; }
 
-function pointInRings(rings,x,z){ let inside=false; for (const r of rings){ for (let i=0,j=r.length-1;i<r.length;j=i++){ const [xi,zi]=r[i],[xj,zj]=r[j]; if ((zi>z)!==(zj>z) && x<(xj-xi)*(z-zi)/(zj-zi)+xi) inside=!inside; } } return inside; }
+const BB=new WeakMap();
+function bbox(rings){ let b=BB.get(rings); if (!b){ b=[1e9,1e9,-1e9,-1e9]; for (const r of rings) for (const [x,z] of r){ if (x<b[0]) b[0]=x; if (z<b[1]) b[1]=z; if (x>b[2]) b[2]=x; if (z>b[3]) b[3]=z; } BB.set(rings,b); } return b; }
+function pointInRings(rings,x,z){ const bb=bbox(rings); if (x<bb[0]||x>bb[2]||z<bb[1]||z>bb[3]) return false; let inside=false; for (const r of rings){ for (let i=0,j=r.length-1;i<r.length;j=i++){ const [xi,zi]=r[i],[xj,zj]=r[j]; if ((zi>z)!==(zj>z) && x<(xj-xi)*(z-zi)/(zj-zi)+xi) inside=!inside; } } return inside; }
 
 /** game-rule lie lookup in real metres */
 export function makeLie(hole){
@@ -16,14 +18,15 @@ export function makeLie(hole){
   const paths=hole.features.filter(f=>f.k==='path' && f.open);
   const nearPath=(x,z)=>paths.some(f=>f.r[0].some((p,i,a)=>{ if(!i) return false; const [ax,az]=a[i-1],dx=p[0]-ax,dz=p[1]-az,L=dx*dx+dz*dz||1,u=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/L)); return Math.hypot(x-ax-u*dx,z-az-u*dz)<2.2; }));
   return (x,z)=>{
-    if (inK('green',x,z)) return 'green';
+    // v7: only this hole's own green is a green; neighbouring holes' greens inside the model play as mown turf
+    if ((by.green||[]).some(f=>f.main&&pointInRings(f.r,x,z))) return 'green';
     if (inK('bunker',x,z)) return 'bunker';
     if (sea){ const i=Math.floor((x+hole.halfW)/(2*hole.halfW)*sea.w), j=Math.floor((z+hole.halfL)/(2*hole.halfL)*sea.h); if (i>=0&&j>=0&&i<sea.w&&j<sea.h && sea.a[j*sea.w+i]) return 'water'; }
     if (inK('tee',x,z)) return 'tee';
     if (inK('water',x,z)) return 'water';
     if (inK('building',x,z)) return 'building';
     if (nearPath(x,z)) return 'path';
-    if (inK('fairway',x,z)) return 'fairway';
+    if (inK('fairway',x,z)||inK('green',x,z)) return 'fairway';
     if (inK('wood',x,z)||inK('scrub',x,z)) return 'wood';
     return 'rough';
   };
@@ -39,7 +42,7 @@ function blur(src,w,h,r,passes=2){ let a=Float32Array.from(src), b=new Float32Ar
 
 export function buildTerrain(hole, hi){
   const s = HALF_L / hole.halfL;                         // world units per metre
-  const th = hi?Math.min(QUALITY.maxTex,QUALITY.low?1536:2048):500, tw = Math.round(th*HALF_W/HALF_L), px = tw/(2*HALF_W);  // texture pixels per world unit
+  const th = hi?Math.min(QUALITY.maxTex,QUALITY.low?1280:QUALITY.desktop?2048:1536):500, tw = Math.round(th*HALF_W/HALF_L), px = tw/(2*HALF_W);  // texture pixels per world unit
   const T = p => [(p[0]+hole.halfW)/(2*hole.halfW)*tw, (p[1]+hole.halfL)/(2*hole.halfL)*th];
   const r = rng(hole.key+(hi?'h':'l'));
   const by = {}; for (const f of hole.features) (by[f.k]||=[]).push(f);

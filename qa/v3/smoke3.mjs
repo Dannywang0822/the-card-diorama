@@ -18,7 +18,7 @@ if (out.afterShot!=='putt') await g.ev(()=>__u18.debug.toGreen(5));
 for (let i=0;i<6;i++){ if (await g.ev(()=>__u18.state.phase)==='done') break; const p=await g.ev(()=>__u18.debug.solvePutt()); await g.ev(p=>{ __u18.stage.strike(p); },p); await wait(()=>['putt','done'].includes(__u18.state.phase)&&!__u18.state.busy); }
 await g.frame().waitForSelector('#seal',{state:'visible',timeout:120000}); out.seal=await g.frame().locator('#seal-name').textContent();
 await g.frame().click('#returnb'); await nap(1500); out.drawer=await g.ev(()=>({view:__u18.view,tabs:[...document.querySelectorAll('#tabs button')].map(b=>b.textContent),hint:document.querySelector('#routehint').textContent,saved:Object.keys(__u18.save.best)}));
-await g.ev(()=>__u18.openCourse('mission-hills-golf-club-haikou-blackstone')); await wait(()=>__u18.view==='course'); await nap(800); out.china=await g.frame().locator('#cbadge').textContent();
+await g.ev(()=>__u18.openCourse('the-clearwater-bay-golf-country-club')); await wait(()=>__u18.view==='course'); await nap(800); out.china=await g.frame().locator('#cbadge').textContent();
 await g.frame().click('#holes .holeb[data-n="1"]'); await wait(()=>__u18.view==='stage'&&__u18.state.phase==='swing'); out.chinaHole=await g.ev(()=>__u18.state.key);
 out.storeMsg=await g.page.evaluate(()=>!!window.stored);
 await g.ev(()=>{ setTimeout(()=>location.reload(),0); }); await nap(1500); await g.page.evaluate(()=>{ window.send({type:'init',mode:'ai',safe:{top:52,bottom:76,right:0}}); window.send({type:'run',on:true}); });

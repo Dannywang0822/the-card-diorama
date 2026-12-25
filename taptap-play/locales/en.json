@@ -1,9 +1,9 @@
 {
   "_meta": {
     "title": "UNVEIL 18",
-    "desc": "Blind golf diorama: 58 courses, 1,044 holes, real outlines, elevation and wind. Swing through fog, putt, seal.",
+    "desc": "Blind golf diorama: 10 courses, 180 holes, real outlines, elevation and wind. Swing through fog, putt, seal.",
     "howto": [
-      "Pick one of 58 courses by region in the world model box, then lift out a hole",
+      "Pick one of 10 courses by region in the world model box, then lift out a hole",
       "Orbit under the fog hood and read wind and elevation before choosing strategy and club",
       "Tap the brass tempo arc to swing and peel back the fog",
       "Read the slope up close, hole out, stamp a wax seal and save your scorecard"
@@ -60,7 +60,7 @@
   },
   "ui": {
     "title": "UNVEIL 18",
-    "subtitle": "58 Courses · Blind Diorama",
+    "subtitle": "10 Courses · Blind Diorama",
     "boxHint": "Tap a diorama to lift it out",
     "exportCard": "Export collector card"
   }
