@@ -1,12 +1,12 @@
-// The presentation pieces around a terrain: walnut plinth, brass plaque, compass, frost hood, flag, seal.
+// The presentation pieces around a terrain: walnut plinth, brass plaque, compass, flag, seal.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { canvas, tex, walnutCanvas, brushedBrass, frostTexture, drawSeal } from './textures.js';
+import { canvas, tex, walnutCanvas, brushedBrass, drawSeal } from './textures.js';
 import { HALF_L, HALF_W, BASE_Y } from './terrain.js';
 import { t } from './i18n.js';
 
 const SERIF='Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", serif';
-let WAL, FROST;
+let WAL;
 export const walnutMat=(rx=1,ry=1,color=0xffffff)=>{ WAL ||= walnutCanvas(); return new THREE.MeshStandardMaterial({map:tex(WAL,[rx,ry]),color,roughness:0.55,metalness:0.02}); };
 export const brassMat=()=>new THREE.MeshStandardMaterial({color:0xC5A25D,roughness:0.34,metalness:0.82});
 
@@ -45,30 +45,6 @@ export function makePlinth(){
     d.fillStyle='#962820'; d.font='700 40px '+SERIF; d.textAlign='center'; d.textBaseline='middle'; d.fillText(t('compassN'),0,-88);
     d.restore(); ctex.needsUpdate=true;
   };
-  return g;
-}
-
-/** frosted acrylic hood; depth grows from the far (green) end toward the tee */
-export function makeHood(){
-  FROST ||= frostTexture();
-  const g=new THREE.Group(), body=new THREE.Group(); g.add(body);
-  const h=2.2;
-  const shell=new THREE.Mesh(new RoundedBoxGeometry(2*HALF_W+0.16,h,1,3,0.16),new THREE.MeshStandardMaterial({map:FROST,color:0xdcebe6,transparent:true,opacity:0.74,roughness:0.16,metalness:0.08,depthWrite:false}));
-  // RoundedBox radius is clamped by the unit depth, so scaling z keeps the bevel soft
-  shell.position.y=h/2-0.22; shell.renderOrder=5; body.add(shell);
-  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2*HALF_W+0.17,h+0.01,1.001)),new THREE.LineBasicMaterial({color:0xfffaf0,transparent:true,opacity:0.75}));
-  edges.position.y=h/2-0.22; edges.renderOrder=6; body.add(edges);
-  // polished chamfer: the top and end rims catch the light
-  const rimM=new THREE.MeshBasicMaterial({color:0xf4fffb,transparent:true,opacity:0.95});
-  const bar=(x,y,z,a,b,c)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),rimM); m.position.set(x,y,z); m.renderOrder=6; body.add(m); };
-  for (const x of [-HALF_W-0.085,HALF_W+0.085]) bar(x,h-0.22,0,0.055,0.055,1);
-  for (const z of [-0.5,0.5]){ bar(0,h-0.22,z,2*HALF_W+0.17,0.055,0.006); }
-  const lc=canvas(1536,480), ltex=tex(lc);
-  const label=new THREE.Mesh(new THREE.PlaneGeometry(7.2,2.25),new THREE.MeshBasicMaterial({map:ltex,transparent:true,depthWrite:false})); label.rotation.x=-Math.PI/2; label.position.y=h-0.2; label.renderOrder=7; g.add(label);
-  g.userData.paint=()=>{ const c=lc.getContext('2d'); c.setTransform(3,0,0,3,0,0); c.clearRect(0,0,512,160); c.fillStyle='rgba(244,239,228,.88)'; c.fillRect(56,30,400,100); c.strokeStyle='rgba(138,110,54,.85)'; c.lineWidth=3; c.strokeRect(56,30,400,100); c.lineWidth=1; c.strokeRect(64,38,384,84);
-    c.fillStyle='#17382A'; c.textAlign='center'; c.textBaseline='middle'; c.font='700 62px '+SERIF; c.fillText(t('fogLabel'),256,82,350); ltex.needsUpdate=true; };
-  g.userData.set=(depth,opacity=1,slide=0,lift=0)=>{ body.scale.z=depth; g.position.set(0,lift,-slide); body.position.z=-HALF_L-0.08+depth/2; label.position.z=-HALF_L+Math.min(depth*0.5,depth-1.4);
-    shell.material.opacity=0.74*opacity; edges.material.opacity=0.9*opacity; rimM.opacity=0.95*opacity; label.material.opacity=opacity; g.visible=opacity>0.01; g.userData.depth=depth; };
   return g;
 }
 

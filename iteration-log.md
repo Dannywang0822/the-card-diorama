@@ -212,3 +212,9 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - **Publish**: `publish --no-wish`. Snapshot `d3041f05de9d71af3ed1` check passed, initially on `/p/` while `/g/` still served v11 `0eb8ec02feed70ca120e`. `recommend apply --snapshot d3041f05de9d71af3ed1` queued update review **#3059** at 18:55 UTC+8. **Approved** 2026-12-25 19:01:41 UTC+8: 评审建议通过，自动放行. `status --json`: live `d3041f05de9d71af3ed1`, channel `g`, application #3059 approved, recommended true, no wish field.
 - Archive: `versions/v12-20261225-1852/`.
 - GitHub: commit `dcf0f90` on `main`, tag `v12`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v12.
+
+## v13 (2026-12-25 21:54 UTC+8) — glass/acrylic hood removed
+- Danny hard rule at 21:30 UTC+8: no glass/acrylic hood, white-bordered box, or `雾罩盲打` / `BLIND` / `雾罩已掀` / `VEIL LIFTED` copy, and no replacement hard box.
+- The 20:21 `the-card-2` run was interrupted. It left WIP putting-tray changes uncommitted and did not remove the hood. `qa/v13/inspect.log` shows the Playwright page/browser closed at 21:11 UTC+8.
+- v13 removes `makeHood` and hood animation/callout, updates howto copy and the first-achievement display name, and replaces the cover with the open Sawgrass #17 diorama. Title unchanged. 10 courses / 180 holes and 10 achievements kept.
+- Published snapshot `36356955e06d1f6b78c8`, `--no-wish`. Update review #3152 approved 21:59:58 UTC+8. Live on `/g/`.

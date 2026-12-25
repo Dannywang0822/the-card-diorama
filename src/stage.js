@@ -1,10 +1,10 @@
-// The 3D stage: blind shot through the hood, flight, and the close-up putting green.
+// The 3D stage: open diorama tee shot, flight, and the close-up putting green.
 import * as THREE from 'three';
 import { t, cname, lang } from './i18n.js';
 import { Sound } from './audio.js';
 import { rng, canvas, tex, tableTexture, drawSeal, QUALITY } from './textures.js';
 import { buildTerrain, makeLie, HALF_L, HALF_W, BASE_Y } from './terrain.js';
-import { makePlinth, makeHood, makeFlag, makeSealDisc } from './diorama.js';
+import { makePlinth, makeFlag, makeSealDisc, walnutMat, brassMat } from './diorama.js';
 import { scoreLabel } from './scorecard.js';
 import { save, persist } from './store.js';
 import { BY } from './data.js';
@@ -22,7 +22,7 @@ const STRAT={ safe:{d:0.95,spread:0.7}, layup:{d:0.74,spread:0.65}, attack:{d:1.
 export const MODES={ champ:{ sweep:0.72, pure:0.035, angle:0.62, loss:0.45, gust:1.15, rough:0.82, cup:0.10, cupSpeed:1.5 },
   club:{ sweep:1.1, pure:0.08, angle:0.36, loss:0.22, gust:0.7, rough:0.9, cup:0.17, cupSpeed:1.9 } };
 
-let hooks, renderer, scene, camera, sun, plinth, hood, flag, sealDisc, ball, ballShadow, ring, aimLine, dust, fx, table, probe;
+let hooks, renderer, scene, camera, sun, plinth, flag, sealDisc, ball, ballShadow, ring, aimLine, dust, fx, table, probe;
 let calloutTimer=null;
 let S=null;                       // current hole session
 let vw=1, vh=1, pr=1, running=false, dirty=4, shadowDirty=true, last=0, lastRender=0, rendered=0, slowFrames=0, didRender=false;
@@ -137,7 +137,6 @@ async function buildScene(){
     const rimL=new THREE.DirectionalLight(0xfff0d0,0.55); rimL.position.set(6,8,-26); scene.add(rimL); fx=new THREE.Group(); scene.add(fx); });
   await step('table',()=>{ table=new THREE.Mesh(new THREE.PlaneGeometry(190,190),new THREE.MeshLambertMaterial({map:tableTexture()})); table.rotation.x=-Math.PI/2; table.position.y=BASE_Y-1.2; table.receiveShadow=true; scene.add(table); });
   await step('plinth',()=>{ plinth=makePlinth(); scene.add(plinth); });
-  await step('hood',()=>{ hood=makeHood(); scene.add(hood); });
   await step('props',()=>{ flag=makeFlag(); flag.scale.setScalar(1.35); sealDisc=makeSealDisc(); scene.add(flag,sealDisc);
     ball=new THREE.Mesh(new THREE.SphereGeometry(0.17,14,10),new THREE.MeshStandardMaterial({color:0xfffdf4,roughness:0.25,emissive:0x777060})); scene.add(ball);
     ballShadow=new THREE.Mesh(new THREE.CircleGeometry(0.22,16),new THREE.MeshBasicMaterial({color:0x06130d,transparent:true,opacity:0.42,depthWrite:false})); ballShadow.rotation.x=-Math.PI/2; ballShadow.renderOrder=4; scene.add(ballShadow);
@@ -180,17 +179,15 @@ export async function open(hole, opts={}){
   const mine=S, live=()=>my===openSeq&&S===mine;
   await nextFrame();
   stats.steps.push(['pre-lie',0,Math.round(performance.now())]); S.lie=makeLie(hole); stats.steps.push(['lie',0,Math.round(performance.now())]); await nextFrame();
-  S.terrain=keep||buildTerrain(hole,true); stats.steps.push(['terrain',0,Math.round(performance.now())]); if (!keep) scene.add(S.terrain.group); stats.steps.push(['added',0,Math.round(performance.now())]); busy=false; hood.visible=true;
+  S.terrain=keep||buildTerrain(hole,true); stats.steps.push(['terrain',0,Math.round(performance.now())]); if (!keep) scene.add(S.terrain.group); stats.steps.push(['added',0,Math.round(performance.now())]); busy=false;
   await nextFrame(); stats.steps.push(['afterTerrainYield',0,Math.round(performance.now())]);
   S.ball=[...hole.line[0]]; S.lieNow='tee'; S.wind=makeWind(course); S.club=autoClub(); S.aim=autoAim();
   const p=pin(); flag.position.copy(world(p)); flag.rotation.set(0,0,0);
   flag.rotation.y=Math.atan2(S.wind.tail,S.wind.cross); flag.rotation.z=0;
   plinth.visible=table.visible=true; sealDisc.visible=false; ball.visible=true; ball.scale.setScalar(1); ball.position.copy(world(S.ball,0.17));
-  const a=hole.line[0][1]*S.s, b=p[1]*S.s; S.fog=clamp(a+(b-a)*0.4+HALF_L,6,2*HALF_L*0.78); hood.userData.set(S.fog,0.93);
   sun.position.set(-14,30,12);
   $('#seal').hidden=true; dust.visible=false; stats.steps.push(['setup',0,Math.round(performance.now())]);
   await nextFrame(); stats.steps.push(['afterSetupYield',0,Math.round(performance.now())]);
-  hood.userData.paint(); stats.steps.push(['hoodpaint',0,Math.round(performance.now())]); await nextFrame();
   labels(); stats.steps.push(['labels',0,Math.round(performance.now())]); await nextFrame();
   hud(); shadowDirty=true; resize(); stats.steps.push(['resize',0,Math.round(performance.now())]); updateAim(); stats.steps.push(['aim',0,Math.round(performance.now())]);
   await nextFrame();
@@ -225,7 +222,7 @@ async function warmDraw(root, live){
 function drawNow(){ if (renderer&&S&&!S.opening){ place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh); if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; } renderer.render(S.putt?S.putt.scene:scene,camera); } }
 let raf=0;
 function lighten(root){ const f=m=>m.isMeshStandardMaterial?new THREE.MeshLambertMaterial({map:m.map,color:m.color,emissive:m.emissive,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,side:m.side,alphaTest:m.alphaTest}):m;
-  root.traverse(o=>{ if (o.material&&o.parent!==hood.children[0]) o.material=Array.isArray(o.material)?o.material.map(f):f(o.material); }); }
+  root.traverse(o=>{ if (o.material) o.material=Array.isArray(o.material)?o.material.map(f):f(o.material); }); }
 /* software tier: let shaders compile a few objects per frame instead of in one long stall */
 let pending=[];
 function stage(){ pending=[]; scene.traverse(o=>{ if ((o.isMesh||o.isLine||o.isPoints)&&o.visible&&o!==S.terrain.group.children[0]){ o.visible=false; pending.push(o); } }); }
@@ -245,7 +242,7 @@ export function labels(){
   const tr=hooks?.tourInfo?.(); const trTag=tr?(tr.played?t('tourSubDiff',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}):t('tourSub',{i:tr.idx+1,t:tr.total})).replace(' ','\u00a0'):'';
   $('#h-sub').textContent=[t('hole',{n:h.n}),t('par',{p:h.par}),h.yards+' '+t('yd'),t(S.mode),trTag].filter(Boolean).join(' · ');
   plinth.userData.paint({ title:cname(S.course), line:'#'+h.n+'  Par '+h.par+'  '+h.yards+' '+t('yd')+'  '+now, north:-h.bearing*RAD });
-  hood.userData.paint(); invalidate(3);
+  invalidate(3);
 }
 
 /* ---------- HUD ---------- */
@@ -305,7 +302,8 @@ export function strike(u){ if (!can()) return; const v=u??needle; return S.phase
 function burst(pos,color,n,up,size=0.09){ const geo=new THREE.BufferGeometry(), p=new Float32Array(n*3), v=[]; for (let i=0;i<n;i++){ p.set([pos.x,pos.y,pos.z],i*3); const a=Math.random()*6.283, s=Math.random()*1.5; v.push([Math.cos(a)*s,up*(0.4+Math.random()),Math.sin(a)*s]); }
   geo.setAttribute('position',new THREE.BufferAttribute(p,3)); const pts=new THREE.Points(geo,new THREE.PointsMaterial({color,size:size*2,transparent:true})); fx.add(pts); particles.push({pts,v,t:0,floor:pos.y}); }
 function splashRing(pos){ const m=new THREE.Mesh(new THREE.RingGeometry(0.18,0.27,28),new THREE.MeshBasicMaterial({color:0xE4F6F0,transparent:true,side:THREE.DoubleSide})); m.rotation.x=-Math.PI/2; m.position.copy(pos); m.position.y+=0.04; fx.add(m); tween(1100,k=>{ m.scale.setScalar(1+k*5); m.material.opacity=1-k; }).then(()=>disposeTree(m)); }
-function unveil(){ if (S.unveiled) return; S.unveiled=true; const depth=S.fog; Sound.play('unveil'); const ce=$('#callout'); if (!ce||!ce.classList.contains('on')) showCallout(t('callUnveil')); burst(new THREE.Vector3(0,0.9,-HALF_L+depth*0.65),0xF7E19C,30,2.1,0.065); tween(1200,k=>{ const e=ease(k); hood.userData.set(depth,0.93*(1-e),e*7,e*1.6); }); }
+// v13: Danny's hard rule (2026-12-25 21:30) — no glass/acrylic hood. The shot keeps its sound and sparkle, with no hood and no veil-lifted callout.
+function unveil(){ if (S.unveiled) return; S.unveiled=true; Sound.play('unveil'); burst(world(pin(),0.9),0xF7E19C,30,2.1,0.065); }
 
 async function swing(u){
   const mine=S; busy=true; setTimeout(()=>Sound.unlock(),0);
@@ -378,6 +376,71 @@ function leaveGreen(){
   hideCallout(); disposeTree(S.putt.scene); S.putt=null; S.lieNow=lieAt(S.ball); ball.visible=true; ball.position.copy(world(S.ball,0.17)); if (S.tracer) S.tracer.visible=false; shadowDirty=true; nextShot(); resize();
 }
 
+
+/* v13: walnut display case around the close-up green, fitted to the visible play area so the
+   putting payoff still reads as the museum diorama rather than a flat striped green. */
+function makePuttTray(){
+  const g=new THREE.Group(); g.name='puttTray';
+  const wood=walnutMat(1.4,1.4), brass=brassMat();
+  const rail=(w,d)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.34,d),wood); m.position.y=0.55; m.castShadow=false; return m; };
+  const lip=(w,d)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,0.05,d),brass); m.position.y=0.74; return m; };
+  g.userData.parts={};
+  for (const side of ['n','s','e','w']){
+    const r=rail(1,1), l=lip(1,1); r.name=side; l.name=side+'lip'; g.add(r,l); g.userData.parts[side]={r,l};
+  }
+  const rivet=new THREE.SphereGeometry(0.16,8,6,0,6.3,0,1.4);
+  g.userData.rivets=[0,1,2,3].map(()=>{ const m=new THREE.Mesh(rivet,brass); g.add(m); return m; });
+  g.visible=false; return g;
+}
+const _trayRay=new THREE.Vector3(), _trayDir=new THREE.Vector3();
+function groundAt(sx,sy){
+  _trayRay.set((sx/vw)*2-1, -(sy/vh)*2+1, 0.5).unproject(camera);
+  _trayDir.copy(_trayRay).sub(camera.position);
+  if (Math.abs(_trayDir.y)<1e-5) return null;
+  const t=(0-camera.position.y)/_trayDir.y; if (t<=0) return null;
+  return camera.position.clone().addScaledVector(_trayDir,t);
+}
+function fitPuttTray(){
+  const P=S&&S.putt; if (!P||!P.tray||!camera) return;
+  place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh); camera.updateMatrixWorld(true); camera.updateProjectionMatrix();
+  const gap=$('#gap').getBoundingClientRect(), chips=$('#chips').getBoundingClientRect(), status=$('#status').getBoundingClientRect(), tray=$('#tray').getBoundingClientRect();
+  const top=Math.max(gap.top+2, chips.bottom-10);   // let the far rail sit high enough that the flag clears it
+  const botLimit=status.height>2?status.top-5:Math.min(gap.bottom, tray.top)-6;
+  const bottom=Math.min(botLimit, tray.top-8);
+  const left=10, right=vw-10;
+  if (bottom-top<80 || right-left<80){ P.tray.visible=false; return; }
+  const corners=[[left,top],[right,top],[right,bottom],[left,bottom]].map(([x,y])=>groundAt(x,y));
+  if (corners.some(c=>!c)){ P.tray.visible=false; return; }
+  const az=cam.az, rx=Math.cos(az), rz=-Math.sin(az), fx=-Math.sin(az), fz=-Math.cos(az);
+  const cx=cam.t.x, cz=cam.t.z;
+  let minR=1e9,maxR=-1e9,minF=1e9,maxF=-1e9;
+  for (const c of corners){ const dx=c.x-cx, dz=c.z-cz; const r=dx*rx+dz*rz, f=dx*fx+dz*fz; minR=Math.min(minR,r); maxR=Math.max(maxR,r); minF=Math.min(minF,f); maxF=Math.max(maxF,f); }
+  const spanR=maxR-minR, spanF=maxF-minF;
+  if (!(spanR>1&&spanF>1)){ P.tray.visible=false; return; }
+  const thick=Math.max(0.28, Math.min(spanR,spanF)*0.045);
+  const inset=thick*0.55;
+  minR+=inset; maxR-=inset; minF+=inset; maxF-=inset;
+  const midR=(minR+maxR)/2, midF=(minF+maxF)/2;
+  const width=maxR-minR, depth=maxF-minF;
+  const g=P.tray; g.visible=true;
+  g.position.set(cx+rx*midR+fx*midF, 0, cz+rz*midR+fz*midF);
+  g.rotation.y=az;
+  const set=(side,x,z,w,d,lx,lz,lw,ld)=>{
+    const {r,l}=g.userData.parts[side];
+    r.scale.set(w,1,d); r.position.set(x,0.55,z);
+    l.scale.set(lw,1,ld); l.position.set(lx,0.74,lz);
+  };
+  // local +z is the group's forward after rotation.y = az? Box is axis aligned in local space.
+  // rotation.y = az maps local +z toward (sin(az), cos(az)), which is toward the camera (screen down).
+  const brassW=Math.max(0.06, thick*0.22);
+  set('n', 0, -depth/2, width+thick, thick, 0, -depth/2+thick*0.32, width, brassW);
+  set('s', 0,  depth/2, width+thick, thick, 0,  depth/2-thick*0.32, width, brassW);
+  set('w', -width/2, 0, thick, depth+thick, -width/2+thick*0.32, 0, brassW, depth);
+  set('e',  width/2, 0, thick, depth+thick,  width/2-thick*0.32, 0, brassW, depth);
+  const cornersLocal=[[-width/2,-depth/2],[width/2,-depth/2],[width/2,depth/2],[-width/2,depth/2]];
+  g.userData.rivets.forEach((m,i)=>{ m.position.set(cornersLocal[i][0],0.72,cornersLocal[i][1]); const sc=Math.max(0.7,thick*1.6); m.scale.setScalar(sc); });
+}
+
 /* ---------- close-up putting ---------- */
 /* slope = DEM macro gradient at the green (about 90 m grid) + a small seeded, stylised micro-break */
 function makePutt(at=S.ball){
@@ -427,8 +490,13 @@ function makePutt(at=S.ball){
   const cupLip=new THREE.Mesh(new THREE.RingGeometry(cr*0.86,cr*1.04,28),new THREE.MeshBasicMaterial({color:0xEFE7D4,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5})); cupLip.rotation.x=-Math.PI/2; cupLip.position.y=0.015; sc.add(cupLip);
   const cupRim=new THREE.Mesh(new THREE.RingGeometry(cr*1.04,cr*1.26,28),new THREE.MeshBasicMaterial({color:0xC5A25D,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5})); cupRim.rotation.x=-Math.PI/2; cupRim.position.y=0.016; sc.add(cupRim);
   const pf=makeFlag(); pf.position.y=0; pf.rotation.y=Math.atan2(S.wind.tail,S.wind.cross); sc.add(pf); P.flag=pf;
-  P.ball=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,12),new THREE.MeshStandardMaterial({color:0xfffdf4,roughness:0.3,emissive:0x777060})); sc.add(P.ball);
-  P.shadow=new THREE.Mesh(new THREE.CircleGeometry(0.135,16),new THREE.MeshBasicMaterial({color:0x06130d,transparent:true,opacity:0.38,depthWrite:false})); P.shadow.rotation.x=-Math.PI/2; sc.add(P.shadow);
+  // v13: the far walnut rail can cover the flag when the cup sits near it. Keep the flag readable on top of the rail.
+  // v13: the close-up ball was a speck (~6 CSS px). Draw it larger, with a dark rim and a contact shadow,
+  // so the putting payoff is readable. Physics still uses the real ball/cup sizes.
+  P.ball=new THREE.Mesh(new THREE.SphereGeometry(PUTT_BALL_R,20,14),new THREE.MeshStandardMaterial({color:0xfffdf4,roughness:0.28,emissive:0x8a8470})); sc.add(P.ball);
+  P.rim=new THREE.Mesh(new THREE.RingGeometry(PUTT_BALL_R*0.92,PUTT_BALL_R*1.28,24),new THREE.MeshBasicMaterial({color:0x1a2a1c,transparent:true,opacity:0.55,side:THREE.DoubleSide,depthWrite:false})); P.rim.rotation.x=-Math.PI/2; sc.add(P.rim);
+  P.shadow=new THREE.Mesh(new THREE.CircleGeometry(PUTT_BALL_R*1.15,18),new THREE.MeshBasicMaterial({color:0x06130d,transparent:true,opacity:0.42,depthWrite:false})); P.shadow.rotation.x=-Math.PI/2; sc.add(P.shadow);
+  P.tray=makePuttTray(); sc.add(P.tray);
   P.beads=new THREE.InstancedMesh(new THREE.SphereGeometry(0.056,6,4),new THREE.MeshBasicMaterial({color:0xEEFFC2}),110); P.beads.frustumCulled=false; sc.add(P.beads);
   P.seeds=[...Array(110)].map(()=>{ const a2=r()*6.283, q=Math.sqrt(r())*Math.min(9,d+3); return [Math.cos(a2)*q-0+b[0]/2*r(), Math.sin(a2)*q+b[1]/2*r(), r()]; });
   P.line=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xfff2c8,dashSize:0.3,gapSize:0.2,depthTest:false,transparent:true})); sc.add(P.line);
@@ -437,6 +505,7 @@ function makePutt(at=S.ball){
 }
 // the close-up covers the cup plus the ball: 24 m around the pin is enough for putts up to 15 m, longer ones build a wider one
 const puttRadius=d=>Math.max(24,d+9);
+const PUTT_BALL_R=0.2;   // visual only; v12 drew 0.11
 const putDist=()=>Math.hypot(S.putt.b[0],S.putt.b[1]);
 const putMax=()=>Math.max(3,putDist()*1.7);
 function puttAngle(){ const b=S.putt.b; return Math.atan2(-b[0],b[1])+S.putt.off; }
@@ -490,22 +559,22 @@ function startPutting(){
   hideCallout(); S.phase='putt'; const g=pin(), rel=[S.ball[0]-g[0],S.ball[1]-g[1]], ready=puttCache&&puttCache.key===S.hole.key&&puttCache.P.R>=puttRadius(Math.hypot(...rel));
   if (puttCache&&!ready) disposeTree(puttCache.P.scene);
   if (ready){ S.putt=puttCache.P; S.putt.b=rel; S.putt.off=0; } else { S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); }
-  puttCache=null; hood.visible=false; if (!S.unveiled) S.unveiled=true;
+  puttCache=null; if (!S.unveiled) S.unveiled=true;
   S.msg=t('onGreen',{d:(putDist()*YD).toFixed(1)}); const P=S.putt;
-  P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); if (P.shadow){ P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]); P.shadow.visible=true; } puttAim(); hud(); resize(); Sound.play('slide');
+  P.ball.position.set(P.b[0],P.y(...P.b)+PUTT_BALL_R,P.b[1]); if (P.rim){ P.rim.position.set(P.b[0],P.y(...P.b)+0.02,P.b[1]); P.rim.visible=true; } if (P.shadow){ P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]); P.shadow.visible=true; } puttAim(); hud(); resize(); Sound.play('slide');
   const k0=cam.dist*1.7; tween(700,k=>{ cam.dist=lerp(k0,goal.dist,ease(k)); });
 }
 async function putt(u){
   const mine=S, P=S.putt; busy=true; Sound.unlock(); Sound.play('tick');
   const d=putDist(), power=Math.max(0.15,u*putMax()); S.acc.push(Math.max(0,1-Math.abs(u*putMax()-d)/d-Math.abs(P.off)*3));
   const res=simulate(power,puttAngle()); S.strokes++; S.putts++; S.phase='rolling'; P.line.visible=P.path.visible=false; S.msg=t('rolling'); hud();
-  const path=res.path; await tween(clamp(path.length*33,500,3500),k=>{ const i=k*(path.length-1), a=path[Math.floor(i)], b=path[Math.min(path.length-1,Math.floor(i)+1)], x=lerp(a[0],b[0],i%1), z=lerp(a[1],b[1],i%1); const gy=P.y(x,z); P.ball.position.set(x,gy+0.11,z); if (P.shadow) P.shadow.position.set(x,gy+0.015,z); });
+  const path=res.path; await tween(clamp(path.length*33,500,3500),k=>{ const i=k*(path.length-1), a=path[Math.floor(i)], b=path[Math.min(path.length-1,Math.floor(i)+1)], x=lerp(a[0],b[0],i%1), z=lerp(a[1],b[1],i%1); const gy=P.y(x,z); P.ball.position.set(x,gy+PUTT_BALL_R,z); if (P.rim) P.rim.position.set(x,gy+0.02,z); if (P.shadow) P.shadow.position.set(x,gy+0.015,z); });
   if (S!==mine) return;
-  if (res.holed){ Sound.play('cup'); if (P.shadow) P.shadow.visible=false; await tween(300,k=>{ P.ball.position.set(Math.cos(k*14)*0.07*(1-k),0.11-k*0.22,Math.sin(k*14)*0.07*(1-k)); }); P.ball.visible=false; S.msg=t('holed',{n:S.putts}); hud(); await wait(600); busy=false; return finish(); }
+  if (res.holed){ Sound.play('cup'); if (P.shadow) P.shadow.visible=false; await tween(300,k=>{ P.ball.position.set(Math.cos(k*14)*0.07*(1-k),PUTT_BALL_R-k*(PUTT_BALL_R+0.11),Math.sin(k*14)*0.07*(1-k)); if (P.rim) P.rim.visible=false; }); P.ball.visible=false; S.msg=t('holed',{n:S.putts}); hud(); await wait(600); busy=false; return finish(); }
   const l=P.lie(...res.end);
   if (l==='water'||l==='ob'){ S.strokes++; S.pen++; } else P.b=[res.end[0],res.end[1]];   // a penalty replays from the previous spot
   const left=putDist(); S.ball=[P.b[0]+pin()[0],P.b[1]+pin()[1]]; P.off=0;
-  P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); if (P.shadow) P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]);
+  P.ball.position.set(P.b[0],P.y(...P.b)+PUTT_BALL_R,P.b[1]); if (P.rim){ P.rim.position.set(P.b[0],P.y(...P.b)+0.02,P.b[1]); P.rim.visible=true; } if (P.shadow) P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]);
   const long=(P.b[0]*-path[0][0]+P.b[1]*-path[0][1])>0;
   if (res.lip&&l!=='water'&&l!=='ob') showCallout(t('callLip'),'hot');
   S.msg=l==='water'?t('penalty'):l==='ob'?t('ob'):res.lip?t('lipOut'):t(long?'puttLong':'puttShort',{d:(left*YD).toFixed(1)});
@@ -521,7 +590,7 @@ async function finish(){
   const mine=S, h=S.hole; S.phase='done'; busy=false; ring.visible=aimLine.visible=aimDots.visible=false;
   S.strokes=Math.min(S.strokes,h.par+5);
   if (S.putt){ disposeTree(S.putt.scene); S.putt=null; ball.position.copy(world(pin(),0.05)); ball.visible=false; }
-  S.unveiled=true; hood.visible=false; if (S.tracer) S.tracer.visible=true;
+  S.unveiled=true; if (S.tracer) S.tracer.visible=true;
   const diff=S.strokes-h.par, acc=S.acc.length?S.acc.reduce((a,b)=>a+b,0)/S.acc.length:0.5;
   const iq=Math.round(clamp(100-diff*13+(acc-0.6)*40-S.pen*7+(S.mode==='champ'?6:0)+(S.putts<=1?4:0),55,165));
   const badges=[]; if (diff<0) badges.push('birdie'); if (S.wind.mph>=12&&diff<=0) badges.push('wind'); if (S.sand&&diff<=0) badges.push('sand'); if (S.putts===1) badges.push('onePutt'); if (diff===0&&(S.sand||S.rough||S.pen)) badges.push('save');
@@ -567,7 +636,7 @@ function fit(points,target,az,el,rect){
   const [a,b,c,e]=measure(hi); return { dist:hi, ox:(a+c)/2-(rect.x+rect.w/2), oy:(b+e)/2-(rect.y+rect.h/2) };
 }
 function safeRect(){ const g=$('#gap').getBoundingClientRect(); const tall=vh>vw&&vw<600; const lift=tall&&vh>=640?32:0; const s=S?.demo?52:vh<600?20:lift?10:22;
-  // v12: on short phones the player tray shrinks the gap, so the Fog-Hood model is fitted into the chip band as well
+  // v12: on short phones the player tray shrinks the gap, so the open diorama is fitted into the chip band as well
   // and uses the full gap height. The feed demo already fills this space; takeover should not shrink the diorama.
   if (tall && vh<640 && S && !S.demo && !S.putt) {
     const chips=$('#chips').getBoundingClientRect();
@@ -580,9 +649,13 @@ function frame(snap){
   if (!S) return; invalidate(); const rect=safeRect();
   let pts, tg, az, el;
   if (S.putt){ const P=S.putt, b=P.b, d=putDist()||1; tg=new THREE.Vector3(b[0]/2,P.y(b[0]/2,b[1]/2),b[1]/2); az=Math.atan2(b[0],b[1]); el=0.9;
-    const f=[-b[0]/d,-b[1]/d], r=[-f[1],f[0]], w=Math.max(1.2,d*0.22); pts=[];
+    const f=[-b[0]/d,-b[1]/d], r=[-f[1],f[0]], w=Math.max(2.1,d*0.36); pts=[];
     for (const [q,h] of [[[0,0],0],[[0,0],2],[b,0]]) for (const s of [-w,w]) pts.push(new THREE.Vector3(q[0]+r[0]*s,h+P.y(...q),q[1]+r[1]*s));
-    pts.push(new THREE.Vector3(-f[0]*-1.2,0,-f[1]*-1.2), new THREE.Vector3(b[0]-f[0]*1.2,P.y(...b),b[1]-f[1]*1.2));
+    // v13: leave room inside the walnut display frame so the cup, flag and ball are not covered by the rails
+    // Extra room past the cup: perspective compresses the far side, and the flag stands ~1.5 m above the cup.
+    const margin=Math.max(3.6,d*0.48);
+    const far=margin*1.85;
+    pts.push(new THREE.Vector3(f[0]*far,0,f[1]*far), new THREE.Vector3(f[0]*far,1.7,f[1]*far), new THREE.Vector3(0,1.7,0), new THREE.Vector3(b[0]-f[0]*margin,P.y(...b),b[1]-f[1]*margin));
   } else {
     const wide=vw>=900||(vw>vh&&vh<=500); az=wide?0.34:0.06; el=wide?0.72:0.86; tg=new THREE.Vector3(0,-0.6,0.8); pts=[];
     // v7: around the green the camera moves in on ball and flag, so a chip is as readable as a drive
@@ -619,7 +692,7 @@ function loop(now){
     if (moving||dirty>0||shadowDirty||idle){
       place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh);
       const sec=now/1000, step=Math.min(0.1,(now-lastRender)/1000);
-      if (S.putt){ const P=S.putt; P.flag.userData.wave(sec,S.wind.mph); syncShadow();
+      if (S.putt){ const P=S.putt; P.flag.userData.wave(sec,S.wind.mph); syncShadow(); fitPuttTray();
         P.seeds.forEach((s,i)=>{ const [gx,gz]=P.grad(s[0],s[1]); s[0]-=gx*30*step; s[1]-=gz*30*step; s[2]+=step*0.35; if (s[2]>1){ s[2]=0; const a=Math.random()*6.283, q=Math.sqrt(Math.random())*Math.min(9,putDist()+3); s[0]=Math.cos(a)*q+P.b[0]*Math.random()*0.5; s[1]=Math.sin(a)*q+P.b[1]*Math.random()*0.5; }
           const sc=Math.sin(s[2]*Math.PI); m4.makeScale(sc,sc,sc); m4.setPosition(s[0],P.y(s[0],s[1])+0.06,s[1]); P.beads.setMatrixAt(i,m4); }); P.beads.instanceMatrix.needsUpdate=true;
         renderer.render(P.scene,camera);

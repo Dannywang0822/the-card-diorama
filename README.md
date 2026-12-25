@@ -1,6 +1,6 @@
 # 掀雾一杆 · UNVEIL 18
 
-A museum-style 3D golf diorama. It holds 10 famous courses (180 holes), every one with OpenStreetMap outlines on all 18 holes, in a walnut model box; each hole sits under a frosted hood. Lift one out, play the tee shot blind, watch the fog peel back, putt out and stamp a wax seal. Chinese (default) and English.
+A museum-style 3D golf diorama. It holds 10 famous courses (180 holes), every one with OpenStreetMap outlines on all 18 holes, in a walnut model box. Lift one out, read the open hole from the tee, play the shot, putt out and stamp a wax seal. Since v13 there is no glass or acrylic hood over the model. Chinese (default) and English.
 (Working title before the rename: "THE CARD · World Diorama Blind Golf".)
 
 ## v7

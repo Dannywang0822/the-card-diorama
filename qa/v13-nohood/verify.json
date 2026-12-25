@@ -1,0 +1,468 @@
+{
+  "shots": {
+    "320-zh-demo": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-takeover": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-shot900": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": "✦ 纯击 · PURE",
+      "issues": []
+    },
+    "320-zh-shot2200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-shot4200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-putt0": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-end": {
+      "view": "stage",
+      "phase": "done",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-back": {
+      "view": "home",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-home": {
+      "view": "home",
+      "callout": null,
+      "issues": []
+    },
+    "320-zh-courseRequests": [
+      "tpc-sawgrass.json 200",
+      "pebble-beach.json 200",
+      "augusta-national-gc.json 200",
+      "cypress-point.json 200"
+    ],
+    "320-en-demo": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-en-takeover": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-en-shot900": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": "✦ PURE STRIKE",
+      "issues": []
+    },
+    "320-en-shot2200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-en-shot4200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-en-putt0": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-en-end": {
+      "view": "stage",
+      "phase": "done",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "320-en-back": {
+      "view": "home",
+      "callout": null,
+      "issues": [
+        "hoodWords [\"Blind golf atlas\"]"
+      ]
+    },
+    "320-en-home": {
+      "view": "home",
+      "callout": null,
+      "issues": [
+        "hoodWords [\"Blind golf atlas\"]"
+      ]
+    },
+    "320-en-courseRequests": [
+      "tpc-sawgrass.json 200",
+      "pebble-beach.json 200"
+    ],
+    "375-zh-demo": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-takeover": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-shot900": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": "✦ 纯击 · PURE",
+      "issues": []
+    },
+    "375-zh-shot2200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-shot4200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-putt0": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-end": {
+      "view": "stage",
+      "phase": "done",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-back": {
+      "view": "home",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-home": {
+      "view": "home",
+      "callout": null,
+      "issues": []
+    },
+    "375-zh-courseRequests": [
+      "tpc-sawgrass.json 200",
+      "pebble-beach.json 200"
+    ],
+    "375-en-demo": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-en-takeover": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-en-shot900": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-en-shot2200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-en-shot4200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-en-putt0": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-en-end": {
+      "view": "stage",
+      "phase": "done",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "375-en-back": {
+      "view": "home",
+      "callout": null,
+      "issues": [
+        "hoodWords [\"Blind golf atlas\"]"
+      ]
+    },
+    "375-en-home": {
+      "view": "home",
+      "callout": null,
+      "issues": [
+        "hoodWords [\"Blind golf atlas\"]"
+      ]
+    },
+    "375-en-courseRequests": [
+      "tpc-sawgrass.json 200",
+      "pebble-beach.json 200"
+    ],
+    "390-zh-demo": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-takeover": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-shot900": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": "上果岭 · 距洞 10.6 码",
+      "issues": []
+    },
+    "390-zh-shot2200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-shot4200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-putt0": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-end": {
+      "view": "stage",
+      "phase": "done",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-back": {
+      "view": "home",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-home": {
+      "view": "home",
+      "callout": null,
+      "issues": []
+    },
+    "390-zh-courseRequests": [
+      "tpc-sawgrass.json 200",
+      "pebble-beach.json 200"
+    ],
+    "390-en-demo": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-en-takeover": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-en-shot900": {
+      "view": "stage",
+      "phase": "flight",
+      "key": "tpc-sawgrass:17",
+      "callout": "✦ PIN HIGH · 4.0 yd",
+      "issues": []
+    },
+    "390-en-shot2200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-en-shot4200": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-en-putt0": {
+      "view": "stage",
+      "phase": "putt",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-en-end": {
+      "view": "stage",
+      "phase": "done",
+      "key": "tpc-sawgrass:17",
+      "callout": null,
+      "issues": []
+    },
+    "390-en-back": {
+      "view": "home",
+      "callout": null,
+      "issues": [
+        "hoodWords [\"Blind golf atlas\"]"
+      ]
+    },
+    "390-en-home": {
+      "view": "home",
+      "callout": null,
+      "issues": [
+        "hoodWords [\"Blind golf atlas\"]"
+      ]
+    },
+    "390-en-courseRequests": [
+      "tpc-sawgrass.json 200",
+      "pebble-beach.json 200"
+    ],
+    "augusta-12-zh-tee": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "augusta-national-gc:12",
+      "callout": null,
+      "issues": []
+    },
+    "augusta-12-en-tee": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "augusta-national-gc:12",
+      "callout": null,
+      "issues": []
+    },
+    "augusta-13-zh-tee": {
+      "view": "stage",
+      "phase": "swing",
+      "key": "augusta-national-gc:13",
+      "callout": null,
+      "issues": []
+    }
+  },
+  "checks": [
+    {
+      "name": "no console errors",
+      "ok": true,
+      "value": []
+    },
+    {
+      "name": "no layout/text issues",
+      "ok": false,
+      "value": [
+        [
+          "320-en-back",
+          [
+            "hoodWords [\"Blind golf atlas\"]"
+          ]
+        ],
+        [
+          "320-en-home",
+          [
+            "hoodWords [\"Blind golf atlas\"]"
+          ]
+        ],
+        [
+          "375-en-back",
+          [
+            "hoodWords [\"Blind golf atlas\"]"
+          ]
+        ],
+        [
+          "375-en-home",
+          [
+            "hoodWords [\"Blind golf atlas\"]"
+          ]
+        ],
+        [
+          "390-en-back",
+          [
+            "hoodWords [\"Blind golf atlas\"]"
+          ]
+        ],
+        [
+          "390-en-home",
+          [
+            "hoodWords [\"Blind golf atlas\"]"
+          ]
+        ]
+      ]
+    }
+  ],
+  "errors": [],
+  "ok": false
+}

@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 19:04 UTC+8
+Last updated: 2026-12-25 22:05 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,13 +11,20 @@ Last updated: 2026-12-25 19:04 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v12** — snapshot `d3041f05de9d71af3ed1` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 18:55 UTC+8 on `/p/`; update review #3059 approved 2026-12-25 19:01:41 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v11 `0eb8ec02feed70ca120e`, approved 16:53 UTC+8.
+- Current live version: **v13** — snapshot `36356955e06d1f6b78c8` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 21:54 UTC+8 on `/p/`; update review #3152 approved 2026-12-25 21:59:58 UTC+8 (评审建议通过，自动放行). Previous live: **v12** — snapshot `d3041f05de9d71af3ed1` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-25 18:55 UTC+8 on `/p/`; update review #3059 approved 2026-12-25 19:01:41 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v11 `0eb8ec02feed70ca120e`, approved 16:53 UTC+8.
 - Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
 - Recommendation status: **approved** on v3 snapshot `2867a74993c7fdcf3499` (2026-12-24 19:01 UTC+8): "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推"; `recommended: true`. (v2 was rejected: `"ai": false`.)
 - Archive: `versions/v9-20261225-1236/` (v9), `versions/v8-20261225-1040/` (v8), `versions/v7-20261225-0820/` (v7), `versions/v6-20261225-0507/` (v6), `versions/v5-20261225-0045/` (v5), `versions/v4-20261224-2240/` (v4), `versions/v3-20261224-1857/` (v3), `versions/v2-20261224-1659/` (v2), `versions/v1-20261224-1541/` (v1)
+
+## Danny hard rule (2026-12-25 21:30 UTC+8) — NO glass / acrylic hood
+- Danny directly required that the 3D rectangular glass/acrylic hood (`hood`) be removed completely from 《掀雾一杆》.
+- **Never bring back** the glass/acrylic hood, its bright white border/edges, the top `雾罩盲打` / `BLIND` plaque, or the copy `雾罩已掀` / `VEIL LIFTED` / `雾罩下` / `掀开雾罩` / `Fog-Hood`, in the single-hole diorama, drawer/home thumbnails, feed demo, takeover, or the cover.
+- **Do not replace it** with another hard-edged box, opaque fog slab, frosted lid, or cover. The terrain, green, water, bunkers and flag stay fully visible from the first frame. At most an ultra-light, borderless ground mist is allowed, and only if it cannot hide the green or flag.
+- Keep the official title 《掀雾一杆》 / `UNVEIL 18`.
+- v13 removed `makeHood()` and all hood calls. The in-flight sparkle/sound stays, without a hood or veil callout.
 
 ## Hard Boundaries (Never Violate)
 - Stay strictly inside `/workspace/the-card-diorama/`.
@@ -148,3 +155,16 @@ Last updated: 2026-12-25 19:04 UTC+8
 - Decision: iterated to v12 because retention is still weak (~32 s/play, 0 likes). v12 is live on `/g/`. Next check: whether avg play time and likes move.
 - Archive: `versions/v12-20261225-1852/`.
 - GitHub: commit `dcf0f90` on `main`, tag `v12`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v12.
+
+## v13 (2026-12-25 21:54 UTC+8) — hood removed, approved & live on /g/ (2026-12-25 21:59 UTC+8)
+- Danny 2026-12-25 21:30 UTC+8: completely remove the glass/acrylic hood. See the hard rule above.
+- Interrupted `the-card-2` run at 20:21 UTC+8 left uncommitted WIP in the working tree: `src/stage.js` (walnut putting tray, larger putting ball, flag margin), `src/i18n.js` (only `plays like` spacing), and rebuilt bundles. It did **not** remove the hood. `qa/v13/inspect.log` ends at 21:11 UTC+8 with `page.waitForTimeout: Target page, context or browser has been closed` in `qa/v13-inspect.mjs`. Those WIP putting changes were kept after visual check: the flag and ball stay readable, and the tray is the walnut rail of the close-up green, not a glass lid.
+- Removed the frosted acrylic hood, white edges and `雾罩盲打` / `BLIND` plaque from `src/diorama.js` and `src/stage.js`. No replacement cover or mist. Slide-off animation and `雾罩已掀` / `VEIL LIFTED` callout removed.
+- Copy: howto lines in `game.json` and locales zh-CN/zh-TW/en/ja/ko no longer mention a fog hood. Achievement `first-veil` display name changed (id unchanged): zh `首洞盖印`, en `First Seal`, and matching ja/ko/zh-TW. All 10 achievements and `xd-play.js` remain.
+- Cover regenerated: 600×800 WebP of the open TPC Sawgrass #17 diorama, no hood. Applied with `taptap-play cover`.
+- QA: `qa/v13-nohood/` at 320×568, 375×667, 390×844, zh and en, plus drawer grid/course thumbnails and Augusta #12/#13. Hood absent everywhere checked. 0 console errors. No horizontal overflow, tap targets and fonts ok in the play-through probe. `qa/audit.mjs`: 462 states, 0 clipped/overlaps/small/smallFont/hOverflow/cjk/errors; 4 `textOverlaps` on `course-after` (`#cname`/`#cloc` vs achievement toast nodes) — follow-up screenshot of that state showed no visible toast over the title. Course files remain plain JSON (10 courses).
+- `taptap-play check`: passed, 23 files, 1.3 MiB, snapshot `36356955e06d1f6b78c8`, 10 achievements, 2 leaderboards.
+- `taptap-play quality`: local software-render rehearsal still flags startup timings (`coldMs`, `warmMs`, `gapMs`, `inputMs`, heartbeat) as review-send-back items; does not block publishing. Review #3152 approved.
+- Publish: `publish --no-wish`. Snapshot `36356955e06d1f6b78c8` check passed. `recommend apply --snapshot 36356955e06d1f6b78c8` queued update review **#3152**, approved 2026-12-25 21:59:58 UTC+8: 评审建议通过，自动放行. `status --json`: live `36356955e06d1f6b78c8`, channel `g`, recommended true, no wish field. `/g/` and `/p/` both reference `u-wybuez4vmr/36356955e06d1f6b78c8`.
+- Archive: `versions/v13-20261225-2155/`.
+- GitHub: recorded in the follow-up docs commit after tag `v13`.

@@ -1,4 +1,4 @@
-// The self-playing round shown in the TapTap feed: aim, swing, the hood slides open, putt, wax seal, next course.
+// The self-playing round shown in the TapTap feed: aim, swing, flight, putt, wax seal, next course.
 import * as Stage from './stage.js';
 import { Sound } from './audio.js';
 
@@ -19,7 +19,7 @@ export async function runDemo(openHole){
   const next=()=>{ if (!live()) return; index++; runDemo(openHole); };
   Stage.wait(21000).then(next);                       // hard limit, below demo.maxMs
   // v11: no idle beat. Aim sway and the tempo needle start on the first frames, and the swing follows within ~0.4 s,
-  // so a feed scroller sees the model move inside the first second and the Fog-Hood unveil inside about three.
+  // so a feed scroller sees the model move inside the first second and the shot in flight inside about three.
   await Promise.all([Stage.sway(380), Stage.meterTo(0.5,340)]); if (!live()) return;
   touch('#swingb'); await Stage.strike(0.5); if (!live()) return;
   await Stage.wait(150); if (!live()) return;
