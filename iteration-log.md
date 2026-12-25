@@ -136,3 +136,19 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - Snapshot `c089623cd88098f7b185` (23 files, 1.3 MiB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
   - Public community build live at `https://play.taptap.com/p/t2drry-unveil-18`; update review #2846 (queued) submitted for `https://play.taptap.com/g/t2drry-unveil-18`.
   - Archive saved at `versions/v8-20261225-1040/`.
+
+## v9 (2026-12-25 12:36 UTC+8) — Gold sweet-spot meter, brass cup putting, Tour Medal scorecard & clean bilingual Tour labels
+- **Why**: 7-day TapTap stats remained at 67 views, 9 plays, 9 players, 5 min total play (~33 s avg/play), 0 likes, 0 comments; >90 min elapsed since v8 (v8 approved on `/g/` at 10:45 UTC+8). Visual review of v8 screenshots also caught four polish gaps: broken English Tour short names (`St #17 → The #3 → Royal #5`), a dark-red sweet spot under a "gold sweet spot" label, stale approach callouts lingering over the putting line, and an unframed flat black putting cup.
+- **What changed**:
+  - **Clean Bilingual Course Short Names (`src/app.js`)**: Added curated `SHORT_EN` / `SHORT_ZH` names for all 10 courses so the Daily 3-Hole World Tour banner and next-stop CTA read cleanly in both languages (`St Andrews #17 → Clearwater #3 → Melbourne #5` / `圣安德鲁斯 #17 → 清水湾 #3 → 墨尔本 #5`).
+  - **Gleaming Gold Sweet-Spot & Tactile Putting Target (`style.css`)**: Upgraded `.meter` to a deep forest-slate trough with brass inner border, `#sweet` to a gleaming brushed-gold band with an ivory center hairline (`::after`), and `#target` to a luminous gold-vermilion power pin so the meter visuals match the "gold sweet spot" cue at a glance.
+  - **Close-Up Putting Green & Fog-Hood Unveil Polish (`src/stage.js`, `src/i18n.js`)**: Added a polished brass cup rim + ivory inner lip around the recessed cup, a grounded contact shadow under the putting ball, live 3D ball-shadow tracking in the diorama render loop, `hideCallout()` on entering/leaving the green (eliminating stale approach callouts over the putting line), tactile `LIP OUT!` / `擦洞而出！` and `VEIL LIFTED` / `雾罩已掀` callouts, and an extra golden shimmer burst along the sliding acrylic hood edge.
+  - **3-Hole World Tour Medal & Mini-Scorecard (`src/app.js`, `src/stage.js`, `src/i18n.js`, `style.css`)**: Upgraded `#seal-tour` on the Wax Seal card to display per-stop score pills (`① -1  ② -1  ③ -1`) and award a Tour Medal rank upon 3/3 completion (`🏆 巡回金印` / `🏆 Tour Gold`, `🥈 巡回银印` / `🥈 Tour Silver`, `🥉 巡回完赛` / `🥉 Tour Finisher`).
+- **QA & Visual Verification (headless Chrome + SwiftShader WebGL)**:
+  - `qa/audit.mjs taptap-play`: 462 states, 5,381 controls — `clipped: 0, overlaps: 0, textOverlaps: 0, occluded: 0, small: 0, smallFont: 0, hOverflow: 0, truncated: 0, cjk: 0, errors: 0, external: 0, topBar: 0, chrome: 0`.
+  - `qa/v9-verify.mjs` + visual screenshot review (`qa/v9/`): verified clean EN/ZH Tour names (`cjkEn: []`), gleaming gold sweet spot + diorama ball shadow, brass/ivory putting cup + grounded ball shadow + zero stale callout, and 3/3 Tour completion Gold Medal banner; 0 console/page errors.
+  - `qa/v5-verify.mjs`: `ok: true, issues: []`.
+- **TapTap Play Publish**:
+  - Snapshot `fc02a55b1497fb68f5d2` (23 files, 1.3 MiB, `check: "passed"`, `status: "live"`, **NO wish linked**).
+  - Live on `https://play.taptap.com/p/t2drry-unveil-18`; update review queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v8 `c089623cd88098f7b185` remains live on `/g/` until approved).
+  - Archive saved at `versions/v9-20261225-1236/`.

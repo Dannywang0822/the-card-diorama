@@ -72,10 +72,11 @@ body[data-mode=stage] #home,body[data-mode=stage] #course,body[data-mode=course]
 .club b{font:700 20px var(--serif)}.club span{font-size:11px}
 #slope{font:400 11px/1.4 var(--serif);text-align:center;margin-bottom:5px;min-height:32px;display:flex;align-items:center;justify-content:center}
 #swingb{flex:1;min-width:0;height:56px;border-radius:6px;background:var(--pine);color:var(--cream);touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 12px}
-.meter{position:relative;display:block;width:100%;height:14px;border-radius:7px;background:linear-gradient(90deg,#8d6d33,#e8cf8e,#8d6d33)}
+.meter{position:relative;display:block;width:100%;height:14px;border-radius:7px;background:linear-gradient(90deg,#1e3b2d,#325846 50%,#1e3b2d);box-shadow:inset 0 0 0 1px rgba(197,162,93,.55)}
 .meter i{position:absolute;top:0;bottom:0}
-#sweet{background:var(--wax);left:46.5%;width:7%;box-shadow:inset 0 0 0 1px #F4EFE4}
-#target{width:5px;margin-left:-2.5px;background:var(--wax);box-shadow:0 0 0 1px #F4EFE4;top:-7px!important;bottom:-7px!important}
+#sweet{background:linear-gradient(90deg,#B88B38,#F8E4A0 50%,#B88B38);left:46.5%;width:7%;box-shadow:0 0 10px rgba(248,228,160,.6),inset 0 0 0 1px #FFF9E2}
+#sweet::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#FFFDF5;opacity:.9}
+#target{width:7px;margin-left:-3.5px;top:-6px!important;bottom:-6px!important;background:linear-gradient(180deg,#F8E4A0,#C0392B 55%,#7E1E16);border:1px solid #FFF7DC;border-radius:3px;box-shadow:0 0 8px rgba(248,228,160,.65)}
 #needle{width:8px;margin-left:-4px;top:-5px!important;bottom:-5px!important;border-radius:4px;background:#F4EFE4;border:2px solid var(--pine);left:0}
 #swinglabel{font:700 11px var(--serif);letter-spacing:.04em}
 .bag{flex:none;width:64px;border:1px solid var(--brass);border-radius:4px;font:700 11px var(--serif)}
@@ -214,4 +215,5 @@ body.demo #achtoast{display:none}
 #callout.hot{background:linear-gradient(135deg,rgba(166,46,34,.96),rgba(118,26,20,.96));border-color:#F6DE9B;color:#FFF6DC}
 #callout.water{background:rgba(24,78,92,.94);border-color:#9ADAE6;color:#E6FAFF}
 body.demo #callout{display:none}
-#seal-tour{margin:0 0 8px;padding:6px 10px;border-radius:8px;border:1px solid rgba(197,162,93,.55);background:rgba(23,56,42,.08);color:#17382A;font:700 12px/1.35 var(--serif);letter-spacing:.02em}
+#seal-tour{margin:0 0 8px;padding:6px 10px;border-radius:8px;border:1px solid rgba(197,162,93,.55);background:rgba(23,56,42,.08);color:#17382A;font:700 12px/1.4 var(--serif);letter-spacing:.01em}
+#seal-tour.done{border-color:#C5A25D;background:linear-gradient(135deg,rgba(197,162,93,.22),rgba(23,56,42,.08));color:#17382A}

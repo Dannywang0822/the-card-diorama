@@ -20,18 +20,22 @@ let featIdx=Math.floor(Date.now()/86400000)%Math.max(1,FEATURED.length);
 let tour=null;
 function tourStops(base){ const N=FEATURED.length; if (!N) return []; const step=Math.max(1,Math.floor(N/3)); return [0,1,2].map(i=>FEATURED[(base+i*step)%N]); }
 function startTour(base=featIdx){ const stops=tourStops(base); if (!stops.length) return; tour={ stops, idx:0, scores:[] }; const [slug,n]=stops[0]; play(slug,n,true); }
+const SHORT_EN={'pebble-beach':'Pebble Beach','tpc-sawgrass':'Sawgrass','st-andrews-old-course':'St Andrews','augusta-national-gc':'Augusta','cypress-point':'Cypress Pt','the-clearwater-bay-golf-country-club':'Clearwater','hirono-golf-club':'Hirono','royal-county-down-golf-course':'County Down','royal-melbourne-golf-club':'Melbourne','cape-kidnappers-golf-course':'Kidnappers'};
+const SHORT_ZH={'pebble-beach':'圆石滩','tpc-sawgrass':'锯齿草','st-andrews-old-course':'圣安德鲁斯','augusta-national-gc':'奥古斯塔','cypress-point':'柏树点','the-clearwater-bay-golf-country-club':'清水湾','hirono-golf-club':'广野','royal-county-down-golf-course':'唐郡','royal-melbourne-golf-club':'墨尔本','cape-kidnappers-golf-course':'拐子角'};
+function shortCourse(c){ if (!c) return ''; return (lang==='en'?SHORT_EN[c.slug]:SHORT_ZH[c.slug])||cname(c).split(' ').slice(0,2).join(' '); }
 function tourInfo(){
   if (!tour||demoing) return null;
   const played=tour.scores.filter(Boolean);
   const strokes=played.reduce((a,v)=>a+v.s,0), par=played.reduce((a,v)=>a+v.p,0);
   const done=tour.idx>=tour.stops.length-1&&!!tour.scores[tour.idx];
   const nxt=!done?tour.stops[tour.idx+1]:null;
-  return { idx:tour.idx, total:tour.stops.length, played:played.length, strokes, diff:strokes-par, done, nextCourse:nxt?BY[nxt[0]]:null, nextHole:nxt?nxt[1]:0 };
+  const stops=tour.stops.map(([s,n],i)=>({ slug:s, n, score:tour.scores[i]||null }));
+  return { idx:tour.idx, total:tour.stops.length, played:played.length, strokes, diff:strokes-par, done, stops, nextCourse:nxt?BY[nxt[0]]:null, nextName:nxt?shortCourse(BY[nxt[0]]):'', nextHole:nxt?nxt[1]:0 };
 }
 function renderQuickPlay(){
   const box=$('#quickplay'); if (!box||!FEATURED.length) return;
   const stops=tourStops(featIdx);
-  $('#qp-title').textContent=stops.map(([s,n])=>cname(BY[s]).split(' ')[0]+' #'+n).join(' → ');
+  $('#qp-title').textContent=stops.map(([s,n])=>shortCourse(BY[s])+' #'+n).join(' → ');
   $('#qp-meta').textContent=t('qpTourMeta');
 }
 const inTab=(c,tab)=>tab==='all'?true:tab==='sig'?c.sig_course:tab==='cn'?(c.cc==='cn'||c.cc==='hk'):c.region.toLowerCase()===tab;

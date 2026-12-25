@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 10:40 UTC+8
+Last updated: 2026-12-25 12:36 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,12 +11,12 @@ Last updated: 2026-12-25 10:40 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v8** — snapshot `c089623cd88098f7b185` (check passed, rules [], 3d, 23 files, 1.3 MiB, no wish); published 2026-12-25 10:40 UTC+8 on `/p/`, update review #2846 (queued) for `/g/` (v7 `038b348e865c3b448ac9` remains live on `/g/` until approved).
+- Current live version: **v9** — snapshot `fc02a55b1497fb68f5d2` (check passed, live, 23 files, 1.3 MiB, no wish); published 2026-12-25 12:36 UTC+8 on `/p/`, update review queued (position 1) for `/g/` (v8 `c089623cd88098f7b185`, approved 10:45 UTC+8, remains live on `/g/` until approved).
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
-- Previous live snapshots: `b53ff297cee100c7bf49` (v5, review #2780 changes_requested on `trial.startup.gapMs`), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
+- Previous live snapshots: `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
 - Recommendation status: **approved** on v3 snapshot `2867a74993c7fdcf3499` (2026-12-24 19:01 UTC+8): "技术与规范已通过，自动进入小流量试水，将由真实玩家表现决定主推"; `recommended: true`. (v2 was rejected: `"ai": false`.)
-- Archive: `versions/v6-20261225-0507/` (v6), `versions/v5-20261225-0045/` (v5), `versions/v4-20261224-2240/` (v4), `versions/v3-20261224-1857/` (v3), `versions/v2-20261224-1659/` (v2), `versions/v1-20261224-1541/` (v1)
+- Archive: `versions/v9-20261225-1236/` (v9), `versions/v8-20261225-1040/` (v8), `versions/v7-20261225-0820/` (v7), `versions/v6-20261225-0507/` (v6), `versions/v5-20261225-0045/` (v5), `versions/v4-20261224-2240/` (v4), `versions/v3-20261224-1857/` (v3), `versions/v2-20261224-1659/` (v2), `versions/v1-20261224-1541/` (v1)
 
 ## Hard Boundaries (Never Violate)
 - Stay strictly inside `/workspace/the-card-diorama/`.

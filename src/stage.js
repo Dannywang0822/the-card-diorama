@@ -305,7 +305,7 @@ export function strike(u){ if (!can()) return; const v=u??needle; return S.phase
 function burst(pos,color,n,up,size=0.09){ const geo=new THREE.BufferGeometry(), p=new Float32Array(n*3), v=[]; for (let i=0;i<n;i++){ p.set([pos.x,pos.y,pos.z],i*3); const a=Math.random()*6.283, s=Math.random()*1.5; v.push([Math.cos(a)*s,up*(0.4+Math.random()),Math.sin(a)*s]); }
   geo.setAttribute('position',new THREE.BufferAttribute(p,3)); const pts=new THREE.Points(geo,new THREE.PointsMaterial({color,size:size*2,transparent:true})); fx.add(pts); particles.push({pts,v,t:0,floor:pos.y}); }
 function splashRing(pos){ const m=new THREE.Mesh(new THREE.RingGeometry(0.18,0.27,28),new THREE.MeshBasicMaterial({color:0xE4F6F0,transparent:true,side:THREE.DoubleSide})); m.rotation.x=-Math.PI/2; m.position.copy(pos); m.position.y+=0.04; fx.add(m); tween(1100,k=>{ m.scale.setScalar(1+k*5); m.material.opacity=1-k; }).then(()=>disposeTree(m)); }
-function unveil(){ if (S.unveiled) return; S.unveiled=true; const depth=S.fog; Sound.play('unveil'); burst(new THREE.Vector3(0,0.8,0),0xE8CF8E,24,1.8,0.06); tween(1200,k=>{ const e=ease(k); hood.userData.set(depth,0.93*(1-e),e*7,e*1.6); }); }
+function unveil(){ if (S.unveiled) return; S.unveiled=true; const depth=S.fog; Sound.play('unveil'); const ce=$('#callout'); if (!ce||!ce.classList.contains('on')) showCallout(t('callUnveil')); burst(new THREE.Vector3(0,0.9,-HALF_L+depth*0.65),0xF7E19C,30,2.1,0.065); tween(1200,k=>{ const e=ease(k); hood.userData.set(depth,0.93*(1-e),e*7,e*1.6); }); }
 
 async function swing(u){
   const mine=S; busy=true; setTimeout(()=>Sound.unlock(),0);
@@ -375,7 +375,7 @@ function nextShot(){
 }
 /** a putt that ran well off the green (or a long way past) goes back to the model for a chip */
 function leaveGreen(){
-  disposeTree(S.putt.scene); S.putt=null; S.lieNow=lieAt(S.ball); ball.visible=true; ball.position.copy(world(S.ball,0.17)); if (S.tracer) S.tracer.visible=false; shadowDirty=true; nextShot(); resize();
+  hideCallout(); disposeTree(S.putt.scene); S.putt=null; S.lieNow=lieAt(S.ball); ball.visible=true; ball.position.copy(world(S.ball,0.17)); if (S.tracer) S.tracer.visible=false; shadowDirty=true; nextShot(); resize();
 }
 
 /* ---------- close-up putting ---------- */
@@ -422,9 +422,13 @@ function makePutt(at=S.ball){
   const geo=new THREE.PlaneGeometry(2*R,2*R,72,72); geo.rotateX(-Math.PI/2); const pos=geo.attributes.position; for (let i=0;i<pos.count;i++) pos.setY(i,P.y(pos.getX(i),pos.getZ(i))); geo.computeVertexNormals();
   const texm=tex(c); sc.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:texm})));
   sc.add(new THREE.HemisphereLight(0xeef4ff,0x4a4030,1.9)); const dl=new THREE.DirectionalLight(0xffe6bb,1.6); dl.position.set(-8,9,4); sc.add(dl);
-  const cup=new THREE.Mesh(new THREE.CircleGeometry(MODES[S.mode].cup*1.35,24),new THREE.MeshBasicMaterial({color:0x08110c,polygonOffset:true,polygonOffsetFactor:-4})); cup.rotation.x=-Math.PI/2; cup.position.y=0.012; sc.add(cup);
+  const cr=MODES[S.mode].cup*1.35;
+  const cup=new THREE.Mesh(new THREE.CircleGeometry(cr,24),new THREE.MeshBasicMaterial({color:0x07100b,polygonOffset:true,polygonOffsetFactor:-4})); cup.rotation.x=-Math.PI/2; cup.position.y=0.012; sc.add(cup);
+  const cupLip=new THREE.Mesh(new THREE.RingGeometry(cr*0.86,cr*1.04,28),new THREE.MeshBasicMaterial({color:0xEFE7D4,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5})); cupLip.rotation.x=-Math.PI/2; cupLip.position.y=0.015; sc.add(cupLip);
+  const cupRim=new THREE.Mesh(new THREE.RingGeometry(cr*1.04,cr*1.26,28),new THREE.MeshBasicMaterial({color:0xC5A25D,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-5})); cupRim.rotation.x=-Math.PI/2; cupRim.position.y=0.016; sc.add(cupRim);
   const pf=makeFlag(); pf.position.y=0; pf.rotation.y=Math.atan2(S.wind.tail,S.wind.cross); sc.add(pf); P.flag=pf;
   P.ball=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,12),new THREE.MeshStandardMaterial({color:0xfffdf4,roughness:0.3,emissive:0x777060})); sc.add(P.ball);
+  P.shadow=new THREE.Mesh(new THREE.CircleGeometry(0.135,16),new THREE.MeshBasicMaterial({color:0x06130d,transparent:true,opacity:0.38,depthWrite:false})); P.shadow.rotation.x=-Math.PI/2; sc.add(P.shadow);
   P.beads=new THREE.InstancedMesh(new THREE.SphereGeometry(0.056,6,4),new THREE.MeshBasicMaterial({color:0xEEFFC2}),110); P.beads.frustumCulled=false; sc.add(P.beads);
   P.seeds=[...Array(110)].map(()=>{ const a2=r()*6.283, q=Math.sqrt(r())*Math.min(9,d+3); return [Math.cos(a2)*q-0+b[0]/2*r(), Math.sin(a2)*q+b[1]/2*r(), r()]; });
   P.line=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xfff2c8,dashSize:0.3,gapSize:0.2,depthTest:false,transparent:true})); sc.add(P.line);
@@ -483,26 +487,27 @@ async function prebuildPutt(mine, live){
 }
 function startPutting(){
   if (dist(S.ball,pin())>PUTT_MAX) return nextShot();   // safety net: never a putt from off the model's green
-  S.phase='putt'; const g=pin(), rel=[S.ball[0]-g[0],S.ball[1]-g[1]], ready=puttCache&&puttCache.key===S.hole.key&&puttCache.P.R>=puttRadius(Math.hypot(...rel));
+  hideCallout(); S.phase='putt'; const g=pin(), rel=[S.ball[0]-g[0],S.ball[1]-g[1]], ready=puttCache&&puttCache.key===S.hole.key&&puttCache.P.R>=puttRadius(Math.hypot(...rel));
   if (puttCache&&!ready) disposeTree(puttCache.P.scene);
   if (ready){ S.putt=puttCache.P; S.putt.b=rel; S.putt.off=0; } else { S.putt=makePutt(); if (QUALITY.soft) lighten(S.putt.scene); }
   puttCache=null; hood.visible=false; if (!S.unveiled) S.unveiled=true;
   S.msg=t('onGreen',{d:(putDist()*YD).toFixed(1)}); const P=S.putt;
-  P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); puttAim(); hud(); resize(); Sound.play('slide');
+  P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); if (P.shadow){ P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]); P.shadow.visible=true; } puttAim(); hud(); resize(); Sound.play('slide');
   const k0=cam.dist*1.7; tween(700,k=>{ cam.dist=lerp(k0,goal.dist,ease(k)); });
 }
 async function putt(u){
   const mine=S, P=S.putt; busy=true; Sound.unlock(); Sound.play('tick');
   const d=putDist(), power=Math.max(0.15,u*putMax()); S.acc.push(Math.max(0,1-Math.abs(u*putMax()-d)/d-Math.abs(P.off)*3));
   const res=simulate(power,puttAngle()); S.strokes++; S.putts++; S.phase='rolling'; P.line.visible=P.path.visible=false; S.msg=t('rolling'); hud();
-  const path=res.path; await tween(clamp(path.length*33,500,3500),k=>{ const i=k*(path.length-1), a=path[Math.floor(i)], b=path[Math.min(path.length-1,Math.floor(i)+1)], x=lerp(a[0],b[0],i%1), z=lerp(a[1],b[1],i%1); P.ball.position.set(x,P.y(x,z)+0.11,z); });
+  const path=res.path; await tween(clamp(path.length*33,500,3500),k=>{ const i=k*(path.length-1), a=path[Math.floor(i)], b=path[Math.min(path.length-1,Math.floor(i)+1)], x=lerp(a[0],b[0],i%1), z=lerp(a[1],b[1],i%1); const gy=P.y(x,z); P.ball.position.set(x,gy+0.11,z); if (P.shadow) P.shadow.position.set(x,gy+0.015,z); });
   if (S!==mine) return;
-  if (res.holed){ Sound.play('cup'); await tween(300,k=>{ P.ball.position.set(Math.cos(k*14)*0.07*(1-k),0.11-k*0.22,Math.sin(k*14)*0.07*(1-k)); }); P.ball.visible=false; S.msg=t('holed',{n:S.putts}); hud(); await wait(600); busy=false; return finish(); }
+  if (res.holed){ Sound.play('cup'); if (P.shadow) P.shadow.visible=false; await tween(300,k=>{ P.ball.position.set(Math.cos(k*14)*0.07*(1-k),0.11-k*0.22,Math.sin(k*14)*0.07*(1-k)); }); P.ball.visible=false; S.msg=t('holed',{n:S.putts}); hud(); await wait(600); busy=false; return finish(); }
   const l=P.lie(...res.end);
   if (l==='water'||l==='ob'){ S.strokes++; S.pen++; } else P.b=[res.end[0],res.end[1]];   // a penalty replays from the previous spot
   const left=putDist(); S.ball=[P.b[0]+pin()[0],P.b[1]+pin()[1]]; P.off=0;
-  P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]);
+  P.ball.position.set(P.b[0],P.y(...P.b)+0.11,P.b[1]); if (P.shadow) P.shadow.position.set(P.b[0],P.y(...P.b)+0.015,P.b[1]);
   const long=(P.b[0]*-path[0][0]+P.b[1]*-path[0][1])>0;
+  if (res.lip&&l!=='water'&&l!=='ob') showCallout(t('callLip'),'hot');
   S.msg=l==='water'?t('penalty'):l==='ob'?t('ob'):res.lip?t('lipOut'):t(long?'puttLong':'puttShort',{d:(left*YD).toFixed(1)});
   await wait(350); if (S!==mine) return; busy=false;
   if (left<0.35||S.putts>=4){ S.strokes++; S.putts++; S.msg=t('conceded'); Sound.play('cup'); hud(); await wait(600); return finish(); }
@@ -538,8 +543,15 @@ export function openSeal(){
   $('#seal-badges').textContent=[S.info.newBest?t('newBest'):'',...res.badges.map(b=>t('badge_'+b))].filter(Boolean).join(' · ');
   $('#seal-sum').textContent=t('sumLine',{mode:t(res.mode),w:res.wind,e:(res.elev>0?'+':'')+res.elev,p:res.putts,x:res.pen});
   const tr=hooks?.tourInfo?.(), st=$('#seal-tour'), nb=$('#nextb');
-  if (tr&&st&&nb){ st.hidden=false; st.textContent=tr.done?t('tourDone',{d:scoreLabel(tr.diff),s:tr.strokes}):t('tourCard',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}); nb.textContent=tr.done?t('tourAgain'):t('tourNext',{c:cname(tr.nextCourse),n:tr.nextHole}); }
-  else { if (st) st.hidden=true; if (nb) nb.textContent=t('next'); }
+  if (tr&&st&&nb){
+    st.hidden=false;
+    const pills=(tr.stops||[]).map((x,i)=>'①②③'[i]+' '+(x.score?scoreLabel(x.score.s-x.score.p):'—')).join('  ');
+    const medal=tr.done?(tr.diff<=-1?t('tourGold'):tr.diff<=1?t('tourSilver'):t('tourBronze')):'';
+    st.textContent=(tr.done?medal+' · '+t('tourDone',{d:scoreLabel(tr.diff),s:tr.strokes}):t('tourCard',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}))+(pills?' · '+pills:'');
+    st.classList.toggle('done',!!tr.done);
+    nb.textContent=tr.done?t('tourAgain'):t('tourNext',{c:tr.nextName||cname(tr.nextCourse),n:tr.nextHole});
+  }
+  else { if (st){ st.hidden=true; st.classList.remove('done'); } if (nb) nb.textContent=t('next'); }
   $('#seal').hidden=false;
 }
 
@@ -601,7 +613,7 @@ function loop(now){
           const sc=Math.sin(s[2]*Math.PI); m4.makeScale(sc,sc,sc); m4.setPosition(s[0],P.y(s[0],s[1])+0.06,s[1]); P.beads.setMatrixAt(i,m4); }); P.beads.instanceMatrix.needsUpdate=true;
         renderer.render(P.scene,camera);
       } else {
-        flag.userData.wave(sec,S.wind.mph);
+        flag.userData.wave(sec,S.wind.mph); syncShadow();
         const rel=S.wind.rel*RAD, vx=Math.sin(rel), vz=-Math.cos(rel), a=dust.geometry.attributes.position, sp=S.wind.mph*0.12*step;
         for (let i=0;i<a.count;i++){ let x=a.getX(i)+vx*sp, z=a.getZ(i)+vz*sp; if (x>HALF_W) x-=2*HALF_W; if (x<-HALF_W) x+=2*HALF_W; if (z>HALF_L) z-=2*HALF_L; if (z<-HALF_L) z+=2*HALF_L; a.setX(i,x); a.setZ(i,z); } a.needsUpdate=true;
         if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; }
