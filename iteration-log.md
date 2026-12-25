@@ -152,3 +152,23 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - Snapshot `fc02a55b1497fb68f5d2` (23 files, 1.3 MiB, `check: "passed"`, `status: "live"`, **NO wish linked**).
   - Live on `https://play.taptap.com/p/t2drry-unveil-18`; update review queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v8 `c089623cd88098f7b185` remains live on `/g/` until approved).
   - Archive saved at `versions/v9-20261225-1236/`.
+
+## v10 (2026-12-25 14:42 UTC+8) — Feed takeover joins the Daily 3-Hole World Tour, daily tour streak, readable 320×568 opening
+- **Why**: 7-day TapTap stats stayed at 67 impressions, 9 takeovers, 9 players, 291 s play (~32.3 s avg/play), 0 likes, 0 comments, back 0. 1-day: 2 impressions, 1 play, 8 s. v9 (`fc02a55b1497fb68f5d2`) was approved (review #2924, 评审建议通过，自动放行, 12:40 UTC+8) and live on `/g/`. Headless inspection showed the feed path is the one players actually take: the demo plays a hole, a tap takes over, and takeover opened a single fresh hole with **no session goal**. The Daily 3-Hole World Tour only started from Home, which feed players never see. On 320×568 the TapTap safe-bottom floor (76 px) was applied twice to the control tray (`margin-bottom: var(--sb)` plus `padding-bottom: calc(5px + var(--sb))` under `max-height: 600px`), so the tray grew to 241 px and the Fog-Hood diorama shrank to a postage stamp.
+- **What changed**:
+  - **Takeover starts the Daily 3-Hole World Tour (`src/app.js`)**: a tap during the feed demo still starts a fresh round on the hole being watched, and that hole is now stop 1 of a 3-hole tour (`beginTourOn`). The header shows `巡回 1/3` / `Tour 1/3` in the first seconds, the Wax Seal card shows tour progress and `下一站：… →` / `Next: … →`, and finishing stop 3 awards the Tour Medal.
+  - **Daily tour streak / next-day hook (`src/app.js`, `src/stage.js`, `src/i18n.js`)**: completing a 3-hole tour records the local day in `save.tourDays` (once per day; consecutive days extend the streak, a missed day resets it). The completion seal adds `连续 N 天 · 明日新三洞` / `N-day streak · new tour tomorrow`. Home `#qp-meta` shows `今日已完成 · 连续 N 天 · 明日新三洞` after today's tour, or `连续 N 天 · 今日巡回待完成` when yesterday's streak is still alive. `home()` now refreshes the tour card.
+  - **320×568 opening (`style.css`)**: removed the second safe-bottom inset from the short-screen tray. Tray height 241 → 165 px; diorama gap 94 → 170 px (zh) and 76 → 152 px (en). The blind hood, aim line and landing ring are visible again.
+  - **Header tour tag**: non-breaking space keeps `巡回 1/3` / `Tour 1/3` from splitting across lines.
+  - Core loop unchanged: World Model Box collector drawer, real OSM/GolfCore Fog-Hood Blind Shot, Vermilion Wax Seal card. Still 10 courses / 180 holes. 10 achievements and 2 leaderboards unchanged. Names stay 掀雾一杆 / UNVEIL 18.
+- **QA (headless Chrome, SwiftShader)**:
+  - `qa/audit.mjs taptap-play`: 462 states, 5,379 controls — clipped 0, overlaps 0, textOverlaps 0, occluded 0, small 0, smallFont 0, hOverflow 0, truncated 0, cjk 0, errors 0, external 0, topBar 0, chrome 0.
+  - `qa/v7/putt-audit.mjs`: 180 holes, 432 shots, max putt 43.7 yd (grid) / 35.9 yd (played), over55 0, offGreenPutt 0, stuck [], errors [].
+  - `qa/v5-verify.mjs`: ok, issues [].
+  - `qa/v9-verify.mjs`: cjkEn [], puttCallout false, tour completion done, 0 errors.
+  - `qa/v10-tour.mjs`: `?mode=ai` demo → takeover subtitle `第 17 洞 · Par 3 · 128 码 · 俱乐部 · 巡回 1/3`; seals 1/3 and 2/3 offer the next stop; stop 3 seal `🏆 巡回金印 … 连续 1 天 · 明日新三洞`; Home zh `今日已完成 · 连续 1 天 · 明日新三洞`, en `Done today · 1-day streak · new tour tomorrow`, no CJK in English; reload keeps the streak. 0 console errors.
+  - `qa/perf.mjs` (4x CPU, SwiftShader, 375×667@2x): ready 1225 ms, FCP 636 ms, hole idle raf 48.7 / renders 4.2 fps, flight raf 15.6 fps, putting idle raf 60.1 / renders 6 fps.
+  - `taptap-play check`: passed, 23 files, 1,380,053 bytes, initial transfer ~276 KB. Warning only `i18n.suggested`.
+  - `taptap-play quality`: local recommendation rehearsal still flags `review.startup.coldMs` 2096/1950 ms (limit 1000) and `review.startup.inputMs` 379/341 ms (limit 200), the same class of local flags noted since v6/v7; server check passed. Notes: ready.slow, demo.slow-hook, warmMs close to limit.
+- **Publish**: snapshot `893d3fbe1ef24cf7ade9`, `publish --no-wish`, check passed, render 3d, rules []. Public on `https://play.taptap.com/p/t2drry-unveil-18`. `/g/t2drry-unveil-18` still serves v9 `fc02a55b1497fb68f5d2`. No update review is queued for v10 (`pending: null`; status suggests `recommend apply`, which was not run because review did not request changes). `status --json` has no wish field.
+- Archive: `versions/v10-20261225-1441/`.

@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 12:36 UTC+8
+Last updated: 2026-12-25 14:42 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -108,3 +108,16 @@ Last updated: 2026-12-25 12:36 UTC+8
 - **QA**: `qa/audit.mjs` (462 states, 5,349 controls, all counters 0), `qa/v7/putt-audit.mjs` (180 holes, 0 off-green, 0 errors), `qa/v5-verify.mjs` (ok), `qa/v8-verify.mjs` + visual screenshots (`qa/v8/`, ok).
 - **7-day TapTap stats (as of 2026-12-25 10:20 UTC+8)**: views 67 · plays 9 · players 9 · play time 5 min (~33 s avg/play) · likes 0 · comments 0.
 - Archive: `versions/v8-20261225-1040/`.
+
+## v10 (2026-12-25 14:42 UTC+8) — published on /p/, not queued for /g/
+- Snapshot `893d3fbe1ef24cf7ade9` (23 files, 1,380,053 bytes, check passed, render 3d, rules [], **NO wish linked**). Published with `--no-wish`.
+- `/p/t2drry-unveil-18` serves v10 `893d3fbe1ef24cf7ade9`. `/g/t2drry-unveil-18` still serves **v9** `fc02a55b1497fb68f5d2`.
+- v9 review application **#2924 approved** 2026-12-25 12:40 UTC+8: 评审建议通过，自动放行. v9 is live on `/g/`.
+- v10 update review: **not queued** (`pending: null`). Status says recommendation can be requested with `recommend apply --snapshot 893d3fbe1ef24cf7ade9`. Not applied, because review did not request changes.
+- Change: feed takeover starts the Daily 3-Hole World Tour on the watched hole; daily tour streak and tomorrow hook on the completion seal and Home; 320×568 tray no longer double-counts the bottom safe area.
+- QA: audit 462 states / 5,379 controls, all counters 0; putt-audit 180 holes, 0 errors; v5-verify ok; v9-verify ok; v10-tour takeover shows 巡回 1/3 and streak persists.
+- 7-day stats (rechecked 2026-12-25 14:42 UTC+8): impressions 67 · takeovers 9 · players 9 · viewers 25 · back 0 · playSec 291 (~32.3 s/play) · likes 0 · comments 0.
+- 1-day stats: impressions 2 · plays 1 · players 1 · playSec 8 · likes 0 · comments 0. No player comments.
+- Decision: iterated to v10 because retention is weak. Next check: whether v10 reaches `/g/`, and whether avg play time and returning players move.
+- Archive: `versions/v10-20261225-1441/`.
+- GitHub: pending commit/tag/release at the time of this note.

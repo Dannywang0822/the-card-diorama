@@ -242,7 +242,7 @@ export function labels(){
   if (!S) return; const h=S.hole;
   $('#h-title').textContent=cname(S.course);
   const now=new Intl.DateTimeFormat('en-GB',{timeZone:h.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
-  const tr=hooks?.tourInfo?.(); const trTag=tr?(tr.played?t('tourSubDiff',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}):t('tourSub',{i:tr.idx+1,t:tr.total})):'';
+  const tr=hooks?.tourInfo?.(); const trTag=tr?(tr.played?t('tourSubDiff',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}):t('tourSub',{i:tr.idx+1,t:tr.total})).replace(' ','\u00a0'):'';
   $('#h-sub').textContent=[t('hole',{n:h.n}),t('par',{p:h.par}),h.yards+' '+t('yd'),t(S.mode),trTag].filter(Boolean).join(' · ');
   plinth.userData.paint({ title:cname(S.course), line:'#'+h.n+'  Par '+h.par+'  '+h.yards+' '+t('yd')+'  '+now, north:-h.bearing*RAD });
   hood.userData.paint(); invalidate(3);
@@ -549,6 +549,8 @@ export function openSeal(){
     const medal=tr.done?(tr.diff<=-1?t('tourGold'):tr.diff<=1?t('tourSilver'):t('tourBronze')):'';
     st.textContent=(tr.done?medal+' · '+t('tourDone',{d:scoreLabel(tr.diff),s:tr.strokes}):t('tourCard',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}))+(pills?' · '+pills:'');
     st.classList.toggle('done',!!tr.done);
+    const day=hooks?.tourDay?.();
+    if (tr.done&&day?.streak) st.textContent+=' · '+t('tourStreakSeal',{n:day.streak});
     nb.textContent=tr.done?t('tourAgain'):t('tourNext',{c:tr.nextName||cname(tr.nextCourse),n:tr.nextHole});
   }
   else { if (st){ st.hidden=true; st.classList.remove('done'); } if (nb) nb.textContent=t('next'); }

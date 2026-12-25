@@ -113,7 +113,7 @@ body[data-mode=stage] #home,body[data-mode=stage] #course,body[data-mode=course]
   #tray{grid-column:2;grid-row:4;margin:0 14px 14px 0;border-radius:12px;border:2px solid var(--brass)}
 }
 @media (max-height:600px){
-  .bar{padding-top:calc(3px + var(--st));padding-bottom:3px}#tray{padding-top:5px;padding-bottom:calc(5px + var(--sb))}.row{margin-bottom:4px}#swingb{height:56px;gap:5px}
+  .bar{padding-top:calc(3px + var(--st));padding-bottom:3px}#tray{padding-top:5px;padding-bottom:5px}.row{margin-bottom:4px}#swingb{height:56px;gap:5px}
   #slope{min-height:28px;margin-bottom:3px}
 }
 @media (max-width:360px){#home .brand h1{font-size:15px;letter-spacing:0;white-space:nowrap}#stage .brand h1{font-size:14px;letter-spacing:0;-webkit-line-clamp:3}#stage .bar{gap:4px;padding-left:6px;padding-right:6px}}

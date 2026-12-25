@@ -1,0 +1,20 @@
+import { serve, launch, ROOT } from './lib.mjs';
+import { join } from 'node:path';
+const s = await serve(join(ROOT, 'taptap-play'));
+const browser = await launch();
+const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, deviceScaleFactor: 2 });
+const page = await ctx.newPage();
+await page.goto(s.url + '?lang=en');
+await page.waitForFunction(() => window.__u18);
+await page.click('#qpgo');
+await page.waitForFunction(() => window.__u18.state && !window.__u18.state.opening, null, { timeout: 60000 });
+await page.waitForTimeout(1200);
+console.log(await page.evaluate(() => {
+  const cs = getComputedStyle(document.documentElement);
+  const tray = document.querySelector('#tray');
+  const t = getComputedStyle(tray);
+  const kids = [...tray.children].map(e => { const b = e.getBoundingClientRect(); return { id: e.id, hidden: e.hidden, top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height) }; });
+  const all = [...tray.querySelectorAll('*')].map(e => { const b = e.getBoundingClientRect(); return (e.id || e.className) + ':' + Math.round(b.top) + '-' + Math.round(b.bottom); });
+  return { sb: cs.getPropertyValue('--sb'), st: cs.getPropertyValue('--st'), safeB: cs.getPropertyValue('--safe-bottom'), pad: t.padding, margin: t.margin, h: t.height, minH: t.minHeight, kids, all, taptap: window.__taptap, feed: window.__feed };
+}));
+await browser.close(); s.close();
