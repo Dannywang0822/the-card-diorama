@@ -120,3 +120,19 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - quality rehearsal (v7 runs): coldMs 1926-2152 (limit 1000), inputMs 368-386 (limit 200) still flagged, same as v6 (2003-2041, 368-402); warmMs 93-94 in run 2 (392/206 in run 1); gapMs 154-213. Server check passed.
 - stats before publish (7d): 66 impressions, 8 players, 283 s play, 0 comments.
 - 08:26 UTC+8: review #2819 approved; /g/ now serves v7. GitHub release v7 (commit 7008f99).
+
+## v8 (2026-12-25 10:40 UTC+8) — Daily 3-Hole World Tour, Club-first onboarding & tactile shot drama
+- **Why**: 7-day TapTap stats showed 67 views, 9 plays, 9 players, 5 min total play (~33 s avg/play), 0 likes, 0 comments. New players were landing straight into Champ mode (fast 0.72 s swing bar, 3.5% sweet spot, no landing ring, no Plays-Like caddie readout) on an island green, and had no multi-hole session goal after Hole 1.
+- **What changed**:
+  - **Club-First Onboarding (`src/store.js`)**: Switched default difficulty for new players from `champ` to `club` so Shot 1 shows the golden landing ring, wind/elevation Plays-Like caddie distance, and fair tempo (existing players' saved mode is preserved; `Champ` remains 1-tap selectable).
+  - **Daily 3-Hole World Tour (`src/app.js`, `src/stage.js`, `src/i18n.js`, `src/index.tpl.html`, `style.css`)**: Upgraded Home `#quickplay` into a 1-tap **Daily 3-Hole World Tour** (`今日三洞巡回`) rotating 3 distinct iconic real-OSM holes across 3 courses (with `↻` shuffle). Appends compact Tour progress to `#h-sub` (`巡回 1/3 · -1`), shows cumulative Tour status (`#seal-tour`) on the Wax Seal card, and updates `#nextb` to `下一站：<Course> #<N> →` (or `再来一轮三洞巡回` upon 3/3 completion).
+  - **Tactile Shot Callouts & 3D Diorama Depth (`src/stage.js`, `style.css`)**: Added non-blocking museum-brass/vermilion floating callout pills (`#callout`) for Pure Strike, Pin High (≤ 4 yd), On Green, Water Splash, Bunker, and Birdie/Eagle/Ace; added dynamic altitude-scaled 3D ball ground shadow (`ballShadow`) on the diorama terrain; upgraded flight tracer luminance (`0xFFE7A3`, radius `0.06`) + landing ring pulse (`landRing`); boosted putting-green slope flow beads (`0xEEFFC2`, radius `0.056`) for effortless mobile break reading.
+- **QA & Visual Verification (headless Chrome + SwiftShader WebGL)**:
+  - `qa/audit.mjs`: 462 states, 5,349 controls — `clipped: 0, overlaps: 0, textOverlaps: 0, occluded: 0, small: 0, smallFont: 0, hOverflow: 0, truncated: 0, cjk: 0, errors: 0, external: 0, topBar: 0, chrome: 0`.
+  - `qa/v7/putt-audit.mjs`: 180 holes, 430 shots, maxPuttYd 42 yd, `over55: 0, nan: 0, offGreenPutt: 0, stuck: [], errors: []`.
+  - `qa/v5-verify.mjs`: `ok: true, issues: []`.
+  - `qa/v8-verify.mjs` + visual screenshot review (`qa/v8/`): verified `club` default, 3-Hole Tour Home card (zh/en, 0 CJK leaks), pure-strike callout + ball shadow + tracer, brighter putting beads, and Tour 1/3 → Stop 2 Wax Seal progression; 0 console/page errors.
+- **TapTap Play Publish**:
+  - Snapshot `c089623cd88098f7b185` (23 files, 1.3 MiB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
+  - Public community build live at `https://play.taptap.com/p/t2drry-unveil-18`; update review #2846 (queued) submitted for `https://play.taptap.com/g/t2drry-unveil-18`.
+  - Archive saved at `versions/v8-20261225-1040/`.

@@ -17,12 +17,22 @@ setLang(qs.get('lang')||save.lang||(/^zh/i.test(navigator.language||'zh')?'zh':'
 const TABS=['sig','all','cn','asia','europe','americas','oceania'];
 const FEATURED=[['pebble-beach',7],['tpc-sawgrass',17],['st-andrews-old-course',17],['augusta-national-gc',12],['cypress-point',16],['the-clearwater-bay-golf-country-club',3],['hirono-golf-club',15],['royal-county-down-golf-course',9],['royal-melbourne-golf-club',5],['cape-kidnappers-golf-course',15]].filter(([s])=>BY[s]);
 let featIdx=Math.floor(Date.now()/86400000)%Math.max(1,FEATURED.length);
+let tour=null;
+function tourStops(base){ const N=FEATURED.length; if (!N) return []; const step=Math.max(1,Math.floor(N/3)); return [0,1,2].map(i=>FEATURED[(base+i*step)%N]); }
+function startTour(base=featIdx){ const stops=tourStops(base); if (!stops.length) return; tour={ stops, idx:0, scores:[] }; const [slug,n]=stops[0]; play(slug,n,true); }
+function tourInfo(){
+  if (!tour||demoing) return null;
+  const played=tour.scores.filter(Boolean);
+  const strokes=played.reduce((a,v)=>a+v.s,0), par=played.reduce((a,v)=>a+v.p,0);
+  const done=tour.idx>=tour.stops.length-1&&!!tour.scores[tour.idx];
+  const nxt=!done?tour.stops[tour.idx+1]:null;
+  return { idx:tour.idx, total:tour.stops.length, played:played.length, strokes, diff:strokes-par, done, nextCourse:nxt?BY[nxt[0]]:null, nextHole:nxt?nxt[1]:0 };
+}
 function renderQuickPlay(){
   const box=$('#quickplay'); if (!box||!FEATURED.length) return;
-  const [slug,n]=FEATURED[featIdx%FEATURED.length], c=BY[slug], r=c.holes[n-1];
-  const par=Array.isArray(r)?r[0]:(r?.par??4), yd=Array.isArray(r)?r[1]:(r?.yards??180);
-  $('#qp-title').textContent=cname(c)+' · '+t('hole',{n});
-  $('#qp-meta').textContent=[country(c.cc),t('par',{p:par}),yd+' '+t('yd'),c.wind?Math.round(c.wind.mph)+' mph':''].filter(Boolean).join(' · ');
+  const stops=tourStops(featIdx);
+  $('#qp-title').textContent=stops.map(([s,n])=>cname(BY[s]).split(' ')[0]+' #'+n).join(' → ');
+  $('#qp-meta').textContent=t('qpTourMeta');
 }
 const inTab=(c,tab)=>tab==='all'?true:tab==='sig'?c.sig_course:tab==='cn'?(c.cc==='cn'||c.cc==='hk'):c.region.toLowerCase()===tab;
 let view='home', course=null, holeRef=null, token=0;
@@ -155,10 +165,11 @@ function renderCourse(){
 }
 
 /* ---------- playing ---------- */
-function play(slug,n){ Sound.unlock(); withCourse(slug,d=>{ course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
+function play(slug,n,keepTour=false){ if (!keepTour) tour=null; Sound.unlock(); withCourse(slug,d=>{ course={slug,data:d}; holeRef={slug,n}; show('stage'); const hole=makeHole(slug,d,n);
   loading(true); setTimeout(async ()=>{ const ok=await Stage.open(hole).catch(e=>{ console.warn('stage open failed',e); return false; }); loading(false); if (!ok){ show('course'); toast(t('webglFail')); return; } aerial($('#c-aerial'),hole.url,'chip link',true); aerial($('#seal-aerial'),hole.url,'btn ghost wide'); Stage.resize(); },30); }); }
-Stage.setHooks({ onFinish(h,res){
+Stage.setHooks({ tourInfo, onFinish(h,res){
   if (demoing) return { newBest:false };
+  if (tour&&tour.stops[tour.idx]?.[0]===h.slug&&tour.stops[tour.idx]?.[1]===h.n) tour.scores[tour.idx]={ s:res.strokes, p:h.par };
   const b=save.best[h.key]||={}, prev=b[res.mode]; const newBest=!prev||res.strokes<prev.strokes||(res.strokes===prev.strokes&&res.iq>prev.iq);
   if (newBest) b[res.mode]=res; save.last[h.key]=res; save.order=save.order.filter(k=>k!==h.key); save.order.push(h.key); if (save.order.length>200) save.order.shift();
   save.streak=res.strokes<=h.par?save.streak+1:0; save.bestStreak=Math.max(save.bestStreak,save.streak); persist();
@@ -167,7 +178,7 @@ Stage.setHooks({ onFinish(h,res){
   return { newBest };
 } });
 function backToCourse(){ hideAchToast(); Stage.close(); if (course){ show('course'); renderCourse(); } else home(); }
-function nextHole(){ hideAchToast(); const n=holeRef.n%18+1; $('#seal').hidden=true; play(holeRef.slug,n); }
+function nextHole(){ hideAchToast(); $('#seal').hidden=true; if (tour){ if (tour.idx<tour.stops.length-1){ tour.idx++; const [s,n]=tour.stops[tour.idx]; return play(s,n,true); } featIdx=(featIdx+1)%FEATURED.length; renderQuickPlay(); return startTour(featIdx); } const n=holeRef.n%18+1; play(holeRef.slug,n); }
 
 /* ---------- sheets ---------- */
 function openExport(){
@@ -265,7 +276,7 @@ on('#infob',openAbout);
 on('#achb',openAch);
 on('#achplat',()=>{ Ach.openPlatformAchievements(); });
 on('#boardplat',()=>{ Ach.openPlatformBoards(); });
-on('#qpgo',()=>{ if (!FEATURED.length) return; const [slug,n]=FEATURED[featIdx%FEATURED.length]; play(slug,n); });
+on('#qpgo',()=>{ startTour(featIdx); });
 on('#qpshuf',()=>{ if (!FEATURED.length) return; Sound.unlock(); Sound.play('tick'); featIdx=(featIdx+1)%FEATURED.length; renderQuickPlay(); });
 on('#modeseg button',e=>{ save.mode=e.currentTarget.dataset.mode; persist(); Sound.unlock(); Sound.play('tick'); renderBar(); });
 on('#exportb',openExport);
@@ -273,7 +284,7 @@ on('#cback',home);
 on('#backb',backToCourse);
 on('#returnb',backToCourse);
 on('#nextb',nextHole);
-on('#replayb',()=>{ $('#seal').hidden=true; play(holeRef.slug,holeRef.n); });
+on('#replayb',()=>{ $('#seal').hidden=true; play(holeRef.slug,holeRef.n,!!tour); });
 on('[data-close]',e=>{ e.currentTarget.closest('.sheet').hidden=true; });
 on('#resetb',()=>{ if (!resetArmed){ resetArmed=true; $('#resetb').textContent=t('resetConfirm'); return; } save.best={}; save.last={}; save.order=[]; save.streak=0; persist(); resetArmed=false; $('#resetb').textContent=t('resetDone'); renderBar(); if (view==='home') home(); });
 on('#retryb',()=>{ loading(false); retry?.(); });

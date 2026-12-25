@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-25 08:30 UTC+8
+Last updated: 2026-12-25 10:40 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,7 +11,7 @@ Last updated: 2026-12-25 08:30 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current live version: **v7** — snapshot `038b348e865c3b448ac9` (check passed, rules [], 3d, 23 files, 1,371,286 bytes, no wish); published 2026-12-25 08:20, recommendation update review #2819 approved 08:26 UTC+8 (评审建议通过，自动放行).
+- Current live version: **v8** — snapshot `c089623cd88098f7b185` (check passed, rules [], 3d, 23 files, 1.3 MiB, no wish); published 2026-12-25 10:40 UTC+8 on `/p/`, update review #2846 (queued) for `/g/` (v7 `038b348e865c3b448ac9` remains live on `/g/` until approved).
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `b53ff297cee100c7bf49` (v5, review #2780 changes_requested on `trial.startup.gapMs`), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
 - Channel after approval: `https://play.taptap.com/g/t2drry-unveil-18` (also `/p/`)
@@ -99,3 +99,12 @@ Last updated: 2026-12-25 08:30 UTC+8
 - Update review #2780: **approved** at 2026-12-25 05:18:16 UTC+8 (`评审建议通过，自动放行`).
 - 7-day stats: 66 views · 8 plays · 8 players · 5 min played · 0 likes · 0 comments.
 - Decision: **Skipped iteration** — v6 was published 69 min ago (< 75 min threshold) and went live on `/g/` 57 min ago with no review rejection and no bug reports. Next run (~08:15 UTC+8) will evaluate fresh `/g/` v6 metrics and proceed with v7 polish if needed.
+
+## v8 (2026-12-25 10:40 UTC+8) — published on /p/, update review #2846 (queued) for /g/
+- Snapshot `c089623cd88098f7b185` (23 files, 1.3 MiB, `check: "passed"`, `render: "3d"`, `rules: []`, **NO wish linked**).
+- **Daily 3-Hole World Tour**: 1-tap 3-hole signature tour from Home (`#quickplay`), live Tour progress in `#h-sub`, cumulative Tour score & Next-Stop CTA on Wax Seal card (`#seal-tour`).
+- **Club-First Onboarding**: New players default to `club` mode (golden landing ring, Plays-Like caddie readout, fair tempo) while `champ` remains 1-tap selectable.
+- **Tactile Shot Drama & 3D Depth**: Floating brass/vermilion callout pill (`#callout`) for Pure Strike / Pin High / On Green / Splash / Birdie-Eagle-Ace, dynamic altitude-scaled 3D ball ground shadow (`ballShadow`), luminous flight tracer + landing ring pulse, and brighter putting-green slope beads.
+- **QA**: `qa/audit.mjs` (462 states, 5,349 controls, all counters 0), `qa/v7/putt-audit.mjs` (180 holes, 0 off-green, 0 errors), `qa/v5-verify.mjs` (ok), `qa/v8-verify.mjs` + visual screenshots (`qa/v8/`, ok).
+- **7-day TapTap stats (as of 2026-12-25 10:20 UTC+8)**: views 67 · plays 9 · players 9 · play time 5 min (~33 s avg/play) · likes 0 · comments 0.
+- Archive: `versions/v8-20261225-1040/`.

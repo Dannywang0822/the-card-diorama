@@ -207,3 +207,11 @@ body.demo #achtoast{display:none}
 .qpshuf{min-width:44px;min-height:44px;font-size:17px}
 @media (max-width:360px){#quickplay{padding:8px 10px;gap:8px}.qpinfo b{font-size:14px}.qpgo{padding:0 11px;font-size:12px}}
 @media (orientation:landscape) and (max-height:500px){#quickplay{padding:6px 10px;margin-bottom:6px}}
+
+/* v8: tactile shot callout pill & 3-hole tour banner */
+#callout{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.86);z-index:8;pointer-events:none;opacity:0;padding:7px 16px;border-radius:999px;border:1px solid #E8CF8E;background:rgba(13,36,27,.92);color:#F4E3B8;font:700 14px/1.25 var(--serif);letter-spacing:.05em;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.45),inset 0 0 0 1px rgba(232,207,142,.2);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.15)}
+#callout.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#callout.hot{background:linear-gradient(135deg,rgba(166,46,34,.96),rgba(118,26,20,.96));border-color:#F6DE9B;color:#FFF6DC}
+#callout.water{background:rgba(24,78,92,.94);border-color:#9ADAE6;color:#E6FAFF}
+body.demo #callout{display:none}
+#seal-tour{margin:0 0 8px;padding:6px 10px;border-radius:8px;border:1px solid rgba(197,162,93,.55);background:rgba(23,56,42,.08);color:#17382A;font:700 12px/1.35 var(--serif);letter-spacing:.02em}
