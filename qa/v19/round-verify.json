@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "errors": [],
+  "cases": [
+    {
+      "tag": "320-zh",
+      "demoRounds": 0,
+      "demoStores": 0,
+      "activityCount": 2,
+      "roundMsgs": [
+        {
+          "score": 128
+        }
+      ],
+      "stateResultVisibleCount": 2,
+      "hOverflow": false,
+      "swingBox": {
+        "w": 268,
+        "h": 56
+      },
+      "cjkInEn": false,
+      "hoodLeak": false
+    },
+    {
+      "tag": "320-en",
+      "demoRounds": 0,
+      "demoStores": 0,
+      "activityCount": 3,
+      "roundMsgs": [
+        {
+          "score": 89
+        }
+      ],
+      "stateResultVisibleCount": 3,
+      "hOverflow": false,
+      "swingBox": {
+        "w": 268,
+        "h": 56
+      },
+      "cjkInEn": false,
+      "hoodLeak": false
+    },
+    {
+      "tag": "375-zh",
+      "demoRounds": 0,
+      "demoStores": 0,
+      "activityCount": 2,
+      "roundMsgs": [
+        {
+          "score": 109
+        }
+      ],
+      "stateResultVisibleCount": 2,
+      "hOverflow": false,
+      "swingBox": {
+        "w": 268,
+        "h": 56
+      },
+      "cjkInEn": false,
+      "hoodLeak": false,
+      "teeClub": "1W",
+      "shot2Club": "3W",
+      "shot2Lie": "rough"
+    },
+    {
+      "tag": "375-en",
+      "demoRounds": 0,
+      "demoStores": 0,
+      "activityCount": 2,
+      "roundMsgs": [
+        {
+          "score": 110
+        }
+      ],
+      "stateResultVisibleCount": 1,
+      "hOverflow": false,
+      "swingBox": {
+        "w": 268,
+        "h": 56
+      },
+      "cjkInEn": false,
+      "hoodLeak": false
+    },
+    {
+      "tag": "390-zh",
+      "demoRounds": 0,
+      "demoStores": 0,
+      "activityCount": 4,
+      "roundMsgs": [
+        {
+          "score": 63
+        }
+      ],
+      "stateResultVisibleCount": 2,
+      "hOverflow": false,
+      "swingBox": {
+        "w": 268,
+        "h": 56
+      },
+      "cjkInEn": false,
+      "hoodLeak": false
+    },
+    {
+      "tag": "390-en",
+      "demoRounds": 0,
+      "demoStores": 0,
+      "activityCount": 1,
+      "roundMsgs": [
+        {
+          "score": 139
+        }
+      ],
+      "stateResultVisibleCount": 3,
+      "hOverflow": false,
+      "swingBox": {
+        "w": 268,
+        "h": 56
+      },
+      "cjkInEn": false,
+      "hoodLeak": false
+    }
+  ]
+}

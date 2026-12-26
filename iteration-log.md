@@ -300,3 +300,22 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - **Archive**: `versions/v18-20261226-1105/`.
 - **GitHub**: tag `v18` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v18.
 
+
+
+## v19 (2026-12-26 14:22 UTC+8) — Gate 0 `round` / `activity` Telemetry + Fast Takeover & Caddie
+- **Previous release evaluation (v18)**: Approved 2026-12-26 11:06 UTC+8 (#3303); 7d impressions 116 (+5), viewers 47 (40.5% stop), takeovers 21 (44.7%), playSec 763 (36.3 s avg; 1d avg 9.7 s across 7 players), **rounds 0**, fails 2 (1d fails 0), likes 0, comments 0.
+- **Target Gate**: **Gate 0 (Telemetry integrity — MUST ITERATE)**, bundled with the already-audited v19 Gate 2 fast takeover & club-mode caddie.
+- **Hypothesis**: Emitting TapTap Play host `round` (Golf IQ score) on real human hole completion + `keydown`/`pointerdown` `activity` + `resultVisible` fixes the `rounds = 0` blind spot so TapTap Play records completed rounds; pairing it with instant `Stage.rematch` takeover and club-mode caddie/first-shot coach reduces <8 s short bounces and lifts average play time toward >=60 s.
+- **Expected metric delta**: `rounds / players > 0` (from 0.00); 1-day avg play time moving from 9.7 s toward >=60 s; `fails = 0`.
+- **Observation window end**: >= 24 h after #3381 approval (~2026-12-27 14:30 UTC+8) AND >= 30 new impressions (7d >= 146), OR >= 72 h elapsed (2026-12-29 14:30 UTC+8).
+- **Changes**:
+  - `src/app.js`: emit `send('round', { score: Math.max(0, Math.round(res.iq || 0)) })` in `onFinish` (human only, never in AI demo); emit `send('activity')` on both `pointerdown` and `keydown`; report `resultVisible: !$('#seal').hidden` in `snapshot()`; use `Stage.rematch(hole)` on takeover when already staged; promote quickplay card for first-time visitors.
+  - `src/stage.js`, `style.css`, `src/i18n.js`, `scripts/build.mjs`: `Stage.rematch()` reusing terrain/textures/shaders; club-mode `caddie()` + `findShortGrass()` (respecting tee-only `1W`); first-shot coach pulse; `app.bundle.js` preload.
+- **QA**:
+  - `qa/v19-round-verify.mjs` (simulated TapTap Play host across 320×568 / 375×667 / 390×844 in zh-CN & en): 6/6 passed, 0 console/page errors, 0 horizontal overflow, 0 CJK leaks in en, 0 hood leaks, `#swingb` 268×56 px (>=44 px), tee-only `1W` verified (`1W` tee -> `3W` rough shot 2), AI demo sent 0 `round` / 0 `store`, human completion delivered `round` with finite non-negative score & `resultVisible: true` & `activity` on every viewport.
+  - `qa/v19/audit.log`: 462 states, 5,172 controls, all counters 0.
+  - `taptap-play check`: passed (23 files, 1.3 MiB, ~0.3 MiB initial transfer, 10 achievements, 2 leaderboards, NO wish).
+  - `taptap-play quality`: `takeoverMs` down to 91 ms in software rendering; 0 new flags.
+- **TapTap Play**: snapshot `465ea03c39b9154b2de5` published with `--no-wish`, `check: passed`, `render: 3d`, `rules: []`. Update review **#3381** queued (position 1) at 14:21 UTC+8; live on `/p/t2drry-unveil-18`.
+- **Archive**: `versions/v19-20261226-1425/`.
+- **GitHub**: tag `v19` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v19.

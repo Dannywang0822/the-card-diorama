@@ -31,7 +31,7 @@ async function target(taptap){
     define:{ __TAPTAP__:String(taptap) }, loader:{'.json':'json'}, outfile:join(out,'app.bundle.js'), legalComments:'none',
     alias:{ '@courses': taptap ? join(out,'data') : SRC } });
   const html=fill(tpl,{
-    SDK: (taptap?'<link rel="preload" href="data/courses/tpc-sawgrass.json" as="fetch" crossorigin>\n<script>window.__taptap=1</script>\n':'')+'<script>\n'+readFileSync(join(root,'src/bridge.js'),'utf8')+'</script>'+(taptap?'\n<script src="xd-play.js"></script>':''),
+    SDK: (taptap?'<link rel="preload" href="app.bundle.js" as="script">\n<link rel="preload" href="data/courses/tpc-sawgrass.json" as="fetch" crossorigin>\n<script>window.__taptap=1</script>\n':'')+'<script>\n'+readFileSync(join(root,'src/bridge.js'),'utf8')+'</script>'+(taptap?'\n<script src="xd-play.js"></script>':''),
     // the sandbox blocks navigation and downloads, so the bundle carries credits as plain text only
     SAVEPNG: taptap?'<p class="muted" data-t="png_hint"></p>':'<a class="btn wide" id="png-save" download="unveil-18-scorecard.png" data-t="png_save"></a>',
     SOURCES: taptap?'':'<p><a href="https://www.golfcore.org/" target="_blank" rel="noopener noreferrer">GolfCore</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></p>',

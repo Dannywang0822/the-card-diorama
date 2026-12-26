@@ -202,7 +202,7 @@ Stage.setHooks({ tourInfo, tourDay:tourDayState, onFinish(h,res){
   if (newBest) b[res.mode]=res; save.last[h.key]=res; save.order=save.order.filter(k=>k!==h.key); save.order.push(h.key); if (save.order.length>200) save.order.shift();
   save.streak=res.strokes<=h.par?save.streak+1:0; save.bestStreak=Math.max(save.bestStreak,save.streak); persist();
   const fresh=Ach.evaluate(h,res); if (fresh.length) queueAchToast(fresh,2200);
-  Ach.submitScores(res.iq,save.bestStreak); report('state');
+  Ach.submitScores(res.iq,save.bestStreak); send('round',{ score:Math.max(0,Math.round(res.iq||0)) }); report('state');
   return { newBest };
 } });
 function backToCourse(){ hideAchToast(); Stage.close(); if (course){ show('course'); renderCourse(); } else home(); }
@@ -295,7 +295,7 @@ function applyLang(){
   const s=$('#splash'); if (s){ s.firstElementChild.textContent=t('title'); const sub=s.querySelector('span'); if (sub) sub.hidden = t('title')==='UNVEIL 18'; }
   renderTabs(); renderBar(); renderQuickPlay(); if (view==='home'&&window.__feed.mode!=='ai'){ paintRoute(); renderGrid(); } if (view==='course') renderCourse();
   if (!$('#achsheet').hidden) renderAch();
-  if (view==='stage'){ Stage.labels(); Stage.hud(); const h=makeHole(holeRef.slug,course.data,holeRef.n); aerial($('#c-aerial'),h.url,'chip link',true); aerial($('#seal-aerial'),h.url,'btn ghost wide'); if (!$('#seal').hidden) Stage.openSeal(); Stage.resize(); }
+  if (view==='stage'){ Stage.labels(); Stage.hud(); if (!course) return; const h=makeHole(holeRef.slug,course.data,holeRef.n); aerial($('#c-aerial'),h.url,'chip link',true); aerial($('#seal-aerial'),h.url,'btn ghost wide'); if (!$('#seal').hidden) Stage.openSeal(); Stage.resize(); }
 }
 const on=(sel,fn)=>$$(sel).forEach(e=>e.addEventListener('click',fn));
 on('.langb',()=>{ save.lang=lang==='zh'?'en':'zh'; setLang(save.lang); persist(); applyLang(); });
@@ -339,7 +339,7 @@ const snapshot=()=>{ const all=Object.values(save.best).map(b=>(b.champ||b.club|
     return { score, best, personalScore:score, round, level:st.key?+st.key.split(':')[1]:1, state:st.phase||'loading', over:false, label:t('title'), audio:Sound.ctx?Sound.ctx.state:'none' };
   }
   const score=st.result?.iq||0;
-  return { score, best, personalScore:score, round:holeRef?.n||1, over:false, label:t('title'), audio:Sound.ctx?Sound.ctx.state:'none' }; };
+  return { score, best, personalScore:score, round:holeRef?.n||1, over:false, resultVisible:!$('#seal').hidden, label:t('title'), audio:Sound.ctx?Sound.ctx.state:'none' }; };
 const report=type=>send(type,snapshot());
 function markReady(){ if (ready) return; ready=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('#splash')?.remove(); report('ready'); })); }
 /** put a hole on stage without the loading veil (the demo and takeover must not stall) */
@@ -354,7 +354,7 @@ function startDemo(){
 /** a tap during the demo starts a fresh round on the hole being watched */
 function takeover(){
   if (!demoing) return; demoing=false; stopDemo(); document.body.classList.remove('demo'); feed.mode='human';
-  const [slug,n]=demoHole(); beginTourOn(slug,n); const c=course; if (c&&c.slug===slug){ const hole=makeHole(slug,c.data,n); Stage.open(hole,{takeover:true}).then(()=>{ aerial($('#c-aerial'),hole.url,'chip link',true); Stage.resize(); report('state'); }); } else stageHole(slug,n,{takeover:true});
+  const [slug,n]=demoHole(); beginTourOn(slug,n); const c=course; if (c&&c.slug===slug){ const hole=makeHole(slug,c.data,n); const shown=()=>{ aerial($('#c-aerial'),hole.url,'chip link',true); report('state'); }; if (Stage.rematch(hole)) shown(); else Stage.open(hole,{takeover:true}).then(()=>{ shown(); Stage.resize(); }); } else stageHole(slug,n,{takeover:true});
   course=null; report('state'); setTimeout(()=>Sound.unlock(),0);   // "‹" from this round opens the course drawer
 }
 $('#takeb').addEventListener('click',takeover);
@@ -368,7 +368,7 @@ feed.on=d=>{
   if (d.type==='unlock') Sound.unlock();
   if (d.type==='restart'){ if (demoing) startDemo(); else if (view==='stage'&&holeRef) play(holeRef.slug,holeRef.n); }
 };
-addEventListener('pointerdown',()=>{ if (feed.in&&!demoing) send('activity'); },{passive:true});
+for (const ev of ['pointerdown','keydown']) addEventListener(ev,()=>{ if (feed.in&&!demoing) send('activity'); },{passive:true});
 setInterval(()=>{ if (ready&&feed.running) report('state'); },500);
 // v6: the feed demo reports every change of phase / strokes / hole right away, not only on the 1 s heartbeat
 let demoSig=''; setInterval(()=>{ if (!demoing||!ready||!feed.running) return; const st=Stage.debug.state; const sig=[st.key,st.phase,st.strokes,st.unveiled,st.putt?1:0].join('|'); if (sig!==demoSig){ demoSig=sig; report('state'); } },120);
@@ -379,6 +379,6 @@ if (!feed.mode || feed.mode!=='ai'){ if (qs.get('mode')!=='ai') Ach.scan(); }   
 applyLang(); 
 if (qs.get('mode')==='ai') feed.mode='ai';
 if (feed.mode==='ai') startDemo();
-else { show('home'); paintRoute(); $('#splash')?.remove(); markReady();
+else { show('home'); if (!save.swung&&!save.order.length){ const q=$('#quickplay'); q.classList.add('first'); $('#scroll').prepend(q); } paintRoute(); $('#splash')?.remove(); markReady();
   const deep=(qs.get('hole')||'').split(':'); if (BY[deep[0]]) play(deep[0],Math.max(1,Math.min(18,+deep[1]||1))); }
 window.__u18={ ach:Ach, takeover, startDemo, get demo(){ return demoing; }, courses:COURSES, meta:META, home, openCourse, play, openExport, openAbout, save, get view(){ return view; }, get state(){ return Stage.debug.state; }, stage:Stage, debug:Stage.debug };

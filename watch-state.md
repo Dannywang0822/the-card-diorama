@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-26 11:05 UTC+8
+Last updated: 2026-12-26 14:22 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,10 +11,10 @@ Last updated: 2026-12-26 11:05 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current preview/submitted version: **v18** — snapshot `3872ff957a8b204a62d0` (check passed, live on `/p/`, update review #3303 `reviewing` for `/g/` as of 11:05 UTC+8, no wish). Smooth ribbon flight tracer, EN splash fix, copy polish.
-- TapTap stats (7-day, v18 run): views 111 · plays 17 · players 17 · play time 12 min · likes 0 · comments 0.
-- Latest archive: `versions/v18-20261226-1105/`. GitHub: tag `v18` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v18.
-- Current `/g/` live version (until v18 review approves): **v17** — snapshot `6942b6fb7b12c6e60cdc` (no wish). Update review approved 2026-12-26 06:43 UTC+8.
+- Current preview/submitted version: **v19** — snapshot `465ea03c39b9154b2de5` (check passed, live on `/p/`, update review #3381 `queued` for `/g/` as of 14:22 UTC+8, no wish). Gate 0 host `round` + `activity` + `resultVisible` telemetry, fast `Stage.rematch` takeover, club-mode caddie & first-shot coach pulse.
+- TapTap stats (7-day, 2026-12-26 14:15 UTC+8): impressions 116 (+5 vs v18) · viewers 47 (stop rate 40.5%) · takeovers/players 21 (takeover rate 44.7%) · playSec 763 (avg 36.3 s/player) · rounds 0 (0.00/player — Gate 0 fixed in v19) · back 0 · likes 0 · comments 0 · fails 2.
+- Latest archive: `versions/v19-20261226-1425/`. GitHub: tag `v19` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v19.
+- Current `/g/` live version (until v19 review approves): **v18** — snapshot `3872ff957a8b204a62d0` (no wish). Update review #3303 approved 2026-12-26 11:06 UTC+8.
 - Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
@@ -194,3 +194,20 @@ Last updated: 2026-12-26 11:05 UTC+8
 - **Publish & Review**: Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot bf909c521fb5c96cccf9` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v15 `cc22659f3195c16ab4f8` remains live on `/g/` until approved).
 - **TapTap Play Policy Fix**: Stripped external `golfcore.app` URLs from the `__TAPTAP__` build (`taptap-play/data/courses_index.json` & `#c-aerial`/`#caerial`/`#seal-aerial` links) to satisfy TapTap Play's `[behavior.redirect]` check while preserving full standalone web links and plain-text GolfCore/OSM credits in About.
 - **Archive**: `versions/v16-20261226-0434/`.
+
+
+## v19 (2026-12-26 14:22 UTC+8) — Gate 0 host `round` telemetry + fast takeover & caddie (update review #3381 queued)
+- **Trigger (MUST ITERATE — Gate 0 missing)**: 7d & 1d stats both reported `rounds: 0` across 21/7 players because `src/app.js` never emitted the TapTap Play host `round` message on hole completion.
+- **Funnel metrics at check (2026-12-26 14:15 UTC+8)**:
+  - **7-day**: impressions 116 (Δ+5 vs 11:05 v18 run) · viewers 47 (stop rate 40.5%) · takeovers/players 21 (takeover rate 44.7%) · playSec 763 (avg 36.3 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 2.
+  - **1-day**: impressions 22 · viewers 14 (stop rate 63.6%) · takeovers/players 7 (takeover rate 50.0%) · playSec 68 (avg 9.7 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+  - **Previous release (v18)**: snapshot `3872ff957a8b204a62d0`, review #3303 approved 2026-12-26 11:06 UTC+8; Δimpressions since v18 approval: +5.
+- **Changes**:
+  - **Gate 0**: Emit `send('round', { score: Math.max(0, Math.round(res.iq || 0)) })` in `onFinish` for real players (`!demoing`); emit `send('activity')` on both `pointerdown` and `keydown`; include `resultVisible: !$('#seal').hidden` in human `state` snapshots.
+  - **Gate 2 (pre-audited v19 bundle)**: `Stage.rematch(hole)` instant takeover reusing terrain/shaders/textures; club-mode `caddie()` + `findShortGrass()` for sensible default aim/club; first-shot coach pulse & `app.bundle.js` preload.
+- **Snapshot**: `465ea03c39b9154b2de5` (23 files, 1,375,736 bytes, ~268 KB initial transfer, `check: passed`, `render: 3d`, `rules: []`, **NO wish linked**).
+- **Review**: Update review **#3381** submitted 14:21 UTC+8 (`queued`, position 1). Live on `/p/t2drry-unveil-18`; `/g/` serves v18 until #3381 approves.
+- **Observation window**: HOLD until >= 24h after #3381 approval AND >= 30 new impressions (7d impressions >= 146), OR >= 72h elapsed.
+- **Archive**: `versions/v19-20261226-1425/`.
+- **GitHub**: tag `v19` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v19.

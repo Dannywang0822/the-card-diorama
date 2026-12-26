@@ -231,3 +231,10 @@ body.demo #callout{display:none}
   #tray .row{margin-bottom:3px}
   #swingb{height:48px;gap:4px}
 }
+
+/* v19: first-shot call to action. Only opacity animates, so the pulse stays cheap beside the 3D canvas. */
+#swingb.coach,#quickplay.first .qpgo{position:relative}
+#swingb.coach::after,#quickplay.first .qpgo::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:3px solid #FFDE80;pointer-events:none;animation:coach 1.1s ease-in-out infinite}
+#swingb.coach #swinglabel{font-weight:700;color:#FFE9A8}
+@keyframes coach{0%,100%{opacity:1}50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){#swingb.coach::after,#quickplay.first .qpgo::after{animation:none}}
