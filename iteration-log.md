@@ -284,3 +284,19 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
   - `taptap-play check` & `publish --no-wish`: snapshot `6942b6fb7b12c6e60cdc` (23 files, 1.3 MiB, `check: "passed"`, **NO wish linked**).
   - Live on `https://play.taptap.com/p/t2drry-unveil-18`; `recommend apply --snapshot 6942b6fb7b12c6e60cdc` queued (position 1) for `https://play.taptap.com/g/t2drry-unveil-18` (v16 `bf909c521fb5c96cccf9` remains live on `/g/` until approved).
   - Archive saved at `versions/v17-20261226-0638/`.
+
+## v18 (2026-12-26 11:05 UTC+8) — Smooth ribbon tracer, EN splash & copy polish
+- **Why**: 7-day stats: views 111 · plays 17 · players 17 · play time 12 min (~42 s/play) · likes 0 · comments 0. Polish the flight moment seen in the feed demo and tidy EN/zh copy. Resumed the interrupted 08:22 run.
+- **Changes**:
+  - Flight tracer: 6-sided tube (read as a sawtooth) replaced by a camera-facing gold ribbon; earlier ribbons re-face the camera when the next shot re-frames.
+  - Staged shader reveal no longer brings the aim preview dots back during flight.
+  - EN splash shows `UNVEIL 18` once (duplicate subtitle hidden).
+  - HUD hole line wraps only at ` · ` (`巡回 1/3` stays together).
+  - Shot result copy: `上一杆 …` / `Last …`.
+- **Fixed during QA**: the WIP transparent/no-depth-test ribbon coincided with a local `heartbeat.gap` flag (2.7 s at desktop, two runs; not seen with the v17 bundle). Ribbon is now opaque and depth-tested like the old tube; the flag cleared.
+- **QA**: `qa/v18-verify.mjs` (375 zh, 320 en, 390 en) and `qa/v14-verify.mjs` passed, no errors. `qa/audit.mjs taptap-play`: 462 states, 5,184 controls, all counters 0 (about 13.5 min per run; the earlier browser-closed exit at 265 states did not recur). Screenshots inspected.
+- **Local quality (software rendering)**: flags `review.startup.coldMs` (1961/1802 ms, limit 1000) and `review.startup.takeoverMs`; consider-level: ready.slow, demo.slow-hook, warmMs, gapMs, inputMs.
+- **TapTap Play**: snapshot `3872ff957a8b204a62d0` (23 files, 1.3 MiB, check passed, published `--no-wish`, no wish field). Live on `/p/`. Update review #3303 submitted 11:01 UTC+8, status `reviewing` at 11:05; `/g/` still serves v17 `6942b6fb7b12c6e60cdc`.
+- **Archive**: `versions/v18-20261226-1105/`.
+- **GitHub**: tag `v18` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v18.
+

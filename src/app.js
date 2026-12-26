@@ -292,7 +292,7 @@ function applyLang(){
   document.documentElement.lang=lang==='zh'?'zh-CN':'en'; document.title=t('title');
   $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t)); $$('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)));
   $('#png-img').alt=t('png_title'); $$('#soundb,#sound2b').forEach(b=>b.classList.toggle('off',save.muted));
-  const s=$('#splash'); if (s) s.firstElementChild.textContent=t('title');
+  const s=$('#splash'); if (s){ s.firstElementChild.textContent=t('title'); const sub=s.querySelector('span'); if (sub) sub.hidden = t('title')==='UNVEIL 18'; }
   renderTabs(); renderBar(); renderQuickPlay(); if (view==='home'&&window.__feed.mode!=='ai'){ paintRoute(); renderGrid(); } if (view==='course') renderCourse();
   if (!$('#achsheet').hidden) renderAch();
   if (view==='stage'){ Stage.labels(); Stage.hud(); const h=makeHole(holeRef.slug,course.data,holeRef.n); aerial($('#c-aerial'),h.url,'chip link',true); aerial($('#seal-aerial'),h.url,'btn ghost wide'); if (!$('#seal').hidden) Stage.openSeal(); Stage.resize(); }

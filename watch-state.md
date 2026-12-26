@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-26 06:40 UTC+8
+Last updated: 2026-12-26 11:05 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,8 +11,10 @@ Last updated: 2026-12-26 06:40 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current preview/submitted version: **v17** — snapshot `6942b6fb7b12c6e60cdc` (check passed, live on `/p/`, update review queued pos 1 for `/g/`, no wish). Published 2026-12-26 06:39 UTC+8. Fixed Three.js r180 `BufferGeometry.setFromPoints` putting-curve Z-kink via `setLinePts()`, added full gold cup-line curve + cup-rim glow + brass lock-in chime + glowing meter target (`.on-line`), fixed 32px putting-frame chip overlap on tall phones, and upgraded the Vermilion Wax Seal specular highlight & unclipped stamp animation.
-- Current `/g/` live version (until v17 review approves): **v16** — snapshot `bf909c521fb5c96cccf9` (check passed, live on `/g/` and `/p/`, no wish). Published 2026-12-26 04:40 UTC+8; update review approved 2026-12-26 04:40:13 UTC+8 (评审建议通过，自动放行).
+- Current preview/submitted version: **v18** — snapshot `3872ff957a8b204a62d0` (check passed, live on `/p/`, update review #3303 `reviewing` for `/g/` as of 11:05 UTC+8, no wish). Smooth ribbon flight tracer, EN splash fix, copy polish.
+- TapTap stats (7-day, v18 run): views 111 · plays 17 · players 17 · play time 12 min · likes 0 · comments 0.
+- Latest archive: `versions/v18-20261226-1105/`. GitHub: tag `v18` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v18.
+- Current `/g/` live version (until v18 review approves): **v17** — snapshot `6942b6fb7b12c6e60cdc` (no wish). Update review approved 2026-12-26 06:43 UTC+8.
 - Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)

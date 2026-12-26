@@ -221,14 +221,14 @@ async function warmDraw(root, live){
   stats.steps.push(['draw',Math.round(performance.now()-t),Math.round(performance.now())]);
   await nextFrame();
 }
-function drawNow(){ if (renderer&&S&&!S.opening){ place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh); if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; } renderer.render(S.putt?S.putt.scene:scene,camera); } }
+function drawNow(){ if (renderer&&S&&!S.opening){ place(camera,cam); camera.setViewOffset(vw,vh,cam.ox,cam.oy,vw,vh); if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; } faceRibbons(); renderer.render(S.putt?S.putt.scene:scene,camera); } }
 let raf=0;
 function lighten(root){ const f=m=>m.isMeshStandardMaterial?new THREE.MeshLambertMaterial({map:m.map,color:m.color,emissive:m.emissive,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,side:m.side,alphaTest:m.alphaTest}):m;
   root.traverse(o=>{ if (o.material) o.material=Array.isArray(o.material)?o.material.map(f):f(o.material); }); }
 /* software tier: let shaders compile a few objects per frame instead of in one long stall */
 let pending=[];
 function stage(){ pending=[]; scene.traverse(o=>{ if ((o.isMesh||o.isLine||o.isPoints)&&o.visible&&o!==S.terrain.group.children[0]){ o.visible=false; pending.push(o); } }); }
-function reveal(){ if (!pending.length) return; const key=o=>[].concat(o.material).map(m=>m.type+!!m.map+!!m.transparent+!!m.vertexColors).join()+!!o.isInstancedMesh; const k=key(pending[0]); pending=pending.filter(o=>key(o)!==k||(o.visible=true,false)); invalidate(); }
+function reveal(){ if (!pending.length) return; const key=o=>[].concat(o.material).map(m=>m.type+!!m.map+!!m.transparent+!!m.vertexColors).join()+!!o.isInstancedMesh; const k=key(pending[0]); pending=pending.filter(o=>key(o)!==k||(o.visible=true,false)); /* v18: staged reveal must not resurrect the aim preview after a swing hides it; those dots sat beside the flight ribbon and read as a sawtooth. */ if (S && S.phase!=='swing'){ if (ring) ring.visible=false; if (aimLine) aimLine.visible=false; if (aimDots) aimDots.visible=false; } invalidate(); }
 function start(){ if (S&&S.opening) return; if (!running&&!paused){ running=true; last=performance.now(); cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); } }
 export function close(){ clearSession(); running=false; }
 /** host pause: draw the current frame, then stop the clock */
@@ -241,8 +241,9 @@ export function labels(){
   if (!S) return; const h=S.hole;
   $('#h-title').textContent=cname(S.course);
   const now=new Intl.DateTimeFormat('en-GB',{timeZone:h.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
-  const tr=hooks?.tourInfo?.(); const trTag=tr?(tr.played?t('tourSubDiff',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}):t('tourSub',{i:tr.idx+1,t:tr.total})).replace(' ','\u00a0'):'';
-  $('#h-sub').textContent=[t('hole',{n:h.n}),t('par',{p:h.par}),h.yards+' '+t('yd'),t(S.mode),trTag].filter(Boolean).join(' · ');
+  const tr=hooks?.tourInfo?.(); const trTag=tr?(tr.played?t('tourSubDiff',{i:tr.idx+1,t:tr.total,d:scoreLabel(tr.diff)}):t('tourSub',{i:tr.idx+1,t:tr.total})):'';
+  const glue=x=>String(x).replace(/ /g,'\u00a0').replace(/巡回/g,'巡\u2060回');
+  $('#h-sub').textContent=[t('hole',{n:h.n}),t('par',{p:h.par}),h.yards+' '+t('yd'),t(S.mode),trTag].filter(Boolean).map(glue).join(' · ');
   plinth.userData.paint({ title:cname(S.course), line:'#'+h.n+'  Par '+h.par+'  '+h.yards+' '+t('yd')+'  '+now, north:-h.bearing*RAD });
   invalidate(3);
 }
@@ -271,6 +272,43 @@ export function hud(){
   const head=S.phase==='swing'?t('stroke',{n:S.strokes+1})+' · '+t('toPin',{d:Math.round(dYd(S.ball,pin()))})+' · '+t('lie_'+S.lieNow)+' · ':'';
   $('#status').textContent=head+S.msg;
 }
+
+// v18: the flight tracer was a 6-sided TubeGeometry. Mid-flight it read as a sawtooth zipper.
+// A camera-facing ribbon keeps one smooth gold stroke from tee to landing.
+function makeRibbon(pts,width){
+  const curve=new THREE.CatmullRomCurve3(pts), n=96;
+  const pos=new Float32Array((n+1)*2*3), idx=[];
+  for (let i=0;i<n;i++){ const a=i*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setIndex(idx);
+  const mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xFFE7A3,side:THREE.DoubleSide}));
+  mesh.renderOrder=18; mesh.frustumCulled=false;
+  mesh.userData={curve,n,width,frac:0};
+  updateRibbon(mesh,0);
+  return mesh;
+}
+function updateRibbon(mesh,frac){
+  if (!mesh?.userData?.curve) return;
+  const {curve,n,width}=mesh.userData; mesh.userData.frac=frac;
+  const pos=mesh.geometry.attributes.position;
+  const camDir=camera.getWorldDirection(mesh.userData.dir||(mesh.userData.dir=new THREE.Vector3()));
+  const side=new THREE.Vector3(), tan=new THREE.Vector3();
+  for (let i=0;i<=n;i++){
+    const p=curve.getPoint(i/n); curve.getTangent(i/n,tan);
+    side.crossVectors(tan,camDir);
+    if (side.lengthSq()<1e-8) side.set(1,0,0);
+    side.normalize().multiplyScalar(width/2);
+    pos.setXYZ(i*2, p.x-side.x, p.y-side.y, p.z-side.z);
+    pos.setXYZ(i*2+1, p.x+side.x, p.y+side.y, p.z+side.z);
+  }
+  pos.needsUpdate=true;
+  const steps=Math.max(0,Math.min(n,Math.floor(n*frac)));
+  mesh.geometry.setDrawRange(0, steps*6);
+}
+/* the next shot re-frames the camera: keep earlier ribbons turned toward it so they never go edge-on */
+const fwd=new THREE.Vector3();
+function faceRibbons(){ if (!S?.tracers?.length) return; camera.getWorldDirection(fwd); for (const tr of S.tracers) if (tr.visible&&tr.userData.dir.distanceToSquared(fwd)>1e-5) updateRibbon(tr,tr.userData.frac); }
 function setLinePts(line,pts){ line.geometry.dispose(); line.geometry=new THREE.BufferGeometry().setFromPoints(pts); }
 function updateAim(announce=false){
   if (!S) return;
@@ -351,10 +389,9 @@ async function swing(u){
   const from=world(start,0.17), to=world(end,0.17), L=dist(start,end);
   const pts=[]; for (let i=0;i<=48;i++){ const k=i/48, q=move(start,ang,L*k); const x=(q[0]+bend[0]*k*k)*S.s, z=(q[1]+bend[1]*k*k)*S.s; pts.push(new THREE.Vector3(x, lerp(from.y,to.y,k)+4*apex*k*(1-k), z)); }
   for (const prev of S.tracers){ prev.material.color.setHex(0xE8D8B0); prev.material.transparent=true; prev.material.opacity=0.42; prev.material.needsUpdate=true; }
-  S.tracer=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),96,0.06,6),new THREE.MeshBasicMaterial({color:0xFFE7A3})); S.tracer.geometry.setDrawRange(0,0); scene.add(S.tracer); S.tracers.push(S.tracer);
-  const total=S.tracer.geometry.index.count;
+  S.tracer=makeRibbon(pts,0.12); S.tracer.geometry.setDrawRange(0,0); scene.add(S.tracer); S.tracers.push(S.tracer);
   const g0={t:goal.t.clone(),dist:goal.dist};
-  await tween(lipped?500:S.demo?2600:1900,k=>{ const f=Math.sin(Math.PI*Math.min(1,k*0.92))*(S.demo?1:0.6); goal.t.copy(g0.t).lerp(ball.position,0.34*f); goal.dist=g0.dist*(1-0.14*f);  const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); S.tracer.geometry.setDrawRange(0,Math.floor(total*k/30)*30); if (k>(S.demo?0.16:0.34)) unveil(); });
+  await tween(lipped?500:S.demo?2600:1900,k=>{ const f=Math.sin(Math.PI*Math.min(1,k*0.92))*(S.demo?1:0.6); goal.t.copy(g0.t).lerp(ball.position,0.34*f); goal.dist=g0.dist*(1-0.14*f);  const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); updateRibbon(S.tracer,k); if (k>(S.demo?0.16:0.34)) unveil(); });
   if (S!==mine) return;
   goal.t.copy(g0.t); goal.dist=g0.dist;
   // ground game
@@ -758,7 +795,7 @@ function loop(now){
         const rel=S.wind.rel*RAD, vx=Math.sin(rel), vz=-Math.cos(rel), a=dust.geometry.attributes.position, sp=S.wind.mph*0.12*step;
         for (let i=0;i<a.count;i++){ let x=a.getX(i)+vx*sp, z=a.getZ(i)+vz*sp; if (x>HALF_W) x-=2*HALF_W; if (x<-HALF_W) x+=2*HALF_W; if (z>HALF_L) z-=2*HALF_L; if (z<-HALF_L) z+=2*HALF_L; a.setX(i,x); a.setZ(i,z); } a.needsUpdate=true;
         if (shadowDirty){ renderer.shadowMap.needsUpdate=true; shadowDirty=false; }
-        renderer.render(scene,camera);
+        faceRibbons(); renderer.render(scene,camera);
       }
       lastRender=now; rendered++; reveal(); didRender=true; if (dirty>0) dirty--;
     }
