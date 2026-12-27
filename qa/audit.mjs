@@ -87,7 +87,7 @@ async function run([w,h,dpr],lang,safe,feed){
   // loading failure with retry
   await u(()=>window.__u18.openCourse('royal-melbourne-golf-club')); await nap(800); await check('load-fail'); await page.click('#loadclose'); await page.unroute('**/data/courses/royal-melbourne-golf-club.*');
   await u(()=>window.__u18.play('tpc-sawgrass',17)); await waitPhase(['swing']); await nap(1500); await check('blind',1);
-  await page.click('#aim-l'); await page.click('#club-prev'); await page.click('.strat[data-s=attack]'); await check('blind-aim');
+  await page.click('#aim-l'); await page.click('#club-prev'); if (await page.isVisible('.strat[data-s=attack]')) await page.click('.strat[data-s=attack]'); await check('blind-aim'); /* v20: the strategy row is hidden on the human first shot and returns after the first strike */
   await u(()=>window.__u18.stage.strike(0.62)); await nap(900); await check('flight',1);
   await waitPhase(['swing','putt','done']);
   await u(()=>window.__u18.play('pebble-beach',7)); await waitPhase(['swing']); await nap(800);

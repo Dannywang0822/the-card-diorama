@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-26 14:22 UTC+8
+Last updated: 2026-12-27 02:14 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -11,10 +11,10 @@ Last updated: 2026-12-26 14:22 UTC+8
 - Code: `t2drry`
 - Channel / URL: `https://play.taptap.com/p/t2drry-unveil-18` (standalone, **NO wish linked** — `status --json` has no wish; never link to wish #68!)
 - GitHub repo (public): `https://github.com/Dannywang0822/the-card-diorama`
-- Current preview/submitted version: **v19** — snapshot `465ea03c39b9154b2de5` (check passed, live on `/p/`, update review #3381 `queued` for `/g/` as of 14:22 UTC+8, no wish). Gate 0 host `round` + `activity` + `resultVisible` telemetry, fast `Stage.rematch` takeover, club-mode caddie & first-shot coach pulse.
-- TapTap stats (7-day, 2026-12-26 14:15 UTC+8): impressions 116 (+5 vs v18) · viewers 47 (stop rate 40.5%) · takeovers/players 21 (takeover rate 44.7%) · playSec 763 (avg 36.3 s/player) · rounds 0 (0.00/player — Gate 0 fixed in v19) · back 0 · likes 0 · comments 0 · fails 2.
+- Current live version (`/g/` & `/p/`): **v19** — snapshot `465ea03c39b9154b2de5` (check passed, update review #3381 **approved** 2026-12-26 14:26:53 UTC+8 — `评审建议通过，自动放行`, no wish). Gate 0 host `round` + `activity` + `resultVisible` telemetry, fast `Stage.rematch` takeover, club-mode caddie & first-shot coach pulse.
+- TapTap stats (7-day, 2026-12-27 02:14 UTC+8): impressions 140 (Δ+12 vs 00:18; Δ+24 vs v19 approval) · viewers 55 (stop rate 39.3%) · takeovers 24 / players 21 (takeover rate 43.6% takeovers/viewers, 38.2% players/viewers) · playSec 899 (avg 42.8 s/player) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2.
 - Latest archive: `versions/v19-20261226-1425/`. GitHub: tag `v19` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v19.
-- Current `/g/` live version (until v19 review approves): **v18** — snapshot `3872ff957a8b204a62d0` (no wish). Update review #3303 approved 2026-12-26 11:06 UTC+8.
+- Previous `/g/` live version: **v18** — snapshot `3872ff957a8b204a62d0` (no wish). Update review #3303 approved 2026-12-26 11:06 UTC+8.
 - Earlier live: **v10** — snapshot `893d3fbe1ef24cf7ade9` (check passed, live on `/g/` and `/p/`, 23 files, 1,380,053 bytes, no wish). Published 2026-12-25 14:42 UTC+8 on `/p/`; update review #2960 approved 2026-12-25 14:48 UTC+8 (评审建议通过，自动放行). Previous `/g/` version: v9 `fc02a55b1497fb68f5d2`, approved 12:40 UTC+8.
 - v7 GitHub: main 7008f99, tag v7, https://github.com/Dannywang0822/the-card-diorama/releases/tag/v7. Archive: `versions/v7-20261225-0820/`.
 - Previous live snapshots: `fc02a55b1497fb68f5d2` (v9, approved on `/g/` 12:40 UTC+8), `c089623cd88098f7b185` (v8, approved on `/g/` 10:45 UTC+8), `038b348e865c3b448ac9` (v7), `d10767420cb0dc15be99` (v6), `b53ff297cee100c7bf49` (v5), `8466f6a86fa84c2861af` (v4), `2867a74993c7fdcf3499` (v3), `5ab0e044b00aed9f85a3` (v2), `f38ac079b25486571c54` (v1)
@@ -211,3 +211,100 @@ Last updated: 2026-12-26 14:22 UTC+8
 - **Observation window**: HOLD until >= 24h after #3381 approval AND >= 30 new impressions (7d impressions >= 146), OR >= 72h elapsed.
 - **Archive**: `versions/v19-20261226-1425/`.
 - **GitHub**: tag `v19` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v19.
+
+### 2026-12-26 16:20 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: Update review **#3381** for **v19** (`465ea03c39b9154b2de5`) **approved** at `2026-12-26 14:26:53 UTC+8` (`评审建议通过，自动放行`). Live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`wish: null`).
+- **Funnel metrics (2026-12-26 16:20 UTC+8)**:
+  - **7-day**: impressions 116 (Δ+0 since 14:15 run; Δ+0 since v19 approval) · viewers 47 (stop rate 40.5%) · takeovers/players 21 (takeover rate 44.7%) · playSec 763 (avg 36.3 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 2.
+  - **1-day**: impressions 22 (Δ+0) · viewers 14 (stop rate 63.6%) · takeovers/players 7 (takeover rate 50.0%) · playSec 68 (avg 9.7 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+- **Decision**: **HOLD** — v19 was approved ~1h 53m ago (< 24h observation minimum, earliest 2026-12-27 14:27 UTC+8) and Δimpressions = +0 (< 30 new impressions, target >= 146; 72h fallback 2026-12-29 14:27 UTC+8). No review rejection, no new fails, no Danny bug report. No publish or code changes made.
+
+### 2026-12-26 18:16 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: Update review **#3381** for **v19** (`465ea03c39b9154b2de5`) **approved** at `2026-12-26 14:26:53 UTC+8` (`评审建议通过，自动放行`). Live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`wish: null`).
+- **Funnel metrics (2026-12-26 18:16 UTC+8)**:
+  - **7-day**: impressions 116 (Δ+0 since 16:20 run; Δ+0 since v19 approval) · viewers 47 (stop rate 40.5%) · takeovers/players 21 (takeover rate 44.7%) · playSec 763 (avg 36.3 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 2.
+  - **1-day**: impressions 22 (Δ+0) · viewers 14 (stop rate 63.6%) · takeovers/players 7 (takeover rate 50.0%) · playSec 68 (avg 9.7 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+- **Decision**: **HOLD** — v19 was approved ~3h 49m ago (< 24h observation minimum, earliest 2026-12-27 14:27 UTC+8) and Δimpressions = +0 (< 30 new impressions, target >= 146; 72h fallback 2026-12-29 14:27 UTC+8). No review rejection, no new fails, no Danny bug report. No publish or code changes made.
+
+### 2026-12-26 20:18 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`, Gate 0 `round` telemetry confirmed live)
+- **Review & live status**: Update review **#3381** for **v19** (`465ea03c39b9154b2de5`) **approved** at `2026-12-26 14:26:53 UTC+8` (`评审建议通过，自动放行`). Live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`wish: null`).
+- **Funnel metrics (2026-12-26 20:18 UTC+8)**:
+  - **7-day**: impressions 121 (Δ+5 since 18:16 run; Δ+5 since v19 approval) · viewers 48 (stop rate 39.7%) · takeovers 24 / players 21 (takeover rate 50.0% takeovers/viewers, 43.8% players/viewers) · playSec 899 (Δ+136s; avg 42.8 s/player, up from 36.3 s) · rounds **11** (0.52/player, up from 0 — confirms Gate 0 `round` fix live) · back **1** (up from 0) · likes 0 · comments 0 · fails 2 (Δ+0).
+  - **1-day**: impressions 27 (Δ+5) · viewers 16 (stop rate 59.3%) · takeovers 10 / players 8 (takeover rate 62.5% takeovers/viewers, 50.0% players/viewers) · playSec 204 (Δ+136s; avg 25.5 s/player, up from 9.7 s) · rounds **11** (1.38/player) · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+- **Decision**: **HOLD** — v19 was approved ~5h 51m ago (< 24h observation minimum, earliest 2026-12-27 14:27 UTC+8) and Δimpressions = +5 (< 30 new impressions, target >= 146; 72h fallback 2026-12-29 14:27 UTC+8). Gate 0 telemetry is confirmed working (`rounds` jumped 0 → 11, `playSec` +136s, `back` 0 → 1, `fails` +0). No review rejection, no new fails, no Danny bug report. No publish or code changes made.
+
+### 2026-12-26 22:15 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: Update review **#3381** for **v19** (`465ea03c39b9154b2de5`) **approved** at `2026-12-26 14:26:53 UTC+8` (`评审建议通过，自动放行`). Live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked**.
+- **Funnel metrics (2026-12-26 22:15 UTC+8)**:
+  - **7-day**: impressions 121 (Δ+0 vs 20:18 run; Δ+5 since v19 approval) · viewers 48 (stop rate 39.7%) · takeovers 24 / players 21 (takeover rate 50.0% takeovers/viewers, 43.8% players/viewers) · playSec 899 (Δ+0; avg 42.8 s/player, medianPlayerPlay 17 s) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+  - **1-day**: impressions 27 (Δ+0) · viewers 16 (stop rate 59.3%) · takeovers 10 / players 8 (takeover rate 62.5% takeovers/viewers, 50.0% players/viewers) · playSec 204 (Δ+0; avg 25.5 s/player, medianPlayerPlay 8 s) · rounds 11 (1.38/player) · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+- **Decision**: **HOLD** — v19 was approved ~7h 48m ago (< 24h observation minimum, earliest 2026-12-27 14:27 UTC+8) and Δimpressions = +5 since approval (< 30 new impressions, target >= 146; 72h fallback 2026-12-29 14:27 UTC+8). No review rejection, no new fails, no Danny bug report. No publish or code changes made.
+
+### 2026-12-27 00:18 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: Update review **#3381** for **v19** (`465ea03c39b9154b2de5`) **approved** at `2026-12-26 14:26:53 UTC+8` (`评审建议通过，自动放行`). Live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked**.
+- **Funnel metrics (2026-12-27 00:18 UTC+8)**:
+  - **7-day**: impressions 128 (Δ+7 vs 22:15 run; Δ+12 since v19 approval) · viewers 48 (stop rate 37.5%) · takeovers 24 / players 21 (takeover rate 50.0% takeovers/viewers, 43.8% players/viewers) · playSec 899 (Δ+0; avg 42.8 s/player, medianPlayerPlay 17 s) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+  - **1-day (today, Dec 27 Beijing time)**: impressions 3 · viewers 0 (stop rate 0.0%) · takeovers 0 / players 0 (takeover rate 0.0% takeovers/viewers, 0.0% players/viewers) · playSec 0 (avg 0.0 s/player, medianPlayerPlay n/a) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+- **Decision**: **HOLD** — v19 was approved ~9h 51m ago (< 24h observation minimum, earliest 2026-12-27 14:27 UTC+8) and Δimpressions = +12 since approval (< 30 new impressions, target >= 146; 72h fallback 2026-12-29 14:27 UTC+8). No review rejection, no new fails, no Danny bug report. No publish or code changes made.
+
+### 2026-12-27 02:14 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: Update review **#3381** for **v19** (`465ea03c39b9154b2de5`) **approved** at `2026-12-26 14:26:53 UTC+8` (`评审建议通过，自动放行`). Live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked**.
+- **Funnel metrics (2026-12-27 02:14 UTC+8)**:
+  - **7-day**: impressions 140 (Δ+12 vs 00:18 run; Δ+24 since v19 approval) · viewers 55 (stop rate 39.3%) · takeovers 24 / players 21 (takeover rate 43.6% takeovers/viewers, 38.2% players/viewers) · playSec 899 (Δ+0; avg 42.8 s/player) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+  - **1-day (today, Dec 27 Beijing time)**: impressions 15 (Δ+12 vs 00:18 run) · viewers 7 (stop rate 46.7%) · takeovers 0 / players 0 (takeover rate 0.0%) · playSec 0 (avg 0.0 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+- **Decision**: **HOLD** — v19 was approved ~11h 47m ago (< 24h observation minimum, earliest `2026-12-27 14:27 UTC+8`) and Δimpressions = +24 since approval (< 30 new impressions, target >= 146; 72h fallback `2026-12-29 14:27 UTC+8`). No review rejection, no new fails, no Danny bug report. Note for next evaluation: 0/7 viewers today took over (7-day players/viewers dipped to 38.2%, avg play time remains 42.8s < 60s). No publish or code changes made.
+
+### 2026-12-27 04:22 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: Update review **#3381** for **v19** (`465ea03c39b9154b2de5`) **approved** at `2026-12-26 14:26:53 UTC+8` (`评审建议通过，自动放行`). Live on `https://play.taptap.com/g/t2drry-unveil-18`, **NO wish linked**.
+- **Funnel metrics (2026-12-27 04:22 UTC+8)**:
+  - **7-day**: impressions 146 (Δ+6 vs 02:14 run; Δ+30 since v19 approval) · viewers 56 (stop rate 38.4%) · takeovers 24 / players 21 (takeover rate 42.9% takeovers/viewers, 37.5% players/viewers) · playSec 899 (Δ+0; avg 42.8 s/player) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+  - **1-day (Dec 27 Beijing time)**: impressions 21 · viewers 8 (stop rate 38.1%) · takeovers 0 / players 0 (0.0%) · playSec 0 · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+  - **Player comments**: 0.
+- **Decision**: **HOLD** — the 30-new-impression threshold is now met (7d = 146), but v19 was approved only ~13h 55m ago (< 24h; earliest iteration `2026-12-27 14:27 UTC+8`). No review rejection, no new fails, no Danny bug report. Next-iteration signal: 0/8 viewers took over today (players/viewers 37.5% < 40%), avg play 42.8 s < 60 s → candidate Gate 2/Gate 1 takeover hypothesis after 14:27. No publish or code changes made.
+
+### 2026-12-27 06:19 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: review **#3381** for **v19** (`465ea03c39b9154b2de5`) approved `2026-12-26 14:26:53 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 148 (Δ+2 vs 04:22; Δ+32 since approval) · viewers 56 (stop 37.8%) · takeovers 24 / players 21 (42.9% / 37.5% of viewers) · playSec 899 (avg 42.8 s) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+- **1-day**: impressions 23 · viewers 8 · takeovers 0 · players 0 · rounds 0 · fails 0 · comments 0.
+- **Decision**: **HOLD** — ~15h 52m since approval (< 24h; earliest iteration `2026-12-27 14:27 UTC+8`). No rejection, new fails, or bug report. No changes made.
+
+### 2026-12-27 08:13 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: review **#3381** for **v19** (`465ea03c39b9154b2de5`) approved `2026-12-26 14:26:53 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 150 (Δ+2 vs 06:19; Δ+34 since approval) · viewers 58 (stop 38.7%) · takeovers 24 / players 21 (41.4% / 36.2% of viewers) · playSec 899 (avg 42.8 s) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+- **1-day**: impressions 25 · viewers 10 · takeovers 0 · players 0 · rounds 0 · fails 0 · comments 0.
+- **Decision**: **HOLD** — ~17h 46m since approval (< 24h; earliest iteration `2026-12-27 14:27 UTC+8`). No rejection, new fails, or bug report. No changes made.
+
+### 2026-12-27 10:14 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: review **#3381** for **v19** (`465ea03c39b9154b2de5`) approved `2026-12-26 14:26:53 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 151 (Δ+1 vs 08:13; Δ+35 since approval) · viewers 58 (stop 38.4%) · takeovers 24 / players 21 (41.4% / 36.2% of viewers) · playSec 899 (avg 42.8 s) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+- **1-day**: impressions 26 · viewers 10 · takeovers 0 · players 0 · rounds 0 · fails 0 · comments 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~19h 47m since approval (< 24h; earliest iteration `2026-12-27 14:27 UTC+8`). No rejection, new fails, or bug report. No changes made. Next-iteration signal: 0/10 viewers took over today; players/viewers 36.2% < 40%, avg play 42.8 s < 60 s → Gate 2/Gate 1 takeover hypothesis after 14:27.
+
+### 2026-12-27 12:17 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: review **#3381** for **v19** (`465ea03c39b9154b2de5`) approved `2026-12-26 14:26:53 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 151 (Δ+0 vs 10:14; Δ+35 since approval) · viewers 58 (stop 38.4%) · takeovers 24 / players 21 (41.4% / 36.2% of viewers) · playSec 899 (avg 42.8 s; median player 17 s) · rounds 11 (0.52/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0) · load p50 3.4 s / p90 7.7 s.
+- **1-day**: impressions 26 · viewers 10 · takeovers 0 · players 0 · rounds 0 · fails 0 · comments 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~21h 50m since approval (< 24h; earliest iteration `2026-12-27 14:27 UTC+8`). No rejection, new fails, or bug report. No changes made. Next-iteration candidate: Gate 2/Gate 1 takeover (0/10 viewers took over today; players/viewers 36.2% < 40%; avg play 42.8 s < 60 s).
+
+### 2026-12-27 14:17 UTC+8 — Routine Check (**HOLD**, v19 live on `/g/`)
+- **Review & live status**: review **#3381** for **v19** (`465ea03c39b9154b2de5`) approved `2026-12-26 14:26:53 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 152 (Δ+1 vs 12:17; Δ+36 since approval) · viewers 59 (stop 38.8%) · takeovers 25 / players 22 (42.4% / 37.3% of viewers) · playSec 907 (avg 41.2 s) · rounds 11 (0.50/player) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+- **1-day**: impressions 27 · viewers 11 · takeovers 1 · players 1 · playSec 8 (an 8 s short bounce) · rounds 0 · fails 0 · comments 0.
+- **Player comments**: 0.
+- **Decision**: **HOLD** — ~23h 50m since approval (< 24h; window opens `2026-12-27 14:27 UTC+8`). Next run (~16:17) should evaluate the v19 hypothesis and ITERATE on Gate 2/Gate 1 takeover (players/viewers 37.3% < 40%, avg play 41.2 s < 60 s, today's only player bounced at 8 s).
+
+### 2026-12-27 18:22 UTC+8 — Routine Run (**ITERATE → v20 published**, review queued)
+- **Context**: 16:20 run started v20 (Gate 2 first-shot clean HUD) but did not finish publishing; this run finished verification and shipped it.
+- **7-day**: impressions 152 (Δ+0 vs 14:17; Δ+36 since v19 approval) · viewers 59 (stop 38.8%) · plays 25 / players 22 (37.3% of viewers) · ~15 min played (avg ~41 s/player) · rounds 11 (0.50/player per 14:17 log) · back 1 · likes 0 · comments 0 · fails 2 (Δ+0).
+- **Player comments**: 0 for this game.
+- **Action**: snapshot `c18534f846f7f1d2fad4` published --no-wish; update review queued pos 1 (created 2026-12-27 10:22:55Z = 18:22 UTC+8). Live /g/ still v19 `465ea03c39b9154b2de5`.
+- **Next**: HOLD while v20 is in review; after approval, hold ≥24h AND ≥30 new impressions (7d baseline 152) or ≥72h. Next gate candidate after evaluation: Gate 1 takeover (players/viewers 37.3% < 40%).
+

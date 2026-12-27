@@ -319,3 +319,24 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - **TapTap Play**: snapshot `465ea03c39b9154b2de5` published with `--no-wish`, `check: passed`, `render: 3d`, `rules: []`. Update review **#3381** queued (position 1) at 14:21 UTC+8; live on `/p/t2drry-unveil-18`.
 - **Archive**: `versions/v19-20261226-1425/`.
 - **GitHub**: tag `v19` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v19.
+
+## v20 (2026-12-27 ~16:20 UTC+8) — Gate 2: clean first-shot HUD after takeover
+- **Previous release evaluation (v19)**: snapshot `465ea03c39b9154b2de5`, review #3381 approved 2026-12-26 14:26:53 UTC+8; evaluated 2026-12-27 ~16:20 UTC+8 (~25h 53m later). Not in review; candidate null; wish absent.
+  - 7-day (16:20 UTC+8): impressions 152 (Δ+0 vs 14:17 run; Δ+36 since v19 approval, baseline 116) · viewers 59 (stop 38.8%) · takeovers 25 / players 22 (players/viewers 37.3%) · playSec 907 (avg 41.2 s/player) · rounds 11 (0.50/player) · back 1 · likes 0 · comments 0 · fails 2 (unchanged).
+  - 1-day: impressions 27 · viewers 11 · takeovers 1 · players 1 · playSec 8 · rounds 0 · fails 0 · comments 0.
+  - Player comments for this game: 0.
+  - v19 hypothesis: Gate 0 succeeded — rounds went from 0 to 11 (0.50/player). Gate 2 depth did NOT improve: avg play 41.2 s < 60 s, and today's only player bounced at 8 s. Takeover players/viewers 37.3% < 40%, but priority order fixes Gate 2 before Gate 1 because Gate 0 is healthy.
+  - Decision: **ITERATE once, one release, Gate 2 only.**
+- **Target Gate**: **Gate 2** (first-session depth: 60–120 s+ play time, 1 s replay, leaderboards).
+- **Hypothesis**: The first-shot screen after takeover is still cluttered (strategy row 稳攻/过渡/强攻, club stepper, aim rotates, bag button "6杆包", wind chip, elevation chip, status line). Hiding the nonessential strategy row (`.strats`), bag toggle (`#bagb`) and elevation chip (`#c-elev`) on the human player's first shot (strokes === 0, phase swing, not the AI demo) makes shot 1 obvious and completable within ~5 s, so fewer players bounce early and sessions go deeper. Cross-platform support: Drive Mad transfer note in `/workspace/cross-platform-hit-ideas.md` — cut nonessential first-screen params (elevation) and get the first action fast. No fog cover; terrain stays unobstructed.
+- **Scope**: keep the diorama fully visible, aim left/right, club name (tee 1W stays understandable), swing meter/button and wind chip. Restore the full HUD after the first human strike (strokes > 0) or when putting starts. Later shots keep strategy/club/bag. Demo opening unchanged. No course-data change. No fog/mist/glass/acrylic/hood or hood copy.
+- **Expected metric delta**: avg play time from 41.2 s toward >= 60 s; fewer < 8 s bounces; rounds/player stays >= 0.5.
+- **Observation window end**: >= 24 h after this version's approval AND >= 30 new impressions, OR >= 72 h after approval.
+
+- **Changes**: `src/stage.js` — `firstShotClean()` (human, swing phase, strokes === 0, not demo) hides `.strats`, `#bagb` and `#c-elev` on shot 1; restored after the first strike / when putting. `qa/audit.mjs` clicks the strategy chip only when visible.
+- **QA**: `qa/v20-verify.mjs` (simulated host, 320×568 / 375×667 / 390×844, zh-CN & en): 6/6 ok, 0 errors — takeover clean, full HUD restored after strike, shot 2 full, next hole clean, demo keeps elevation chip, host `round` delivered, layout/text ok, tee-only `1W` (`1W` tee -> `3W` fairway shot 2), aim 44×44, swing ≥ 48 px tall. `qa/v20/audit.log`: 462 states, 4,884 controls, all counters 0. No hood/glass/acrylic.
+- **taptap-play check**: passed (23 files, 1.3 MiB, ~0.3 MiB first screen, 10 achievements, 2 leaderboards). **quality** (software rendering): 1 resolved, 0 new, 8 still open (heartbeat.gap, coldMs, warmMs, takeoverMs 301/185 ms, inputMs — same as v19 local runs).
+- **TapTap Play**: snapshot `c18534f846f7f1d2fad4` published `--no-wish` (check passed, game.json has no wish). Live on `/p/t2drry-unveil-18`; `/g/` still v19 `465ea03c39b9154b2de5`. Update review queued (position 1) at 2026-12-27 18:22 UTC+8.
+- **Archive**: `versions/v20-20261227-1822/`.
+- **GitHub**: tag `v20` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v20.
+

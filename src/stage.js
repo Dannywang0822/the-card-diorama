@@ -155,6 +155,7 @@ function findShortGrass(){
 }
 function pickShot(){ S.caddie=caddie(); if (!S.caddie){ S.club=autoClub(); S.aim=autoAim(); findShortGrass(); } }
 /** a player who has never swung: slower tempo bar and a plain call to action on the swing button */
+const firstShotClean=()=>!!S&&!S.demo&&S.phase==='swing'&&S.strokes===0;
 const firstSwing=()=>!!S&&!S.demo&&S.phase==='swing'&&!save.swung&&!save.order.length;
 const openMsg=takeover=>firstSwing()?t('coachMsg'):S.caddie?t('caddieMsg'):t(takeover?'yourTurn':'aimHint');
 const canPutt=p=>puttable(S.hole.features,pin(),p,lieAt(p));
@@ -315,7 +316,13 @@ export function hud(){
   const de=Math.round(elevAt(pin())-elevAt(S.ball)); let el=de>0?t('elevUp',{m:de}):de<0?t('elevDown',{m:-de}):t('elevFlat');
   if (S.mode==='club'&&!putting){ const c=bag()[S.club], pr_=predict(angTo(S.ball,pin()),c,S.strat); const plays=Math.round(dYd(S.ball,pin())*pr_.base/pr_.carry); el+=' · '+t('playsLike',{d:plays}); }
   $('#c-elev').textContent=el;
-  $('#swingui').hidden=putting; $('#puttui').hidden=!putting; $('#bagb').hidden=putting;
+  $('#swingui').hidden=putting; $('#puttui').hidden=!putting;
+  // v20 (Gate 2): the human player's first shot after takeover shows only what shot 1 needs — diorama, aim, club, wind, swing.
+  // Strategy row, bag toggle and elevation chip come back after the first strike (strokes > 0) or once putting starts.
+  const firstShot=firstShotClean();
+  $('#bagb').hidden=putting||firstShot;
+  const strats=$('#swingui .strats'); if (strats) strats.hidden=firstShot;
+  $('#c-elev').hidden=firstShot;
   const canRec=['rough','bunker','wood'].includes(S.lieNow);
   $$('.strat').forEach(b=>{ b.classList.toggle('on',b.dataset.s===S.strat); b.hidden=b.dataset.s==='recovery'?!canRec:(b.dataset.s==='layup'&&canRec); });
   const list=bag(), lo=minClubIndex(list,S.lieNow); S.club=clamp(S.club,lo,list.length-1);
