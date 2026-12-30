@@ -238,3 +238,4 @@ body.demo #callout{display:none}
 #swingb.coach #swinglabel{font-weight:700;color:#FFE9A8}
 @keyframes coach{0%,100%{opacity:1}50%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){#swingb.coach::after,#quickplay.first .qpgo::after{animation:none}}
+#seal-best{margin:0;font:700 11px/1.35 var(--serif);color:#8E5C12;letter-spacing:.01em}

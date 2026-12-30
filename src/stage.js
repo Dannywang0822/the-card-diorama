@@ -769,6 +769,15 @@ export function openSeal(){
   $('#seal-course').textContent=cname(S.course)+' · '+t('hole',{n:h.n});
   $('#seal-strokes').textContent=t('strokes',{n:res.strokes}); $('#seal-iq').textContent=res.iq;
   $('#seal-badges').textContent=[S.info.newBest?t('newBest'):'',...res.badges.map(b=>t('badge_'+b))].filter(Boolean).join(' · ');
+  const sb=$('#seal-best');
+  if (sb){
+    const parts=[];
+    if (S.info.newBest&&S.info.prevBest&&res.iq>S.info.prevBest.iq) parts.push(t('sealNewBest',{d:res.iq-S.info.prevBest.iq}));
+    else if (S.info.best) parts.push(t('sealBest',{s:S.info.best.strokes,iq:S.info.best.iq}));
+    if (S.info.streak>0) parts.push(t('sealStreak',{n:S.info.streak}));
+    sb.textContent=parts.join(' · '); sb.hidden=!parts.length;
+  }
+  const sbd=$('#seal-board'); if (sbd) sbd.hidden=!S.info?.boards;
   $('#seal-sum').textContent=t('sumLine',{mode:t(res.mode),w:res.wind,e:(res.elev>0?'+':'')+res.elev,p:res.putts,x:res.pen});
   const tr=hooks?.tourInfo?.(), st=$('#seal-tour'), nb=$('#nextb');
   if (tr&&st&&nb){

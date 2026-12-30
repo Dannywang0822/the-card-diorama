@@ -340,3 +340,21 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - **Archive**: `versions/v20-20261227-1822/`.
 - **GitHub**: tag `v20` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v20.
 
+## v21 (2026-12-30 20:25 UTC+8) — Gate 2: Instant Replay, Tour Prefetch & Seal Best/Leaderboard Hook
+- **Previous hypothesis evaluation (v20, snapshot `c18534f846f7f1d2fad4`, approved 2026-12-27 18:27 UTC+8, 73.9 h elapsed, Δ+18 impressions since approval)**:
+  - 7-day avg play time improved from **41.2 s -> 48.4 s** (+7.2 s, +17.5%) and `rounds/player` improved from **0.52 -> 0.64** (+23%); `back` rose 1 -> 2; `fails` flat at 3.
+  - Still below the 60 s Gate 2 milestone (and `players/viewers` 34.7% < 40%). Observation window (>= 72 h) is complete, so v21 iterates on Gate 2.
+- **Target gate**: Gate 2 (First-session depth & replay — post-hole continuation).
+- **Hypothesis**: Players who finish hole 1 (`0.64 rounds/player`, `48.4 s/player`) drop off on the seal card because (a) tapping Replay (`#replayb`) tears down and rebuilds the 3D terrain via `Stage.open` instead of instant `Stage.rematch`, (b) the next tour stop's course JSON is only fetched after tapping Next, and (c) the seal card doesn't surface personal-best/Golf IQ comparison, par streak, or a 1-tap platform Leaderboard entry to motivate "beat your best / next hole". Making Replay instant (`Stage.rematch`), prefetching the next tour course on finish, and adding a compact best/streak benchmark + platform Leaderboard button on `#seal` will lift hole-2 continuation and replay rate.
+- **Standing requirement**: Set `devModel` in `taptap-play/game.json` to `"Grok 4.7"` (chosen by Danny on 2026-12-30; TapTap Play no longer accepts `"undisclosed"`).
+- **Expected metric delta**: avg play time 48.4 s -> >= 60 s; `rounds/player` 0.64 -> >= 0.85; `back` >= 2; 0 new `fails`.
+- **Observation window end**: >= 24 h after v21 approval AND >= 30 new impressions, OR >= 72 h after approval.
+- **Changes**:
+  - `src/app.js`: `#replayb` now calls `Stage.rematch(makeHole(...))` directly (instant replay on stage without terrain rebuild or loading overlay, falling back to `play()` if needed); `onFinish` prefetches the next tour stop's course JSON (`loadCourse(ns)`), returns `prevBest`, `best`, `streak`, `bestStreak`, and `boards`; wired `#seal-board` to `Ach.openPlatformBoards('golf-iq')`.
+  - `src/stage.js`, `src/index.tpl.html`, `src/i18n.js`, `style.css`: added compact `#seal-best` line (hole best strokes & Golf IQ / new-best IQ delta + par streak) and `#seal-board` button (visible when TapTap Play platform boards are available) on `#seal`.
+  - `taptap-play/game.json`: set `devModel` to `"Grok 4.7"` (per Danny's 2026-12-30 choice); verified no `wish` field.
+- **QA**: `qa/v21-verify.mjs` (simulated host, 320×568 / 375×667 / 390×844, zh-CN & en): 6/6 ok, 0 errors — `sealBestOk` 6/6 (no overflow, 0 CJK leaks in en), `instantReplayOk` 6/6 (`replayMs` 87–135 ms, `replayLoading: false`, clean first-shot HUD restored), host `round` + `activity` + `resultVisible` delivered, tee-only `1W` (`1W` tee -> `3W` fairway shot 2), all tap targets ≥ 44×44, no glass/acrylic hood.
+- **taptap-play check**: passed (23 files, 1.38 MB, ~0.27 MB first screen, 10 achievements, 2 leaderboards). **quality** (software rendering): 0 resolved, 0 new, 8 still open (same as v19/v20 local runs).
+- **TapTap Play**: snapshot `8860484cbdf9e5c05dde` published `--no-wish` (check passed in 19 s, `game.json` has no wish, `devModel: "Grok 4.7"`). Live on `/p/t2drry-unveil-18`; `/g/` stays v20 `c18534f846f7f1d2fad4` until review approves. Update review queued (position 7) at 2026-12-30 20:30 UTC+8.
+- **Archive**: `versions/v21-20261230-2030/`.
+- **GitHub**: tag `v21` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v21.

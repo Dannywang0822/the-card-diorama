@@ -1,6 +1,6 @@
 # 《掀雾一杆》 · UNVEIL 18 — Iteration & Monitoring State
 
-Last updated: 2026-12-27 02:14 UTC+8
+Last updated: 2026-12-28 18:21 UTC+8
 
 ## Identity & Links
 - Title (zh-CN): 《掀雾一杆》
@@ -308,3 +308,270 @@ Last updated: 2026-12-27 02:14 UTC+8
 - **Action**: snapshot `c18534f846f7f1d2fad4` published --no-wish; update review queued pos 1 (created 2026-12-27 10:22:55Z = 18:22 UTC+8). Live /g/ still v19 `465ea03c39b9154b2de5`.
 - **Next**: HOLD while v20 is in review; after approval, hold ≥24h AND ≥30 new impressions (7d baseline 152) or ≥72h. Next gate candidate after evaluation: Gate 1 takeover (players/viewers 37.3% < 40%).
 
+
+### 2026-12-27 20:21 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 snapshot `c18534f846f7f1d2fad4` update review **approved** `2026-12-27 18:27:08 UTC+8` (评审建议通过，自动放行); public `/g/t2drry-unveil-18` now serves v20; published --no-wish, NO wish linked.
+- **7-day**: impressions 179 (Δ+27 vs 18:22; Δ+0 since v20 approval baseline 179) · viewers 69 (stop 38.5%) · takeovers 28 / players 25 (40.6% / 36.2% of viewers) · playSec 1209 (avg 48.4 s; median player 26 s) · rounds 16 (0.64/player) · back 1 · likes 0 · comments 0 · shareOpens 2 · fails 3 (Δ+1; fail rate 1.7%) · load p50 3.4 s / p90 7.3 s.
+- **1-day**: impressions 54 · viewers 21 · takeovers 4 · players 4 · playSec 310 (avg 77.5 s) · rounds 5 · back 0 · fails 1 · comments 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — v20 approved ~1h 54m ago (< 24h). Earliest iteration: `2026-12-28 18:27 UTC+8` with ≥30 new impressions over 7d baseline 179 (or `2026-12-30 18:27 UTC+8` by 72h). +1 fail is within noise (not a noticeable rise); no rejection or bug report. No changes made. Next candidate after evaluating v20 hypothesis: Gate 1 takeover (players/viewers 36.2% < 40%).
+
+
+### 2026-12-27 22:13 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 179 (Δ+0 vs 20:21; Δ+0 since v20 approval) · viewers 69 (stop 38.5%) · takeovers 28 / players 25 (40.6% / 36.2%) · playSec 1209 (avg 48.4 s) · rounds 16 (0.64/player) · back 1 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day**: impressions 54 · viewers 21 · players 4 · playSec 310 · rounds 5 · fails 1 · comments 0.
+- **Player comments**: 0.
+- **Decision**: **HOLD** — ~3h 46m since v20 approval (< 24h). Earliest iteration `2026-12-28 18:27 UTC+8` with 7d impressions ≥ 209, else `2026-12-30 18:27 UTC+8`. No changes.
+
+
+### 2026-12-28 00:16 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live on `/g/t2drry-unveil-18`, NO wish linked.
+- **7-day**: impressions 181 (Δ+2 vs 22:13; Δ+2 since v20 approval baseline 179) · viewers 70 (stop 38.7%) · takeovers 28 / players 25 (40.0% / 35.7% of viewers) · playSec 1209 (avg 48.4 s) · rounds 16 (0.64/player) · back 1 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day** (new Beijing day, 00:16): all 0 (impressions 0 · viewers 0 · players 0 · rounds 0 · fails 0).
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~5h 49m since v20 approval (< 24h); only +2 new impressions. Earliest iteration `2026-12-28 18:27 UTC+8` with 7d impressions ≥ 209, else `2026-12-30 18:27 UTC+8`. No changes, no publish.
+
+
+### 2026-12-28 02:20 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live on `/g/t2drry-unveil-18`, NO wish linked.
+- **7-day (CLI summary)**: impressions 181 (Δ+0 vs 00:16; Δ+2 since v20 approval baseline 179) · plays/takeovers 28 · players 25 · ~20 min played (avg ~48 s/player) · likes 0 · comments 0. Detailed viewers/rounds/back/fails not in this CLI summary; headline unchanged vs 00:16 (viewers 70, rounds 16, back 1, fails 3 carried).
+- **1-day**: all 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~7h 53m since v20 approval (< 24h); +2 new impressions. Earliest iteration `2026-12-28 18:27 UTC+8` with 7d impressions ≥ 209, else `2026-12-30 18:27 UTC+8`. No changes, no publish.
+
+### 2026-12-28 04:23 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `/g/t2drry-unveil-18`, NO wish linked.
+- **7-day (CLI summary)**: impressions 182 (Δ+1 vs 02:20; Δ+3 since v20 approval baseline 179) · plays/takeovers 29 · players 25 · ~20 min played (avg ~48 s/player) · likes 0 · comments 0. Detailed viewers/rounds/back/fails not in this CLI summary (last detailed: viewers 70, rounds 16, back 1, fails 3).
+- **1-day**: impressions 1 · plays 1 · players 1 · 0 min · likes 0 · comments 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~9h 56m since v20 approval (< 24h); +3 new impressions. Earliest iteration `2026-12-28 18:27 UTC+8` with 7d impressions ≥ 209, else `2026-12-30 18:27 UTC+8`. No changes, no publish.
+
+### 2026-12-28 06:21 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `/g/t2drry-unveil-18`, NO wish linked (game.json has no wish).
+- **7-day (CLI summary)**: impressions 183 (Δ+1 vs 04:23; Δ+4 since v20 approval baseline 179) · plays/takeovers 29 · players 25 · ~20 min played (avg ~48 s/player) · likes 0 · comments 0. Detailed viewers/rounds/back/fails not in this CLI summary (last detailed: viewers 70, rounds 16, back 1, fails 3).
+- **1-day**: impressions 2 · plays 1 · players 1 · 0 min · likes 0 · comments 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~11h 54m since v20 approval (< 24h); +4 new impressions. Earliest iteration `2026-12-28 18:27 UTC+8` with 7d impressions ≥ 209, else `2026-12-30 18:27 UTC+8`. No changes, no publish.
+
+
+### 2026-12-28 08:18 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 183 (Δ+0 vs 06:21; Δ+4 since v20 approval baseline 179) · plays 29 · players 25 · ~20 min · likes 0 · comments 0.
+- **1-day**: impressions 2 · plays 1 · players 1 · 0 min · likes 0 · comments 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~13h 51m since v20 approval (< 24h); +4 new impressions. Earliest iteration `2026-12-28 18:27 UTC+8` with 7d impressions ≥ 209, else `2026-12-30 18:27 UTC+8`.
+
+### 2026-12-28 10:22 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`game.wish: null`).
+- **7-day**: impressions 183 (Δ+0 vs 08:18; Δ+4 since v20 approval baseline 179) · viewers 70 (stop rate 38.3%) · takeovers 29 / players 25 (takeover rate 41.4% takeovers/viewers, 35.7% players/viewers) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 (Δ+1) · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 28 Beijing time)**: impressions 2 · viewers 1 (stop rate 50.0%) · takeovers 1 / players 1 (takeover rate 100.0%) · playSec 0 (avg 0.0 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments**: 0 for this game.
+- **Decision**: **HOLD** — ~15h 55m since v20 approval (< 24h observation minimum); only +4 new impressions since approval (< 30 target, need 7d impressions ≥ 209). Earliest iteration `2026-12-28 18:27 UTC+8` (with ≥ 30 new impressions), or `2026-12-30 18:27 UTC+8` (72h fallback). No review rejection, no new fails, no Danny bug report. No code changes or publish made.
+
+### 2026-12-28 12:16 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`game.json` has no wish; status JSON has no wish).
+- **7-day**: impressions 183 (Δ+0 vs 10:22; Δ+4 since v20 approval baseline 179) · viewers 70 (stop rate 38.3%) · takeovers 29 / players 25 (takeover rate 41.4% takeovers/viewers, 35.7% players/viewers) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 28 Beijing time)**: impressions 2 · viewers 1 (stop rate 50.0%) · takeovers 1 / players 1 · playSec 0 (avg 0.0 s/player) · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments**: 0 for this game (account comment list has none for `u-wybuez4vmr`).
+- **Gate 0**: source still sends host `round` on hole completion (`send('round', { score })` in `src/app.js`); fails unchanged at 3. No review rejection and no new Danny bug report.
+- **Decision**: **HOLD** — ~17h 49m since v20 approval (< 24h observation minimum); only +4 new impressions since approval (< 30; need 7d impressions ≥ 209). Earliest iteration `2026-12-28 18:27 UTC+8` (with ≥ 30 new impressions), or `2026-12-30 18:27 UTC+8` (72h fallback). No code changes, publish, or GitHub sync.
+
+### 2026-12-28 14:15 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`status --json` has no wish).
+- **7-day**: impressions 183 (Δ+0 vs 12:16; Δ+4 since v20 approval baseline 179) · viewers 70 (stop rate 38.3%) · takeovers 29 / players 25 (takeover rate 41.4% takeovers/viewers, 35.7% players/viewers) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 28 Beijing time)**: impressions 2 · viewers 1 (stop rate 50.0%) · takeovers 1 / players 1 (takeover rate 100.0%) · playSec 0 (avg 0.0 s/player) · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments**: 0 for this game.
+- **Gate 0 & blockers**: host `round` telemetry intact, `fails` unchanged at 3 (0 today), no review rejection, no new Danny bug report.
+- **Decision**: **HOLD** — ~19h 48m since v20 approval (< 24h observation minimum); +4 new impressions since approval (< 30 target; need 7d impressions ≥ 209). Earliest iteration `2026-12-28 18:27 UTC+8` (with ≥ 30 new impressions), or `2026-12-30 18:27 UTC+8` (72h fallback). No code changes, publish, or GitHub sync.
+
+### 2026-12-28 16:19 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`game.json` has no wish; `status --json` has no wish).
+- **7-day**: impressions 183 (Δ+0 vs 14:15; Δ+4 since v20 approval baseline 179) · viewers 70 (stop rate 38.3%) · takeovers 29 / players 25 (takeover rate 41.4% takeovers/viewers, 35.7% players/viewers) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 28 Beijing time)**: impressions 2 · viewers 1 (stop rate 50.0%) · takeovers 1 / players 1 (takeover rate 100.0%) · playSec 0 (avg 0.0 s/player) · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments**: 0 for this game.
+- **Gate 0 & blockers**: host `round` still sent on hole completion (`src/app.js`); `activity` still sent on pointer/key during human play. `fails` unchanged at 3 (0 today). No review rejection, no new Danny bug report.
+- **Decision**: **HOLD** — ~21h 52m since v20 approval (< 24h observation minimum); +4 new impressions since approval (< 30 target; need 7d impressions ≥ 209). Earliest iteration `2026-12-28 18:27 UTC+8` (with ≥ 30 new impressions), or `2026-12-30 18:27 UTC+8` (72h fallback). No code changes, publish, or GitHub sync.
+
+### 2026-12-28 18:21 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`status --json` has no wish).
+- **7-day**: impressions 183 (Δ+0 vs 16:19; Δ+4 since v20 approval baseline 179) · viewers 70 (stop rate 38.3%) · takeovers 29 / players 25 (takeover rate 41.4% takeovers/viewers, 35.7% players/viewers) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 28 Beijing time)**: impressions 2 · viewers 1 (stop rate 50.0%) · takeovers 1 / players 1 (takeover rate 100.0%) · playSec 0 (avg 0.0 s/player) · rounds 0 (0.00/player) · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments**: 0 for this game.
+- **Gate 0 & blockers**: host `round` & `activity` telemetry intact; `fails` unchanged at 3 (0 today). No review rejection, no new Danny bug report.
+- **Decision**: **HOLD** — ~23h 54m since v20 approval (< 24h observation minimum); only +4 new impressions since approval (< 30 target; need 7d impressions ≥ 209) and < 72h elapsed. Next eligible window: ≥ 209 7d impressions (anytime after `2026-12-28 18:27 UTC+8`) or 72h fallback at `2026-12-30 18:27 UTC+8`. No code changes, publish, or GitHub sync.
+
+### 2026-12-28 20:13 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, testSnapshot null, **NO wish linked** (`status --json` has no wish).
+- **7-day**: impressions 183 (Δ+0 vs 18:21; Δ+4 since v20 approval baseline 179) · viewers 70 (stop rate 38.3%) · takeovers 29 / players 25 (takeover rate 41.4% takeovers/viewers, 35.7% players/viewers) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 28 Beijing time)**: impressions 2 · plays 1 · players 1 · 0 min · likes 0 · comments 0.
+- **Player comments**: 0 for this game (newest account comments are for other games, dated 12-22..12-24).
+- **Gate 0 & blockers**: `fails` unchanged at 3; no review rejection, no new Danny bug report.
+- **Decision**: **HOLD** — 24h passed (~25h 46m) but only +4 new impressions since approval (< 30; need 7d impressions ≥ 209) and < 72h elapsed. Next eligible: ≥ 209 7d impressions, or 72h fallback at `2026-12-30 18:27 UTC+8`. No code changes, publish, or GitHub sync.
+
+
+### 2026-12-28 22:29 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live on `https://play.taptap.com/g/t2drry-unveil-18`, testSnapshot null, **NO wish linked**.
+- **7-day**: impressions 183 (Δ+0 vs 20:13; Δ+4 since v20 approval baseline 179) · plays 29 / players 25 · 20 min · likes 0 · comments 0 (viewers/back/fails detail unchanged from 20:13: viewers 70, stop 38.3%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3).
+- **1-day (Dec 28 Beijing time)**: impressions 2 · plays 1 · players 1 · 0 min · likes 0 · comments 0.
+- **Player comments**: 0 for this game (newest account comments are other games, 12-22..12-24).
+- **Gate 0 & blockers**: no review rejection, no new Danny bug report, fails not rising.
+- **Decision**: **HOLD** — ~28h since approval but only +4 new impressions (< 30; need 7d impressions ≥ 209) and < 72h. Next eligible: ≥ 209 7d impressions, or 72h fallback at `2026-12-30 18:27 UTC+8`. No code changes, publish, or GitHub sync.
+
+
+### 2026-12-29 00:25 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, NO wish linked.
+- **7-day**: impressions 183 (Δ+0 vs 22:29; Δ+4 since v20 approval baseline 179) · plays 29 / players 25 · 20 min · likes 0 · comments 0 (viewers 70, stop 38.3%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3 — unchanged).
+- **1-day (Dec 29 Beijing time, just started)**: impressions 0 · plays 0 · players 0.
+- **Player comments**: 0 for this game (newest account comments are other games, 12-22..12-24).
+- **Gate 0 & blockers**: no review rejection, no new Danny bug report, fails not rising.
+- **Decision**: **HOLD** — ~30h since approval, only +4 new impressions (< 30; need 7d ≥ 209) and < 72h. Next eligible: ≥ 209 7d impressions, or 72h fallback at `2026-12-30 18:27 UTC+8`. No code changes, publish, or GitHub sync.
+
+### 2026-12-29 02:15 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live on `/g/t2drry-unveil-18`, NO wish linked.
+- **7-day**: impressions 183 (Δ+0 vs 00:25; Δ+4 since v20 approval) · plays 29 / players 25 · 20 min · likes 0 · comments 0 (viewers 70, stop 38.3%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3 — unchanged).
+- **1-day (Dec 29)**: 0 impressions · 0 plays. **Comments**: 0 for this game.
+- **Decision**: **HOLD** — ~32h since approval, +4 impressions (< 30), < 72h. Next eligible: 7d ≥ 209 impressions, or 72h fallback `2026-12-30 18:27 UTC+8`. No code/publish/GitHub sync.
+
+### 2026-12-29 04:20 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live on `/g/t2drry-unveil-18`, NO wish linked.
+- **7-day**: impressions 183 (Δ+0 vs 02:15; Δ+4 since v20 approval) · plays 29 / players 25 · 20 min · likes 0 · comments 0 (viewers 70, stop 38.3%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3 — unchanged).
+- **1-day (Dec 29)**: 0 impressions · 0 plays. **Comments**: 0 for this game.
+- **Decision**: **HOLD** — ~34h since approval, +4 impressions (< 30), < 72h. Next eligible: 7d ≥ 209 impressions, or 72h fallback `2026-12-30 18:27 UTC+8`. No code/publish/GitHub sync.
+
+### 2026-12-29 06:20 UTC+8 — Routine Check (**HOLD**, v20 live on `/g/`)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8`; live, NO wish linked.
+- **7-day**: impressions 183 (Δ+0 vs 04:20; Δ+4 since v20 approval) · plays 29 / players 25 · 20 min · likes 0 · comments 0 (viewers 70, stop 38.3%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3 — unchanged).
+- **1-day (Dec 29)**: 0 impressions · 0 plays. **Comments**: 0 for this game.
+- **Decision**: **HOLD** — ~36h since approval, +4 impressions (< 30), < 72h. Next eligible: 7d ≥ 209 impressions, or 72h fallback `2026-12-30 18:27 UTC+8`. No code/publish/GitHub sync.
+
+### 2026-12-29 08:20 UTC+8 — Routine Check (**HOLD**, v20 live)
+- v20 `c18534f846f7f1d2fad4` approved/live, NO wish. 7-day: impressions 183 (Δ+0 vs 06:20; Δ+4 since approval) · plays 29 / players 25 · 20 min · likes 0 · comments 0; other funnel metrics unchanged. 1-day: 0. Comments: 0 for this game.
+- **Decision**: **HOLD** — ~38h since approval, +4 impressions, < 72h. Next eligible: 7d ≥ 209 impressions or `2026-12-30 18:27 UTC+8`.
+
+### 2026-12-29 10:20 UTC+8 — Routine Check (**HOLD**, v20 live)
+- v20 `c18534f846f7f1d2fad4` approved/live, NO wish. 7-day: impressions 183 (Δ+0 vs 08:20; Δ+4 since approval) · plays 29 / players 25 · 20 min · likes 0 · comments 0; other funnel metrics unchanged. 1-day: 0. Comments: 0 for this game.
+- **Decision**: **HOLD** — ~40h since approval, +4 impressions, < 72h. Next eligible: 7d ≥ 209 impressions or `2026-12-30 18:27 UTC+8`.
+
+### 2026-12-29 12:20 UTC+8 — Routine Check (**HOLD**, v20 live)
+- v20 `c18534f846f7f1d2fad4` approved/live (2026-12-27 18:27 UTC+8), NO wish. 7-day: impressions 183 (Δ+0 vs 10:20; Δ+4 since approval) · plays 29 / players 25 · 20 min · likes 0 · comments 0; other funnel metrics unchanged (stop 38.3%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3). 1-day: 0. Comments: 0 for this game.
+- **Decision**: **HOLD** — ~42h since approval, +4 impressions, < 72h. Next eligible: 7d ≥ 209 impressions or `2026-12-30 18:27 UTC+8`.
+
+### 2026-12-29 14:14 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 191 (Δ+8 vs last run; Δ+12 since approval baseline 179) · viewers 71 (stop 37.2%) · takeovers 29 / players 25 (players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day: impressions 8 · viewers 1 · players 0 · playSec 0 · rounds 0 · fails 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 43.8h since approval, +12 impressions since approval (< 30), < 72h.
+
+
+### 2026-12-29 16:22 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 191 (Δ+0 vs last run; Δ+12 since approval baseline 179) · viewers 71 (stop 37.2%) · takeovers 29 / players 25 (players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day: impressions 8 · viewers 1 · players 0 · playSec 0 · rounds 0 · fails 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 45.9h since approval, +12 impressions since approval (< 30), < 72h.
+
+
+### 2026-12-29 18:22 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 191 (Δ+0 vs last run; Δ+12 since approval baseline 179) · viewers 71 (stop 37.2%) · takeovers 29 / players 25 (players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day: impressions 8 · viewers 1 · players 0 · playSec 0 · rounds 0 · fails 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 47.9h since approval, +12 impressions since approval (< 30), < 72h.
+
+
+### 2026-12-29 20:22 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 191 (Δ+0 vs last run; Δ+12 since approval baseline 179) · viewers 71 (stop 37.2%) · takeovers 29 / players 25 (players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day: impressions 8 · viewers 1 · players 0 · playSec 0 · rounds 0 · fails 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 49.9h since approval, +12 impressions since approval (< 30), < 72h.
+
+
+### 2026-12-29 22:17 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 193 (Δ+2 vs last run; Δ+14 since approval baseline 179) · viewers 71 (stop 36.8%) · takeovers 29 / players 25 (players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day: impressions 10 · viewers 1 · players 0 · playSec 0 · rounds 0 · fails 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 51.8h since approval, +14 impressions since approval (< 30), < 72h.
+
+
+### 2026-12-30 00:21 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 193 (Δ+0 vs last run; Δ+14 since approval baseline 179) · viewers 71 (stop 36.8%) · takeovers 29 / players 25 (players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day (new Beijing day, just rolled over): impressions 0 · viewers 0 · players 0 · playSec 0 · rounds 0 · fails 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 53.9h since approval, +14 impressions since approval (< 30), < 72h. Window ends by 72h on 2026-12-30 ~18:27 UTC+8; next release must set devModel "Grok 4.7".
+
+### 2026-12-30 02:16 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 193 (Δ+0 vs last run; Δ+14 since approval baseline 179) · viewers 71 (stop 36.8%) · takeovers 29 / players 25 (35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day: all 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 55.8h since approval, +14 impressions (< 30), < 72h. 72h window ends 2026-12-30 ~18:27 UTC+8.
+
+### 2026-12-30 04:20 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 193 (Δ+0 vs last run; Δ+14 since approval baseline 179) · players 25 · plays 29 · ~20 min (detail unchanged: viewers 71, stop 36.8%, players/viewers 35.2%, avg 48.4 s/player, rounds 16 = 0.64/player, back 2, fails 3) · likes 0 · comments 0.
+- 1-day: all 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 57.8h since approval, +14 impressions (< 30), < 72h. 72h window ends 2026-12-30 ~18:27 UTC+8; next release must set devModel "Grok 4.7".
+
+
+### 2026-12-30 06:17 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 193 (Δ+0 vs last run; Δ+14 since approval baseline 179) · plays 29 · players 25 · ~20 min · likes 0 · comments 0 (detail unchanged: viewers 71, stop 36.8%, takeover 35.2%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3).
+- 1-day: all 0. Player comments for this game: 0.
+- **Decision**: **HOLD** — 59.8h since approval, +14 impressions (< 30), < 72h. 72h window ends 2026-12-30 ~18:27 UTC+8; next release must set devModel "Grok 4.7".
+
+
+### 2026-12-30 08:17 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 193 (Δ+0 vs last run; Δ+14 since approval baseline 179) · plays 29 · players 25 · ~20 min · likes 0 · comments 0 (detail unchanged: viewers 71, stop 36.8%, takeover 35.2%, avg 48.4 s/player, rounds 0.64/player, back 2, fails 3).
+- 1-day: all 0. Player comments for this game: 0.
+- **Decision**: **HOLD** — 61.8h since approval, +14 impressions (< 30), < 72h. 72h window ends 2026-12-30 ~18:27 UTC+8; next release must set devModel "Grok 4.7".
+
+
+### 2026-12-30 10:22 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 194 (Δ+1 vs last run; Δ+15 since approval baseline 179) · plays 29 · players 25 · ~20 min · likes 0 · comments 0 (detail otherwise unchanged: stop ~36.6%, takeover ~35%, avg ~48 s/player, rounds 0.64/player, back 2, fails 3).
+- 1-day: impressions 1 · players 0. Player comments for this game: 0.
+- **Decision**: **HOLD** — 63.9h since approval, +15 impressions (< 30), < 72h. 72h window ends 2026-12-30 ~18:27 UTC+8; next release must set devModel "Grok 4.7".
+
+### 2026-12-30 12:16 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 194 (Δ+0 vs last run; Δ+15 since approval baseline 179) · plays 29 · players 25 · ~20 min · likes 0 · comments 0.
+- 1-day: impressions 1 · players 0. Player comments for this game: 0.
+- **Decision**: **HOLD** — 65.8h since approval, +15 impressions (< 30), < 72h. 72h window ends 2026-12-30 ~18:27 UTC+8; next release must set devModel "Grok 4.7".
+
+### 2026-12-30 14:16 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- Review: approved; wish in game.json: absent.
+- 7-day: impressions 194 (Δ+0 vs last run; Δ+15 since approval baseline 179) · viewers 71 (stop 36.6%) · takeovers 29 / players 25 (takeovers/viewers 40.8%, players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3.
+- 1-day: impressions 1 · viewers 0 · takeovers 0 · players 0 · playSec 0 · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+- Player comments for this game: 0.
+- **Decision**: **HOLD** — 67.8h since approval, +15 impressions (< 30), < 72h. 72h window ends 2026-12-30 ~18:27 UTC+8; next release must set devModel "Grok 4.7".
+
+### 2026-12-30 16:16 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, `recommended: true`, **NO wish linked** (`game.json` has no wish). `devModel` still `"undisclosed"`; next scheduled release must set `"Grok 4.7"` (not a reason to publish early).
+- **7-day**: impressions 194 (Δ+0 vs 14:16; Δ+15 since approval baseline 179) · viewers 71 (stop 36.6%) · takeovers 29 / players 25 (takeovers/viewers 40.8%, players/viewers 35.2%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 30 Beijing time)**: impressions 1 · viewers 0 · takeovers 0 · players 0 · playSec 0 · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments for this game**: 0.
+- **Gate 0 & blockers**: host `round` still sent on hole completion (`src/app.js` `send('round', { score })`). `fails` unchanged at 3. No review rejection. No new Danny bug/request for the TapTap Play build (recent chat items are about a separate Douyin port and do not change this observation window).
+- **Decision**: **HOLD** — 69.8h since approval (>= 24h), but only +15 new impressions since approval (< 30) and < 72h. 72h window ends `2026-12-30 18:27 UTC+8`. No code changes, publish, or GitHub sync.
+
+### 2026-12-30 18:18 UTC+8 — Routine Check (**HOLD**, snapshot `c18534f846f7f1d2fad4` approved)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (评审建议通过，自动放行); live on `https://play.taptap.com/g/t2drry-unveil-18`, recommendation feed active, **NO wish linked** (`game.json` has no wish). `devModel` still `"undisclosed"`; next scheduled release must set `"Grok 4.7"` (not a reason to publish early).
+- **7-day**: impressions 197 (Δ+3 vs 16:16; Δ+18 since approval baseline 179) · viewers 72 (stop 36.5%) · takeovers 29 / players 25 (takeovers/viewers 40.3%, players/viewers 34.7%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 30 Beijing time)**: impressions 4 · viewers 1 · takeovers 0 · players 0 · playSec 0 · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments for this game**: 0.
+- **Gate 0 & blockers**: host `round` still sent on hole completion (`src/app.js` `send('round', { score })`). `fails` unchanged at 3. No review rejection. No new Danny bug/request for the TapTap Play build (recent chat items remain about the separate Douyin port).
+- **Decision**: **HOLD** — 71.8h since approval (>= 24h), but only +18 new impressions since approval (< 30) and still < 72h (checked 2026-12-30 18:18 UTC+8). 72h window ends `2026-12-30 18:27 UTC+8`. Next run after that is eligible to iterate Gate 2 (avg play 48.4 s < 60 s; players/viewers 34.7% < 40%) and must set `devModel` to `"Grok 4.7"`. No code changes, publish, or GitHub sync.
+
+### 2026-12-30 20:30 UTC+8 — Routine Check & **ITERATE (v21)** (snapshot `8860484cbdf9e5c05dde` published & queued for review)
+- **Review & live status**: v20 `c18534f846f7f1d2fad4` approved `2026-12-27 18:27 UTC+8` (73.9 h elapsed >= 72 h window complete); live on `https://play.taptap.com/g/t2drry-unveil-18`, recommendation feed active, **NO wish linked**.
+- **7-day**: impressions 197 (Δ+0 vs 18:18; Δ+18 since v20 approval baseline 179) · viewers 72 (stop 36.5%) · takeovers 29 / players 25 (takeovers/viewers 40.3%, players/viewers 34.7%) · playSec 1209 (avg 48.4 s/player) · rounds 16 (0.64/player) · back 2 · likes 0 · comments 0 · fails 3 (Δ+0).
+- **1-day (Dec 30 Beijing time)**: impressions 4 · viewers 1 · takeovers 0 · players 0 · playSec 0 · rounds 0 · back 0 · likes 0 · comments 0 · fails 0.
+- **Player comments for this game**: 0.
+- **Decision**: **ITERATE (v21)** — 72 h observation window complete and Gate 2 still weak (avg play 48.4 s < 60 s; players/viewers 34.7% < 40%). Shipped Gate 2 post-hole continuation & replay loop: instant `Stage.rematch` replay (87–135 ms, no loading overlay), next tour course JSON prefetch on finish, compact `#seal-best` personal-best/Golf IQ/par-streak benchmark + `#seal-board` platform Leaderboard button on `#seal`, and `devModel: "Grok 4.7"` in `taptap-play/game.json`.
+- **Publish & review**: snapshot `8860484cbdf9e5c05dde` (`publish --no-wish`, check passed, 23 files, 1.38 MB, 10 achievements, 2 leaderboards, no wish). Update review queued (position 7) at 2026-12-30 20:30 UTC+8. Archive: `versions/v21-20261230-2030/`. GitHub: `main` + tag `v21` + Release `v21`.
