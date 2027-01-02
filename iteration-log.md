@@ -358,3 +358,25 @@ Autonomous overnight retention & hit-game polish pass (v4 had 65 impressions, 8 
 - **TapTap Play**: snapshot `8860484cbdf9e5c05dde` published `--no-wish` (check passed in 19 s, `game.json` has no wish, `devModel: "Grok 4.7"`). Live on `/p/t2drry-unveil-18`; `/g/` stays v20 `c18534f846f7f1d2fad4` until review approves. Update review queued (position 7) at 2026-12-30 20:30 UTC+8.
 - **Archive**: `versions/v21-20261230-2030/`.
 - **GitHub**: tag `v21` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v21.
+
+
+## v22 (2027-01-02 22:30 UTC+8) — Gate 1: <3s Opening Demo Hook & Brighter Unobstructed Island-Green Cover
+- **Previous hypothesis evaluation (v21, snapshot `8860484cbdf9e5c05dde`, approved 2026-12-30 20:34 UTC+8, ~73.8 h elapsed >= 72 h, Δ+29 impressions 197 -> 226)**:
+  - **Gate 2 improved markedly**: 7-day avg play time jumped to **77.5 s/player** (310 s / 4 players, up from 48.4 s -> well past the 60 s milestone) and `rounds/player` reached **1.25/player** (5 rounds / 4 players, up from 0.64); `back` = 1 (7d) / 2 (30d); 0 new `fails` since v21 approval (flat at 3 cumulative / 1 7d).
+  - **Bottleneck shifted clearly to Gate 1 (Stop-scroll & Takeover)**: 7-day stop rate `viewers/impressions` = **31.7%** (32/101; 30d 35.4%), 7-day takeover rate `players/viewers` = **12.5%** (4/32; `takeovers/viewers` 15.6%; 30d `players/viewers` 31.3% — well below the 40% target).
+- **Target gate**: **Gate 1 (Stop-scroll & takeover)**.
+- **Hypothesis**: The opening feed demo previously took ~4.3 s for the tee shot to fly (`2600 ms`), roll (`620 ms`), and settle (`700 ms`), with the green-landing gold sparkle suppressed during demo (`!S.demo`), while `taptap-play/cover.webp` (untouched since Dec 25) was dark with a small diorama and no ball-flight arc. Tightening the opening demo so a clean full swing + golden arc + green-landing sparkle near the flag finishes within **~2.5 s** (inside the 3 s stop-scroll window) and brightening `cover.webp` with a larger, sunlit, unobstructed TPC Sawgrass #17 island-green diorama + golden shot arc (no glass hood) will lift stop rate and takeover rate.
+- **Expected metric delta**: 7d stop rate 31.7% -> >= 40%; 7d takeover rate `players/viewers` 12.5% -> >= 40% (30d 31.3% -> >= 38%); preserve Gate 2 avg play time >= 60 s and `rounds/player` >= 0.8; 0 new `fails`.
+- **Observation window end**: >= 24 h after v22 approval AND >= 30 new impressions (cumulative impressions >= 256), OR >= 72 h after approval.
+- **Changes**:
+  - `src/demo.js`: tightened opening sway/meter beat (`sway(280)`, `meterTo(0.5, 260)`, post-strike `wait(120)`) so the swing launches at ~0.30 s.
+  - `src/stage.js`: tightened demo shot flight (`2600 -> 1550 ms`), demo ground bounce/roll (`620 -> 450 ms`), and demo settle pause (`700 -> 420 ms`); enabled the golden green-landing sparkle burst during demo (`!holed && !note && lie === 'green'`, muted during demo) so the opening 3 s strip shows full swing -> golden arc -> island-green landing sparkle by ~2.5 s and close-up putting by ~3.9 s.
+  - `taptap-play/cover.webp` (600×800, 54 KB, generated via `qa/make-cover-v22.mjs` from live Three.js render): brighter sunlit emerald-gold backdrop, larger unobstructed TPC Sawgrass #17 island-green diorama mid-flight with gleaming golden shot arc, crisp `掀雾一杆` / `UNVEIL 18` title and `GOLFCORE · OPENSTREETMAP` credit (no glass hood).
+  - `taptap-play/game.json`: verified `devModel: "Grok 4.7"`, no `wish`, 10 achievements, 2 leaderboards.
+- **QA**:
+  - `qa/v21-verify.mjs` (simulated TapTap Play host, 320×568 / 375×667 / 390×844, zh-CN & en): 6/6 passed, 0 console/page errors, 0 horizontal overflow, 0 CJK leaks in en, >= 44×44 tap targets, tee-only `1W`, no glass hood, host `round` + `activity` + `resultVisible` delivered.
+  - `taptap-play check`: passed (23 files, 1.3 MiB, ~0.3 MiB first screen, 10 achievements, 2 leaderboards, NO wish).
+  - `taptap-play quality`: **1 resolved, 0 new, 7 still open** (down from 8 open); visually verified `phone-demo-strip.jpg` showing golden flight at 1.6 s, green landing beside flag at 2.5 s, close-up putting at 3.9 s.
+- **TapTap Play**: snapshot `a47801167d5a212ab2af` published `--no-wish`, `Check: passed`. Live on `/p/t2drry-unveil-18`; `/g/` stays v21 `8860484cbdf9e5c05dde` until review approves. Update review queued (position 1) at 2027-01-02 22:30 UTC+8.
+- **Archive**: `versions/v22-20270102-2230/`.
+- **GitHub**: tag `v22` on `main`, release https://github.com/Dannywang0822/the-card-diorama/releases/tag/v22.

@@ -458,7 +458,7 @@ async function swing(u){
   for (const prev of S.tracers){ prev.material.color.setHex(0xE8D8B0); prev.material.transparent=true; prev.material.opacity=0.42; prev.material.needsUpdate=true; }
   S.tracer=makeRibbon(pts,0.12); S.tracer.geometry.setDrawRange(0,0); scene.add(S.tracer); S.tracers.push(S.tracer);
   const g0={t:goal.t.clone(),dist:goal.dist};
-  await tween(lipped?500:S.demo?2600:1900,k=>{ const f=Math.sin(Math.PI*Math.min(1,k*0.92))*(S.demo?1:0.6); goal.t.copy(g0.t).lerp(ball.position,0.34*f); goal.dist=g0.dist*(1-0.14*f);  const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); updateRibbon(S.tracer,k); if (k>(S.demo?0.16:0.34)) unveil(); });
+  await tween(lipped?500:S.demo?1550:1900,k=>{ const f=Math.sin(Math.PI*Math.min(1,k*0.92))*(S.demo?1:0.6); goal.t.copy(g0.t).lerp(ball.position,0.34*f); goal.dist=g0.dist*(1-0.14*f);  const i=k*48, a=pts[Math.floor(i)], b=pts[Math.min(48,Math.floor(i)+1)]; ball.position.lerpVectors(a,b,i%1); updateRibbon(S.tracer,k); if (k>(S.demo?0.16:0.34)) unveil(); });
   if (S!==mine) return;
   goal.t.copy(g0.t); goal.dist=g0.dist;
   // ground game
@@ -466,7 +466,7 @@ async function swing(u){
   let lie=lieAt(end), rest=[...end], note='';
   if (lie==='fairway'||lie==='green'||lie==='path'||lie==='tee'){
     const cand=rollOut(end,ang,c[1],S.strat,p,startLie);
-    if (dist(end,cand)>0.5){ const a=world(end,0.17), b=world(cand,0.17), hopH=clamp(dist(end,cand)*S.s*0.16,0.12,0.52); let hopped=false; await tween(620,k=>{ const ek=1-(1-k)*(1-k); ball.position.lerpVectors(a,b,ek); const bounce=k<0.65?hopH*Math.abs(Math.sin(k/0.65*Math.PI*2))*Math.pow(1-k/0.65,1.4):0; ball.position.y+=bounce; if (!hopped&&k>0.32){ hopped=true; Sound.play('tick'); } }); if (S!==mine) return; rest=cand; lie=lieAt(rest); }
+    if (dist(end,cand)>0.5){ const a=world(end,0.17), b=world(cand,0.17), hopH=clamp(dist(end,cand)*S.s*0.16,0.12,0.52); let hopped=false; await tween(S.demo?450:620,k=>{ const ek=1-(1-k)*(1-k); ball.position.lerpVectors(a,b,ek); const bounce=k<0.65?hopH*Math.abs(Math.sin(k/0.65*Math.PI*2))*Math.pow(1-k/0.65,1.4):0; ball.position.y+=bounce; if (!hopped&&k>0.32){ hopped=true; Sound.play('tick'); } }); if (S!==mine) return; rest=cand; lie=lieAt(rest); }
   }
   if (lie==='ob'||lie==='building'){ S.strokes++; S.pen++; rest=start; lie=startLie; note=t('ob'); Sound.play('land'); await wait(500); }
   else if (lie==='water'){ Sound.play('water'); showCallout(t('callWater'),'water'); const wp=ball.position.clone(); burst(wp,0xD6F0EA,70,3.2); splashRing(wp); ball.visible=false; syncShadow(); await wait(650); if (S!==mine) return;
@@ -480,10 +480,10 @@ async function swing(u){
   S.shots.push({club:c[0],yd:shot,lie,kind});
   if (lie!=='water'&&lie!=='ob'&&lie!=='building'){ const dot=new THREE.Mesh(new THREE.CircleGeometry(0.11,14),new THREE.MeshBasicMaterial({color:0xE8C978,transparent:true,opacity:0.85,side:THREE.DoubleSide,depthWrite:false})); dot.rotation.x=-Math.PI/2; dot.position.copy(world(rest,0.04)); dot.renderOrder=6; scene.add(dot); S.shotDots.push(dot); }
   const toPin=dist(rest,pin()), holed=toPin<0.9;
-  if (!S.demo&&!holed&&!note&&lie==='green'){ burst(world(rest,0.22),0xFFE394,34,2.2,0.075); Sound.play('pure'); }
+  if (!holed&&!note&&lie==='green'){ burst(world(rest,0.22),0xFFE394,34,2.2,0.075); if (!S.demo) Sound.play('pure'); }
   if (!holed&&!note&&lie==='green'){ const yd=(toPin*YD).toFixed(1); showCallout(toPin*YD<=4?t('callPin',{d:yd}):t('callGreen',{d:yd}),toPin*YD<=4?'hot':''); }
   S.msg=note||(t('m_'+kind)+' · '+t('res',{club:c[0],d:shot,lie:t('lie_'+lie)}));
-  hud(); await wait(700); if (S!==mine) return;
+  hud(); await wait(S.demo?420:700); if (S!==mine) return;
   busy=false;
   if (holed){ Sound.play('cup'); S.msg=S.strokes===1?t('ace'):t('lie_holed'); return finish(); }
   if (S.strokes>=h.par+5){ S.msg=t('pickup'); S.strokes=h.par+5; return finish(); }

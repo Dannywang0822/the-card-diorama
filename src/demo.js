@@ -20,9 +20,10 @@ export async function runDemo(openHole){
   Stage.wait(21000).then(next);                       // hard limit, below demo.maxMs
   // v11: no idle beat. Aim sway and the tempo needle start on the first frames, and the swing follows within ~0.4 s,
   // so a feed scroller sees the model move inside the first second and the shot in flight inside about three.
-  await Promise.all([Stage.sway(380), Stage.meterTo(0.5,340)]); if (!live()) return;
+  // v22 (Gate 1): crisp <3s opening hook — sway + swing + golden flight + green landing sparkle finish inside ~2.5s.
+  await Promise.all([Stage.sway(280), Stage.meterTo(0.5,260)]); if (!live()) return;
   touch('#swingb'); await Stage.strike(0.5); if (!live()) return;
-  await Stage.wait(150); if (!live()) return;
+  await Stage.wait(120); if (!live()) return;
   if (Stage.debug.state.phase==='swing') Stage.demoGreen(5.5);   // cut to the green
   if (Stage.debug.state.phase==='putt'){
     await Stage.wait(500); if (!live()) return;
